@@ -30,6 +30,8 @@ if (!$r['ok']) exit("Token to'g'riligini va sayt https bilan ochilishini tekshir
 
 // 2) Buyruqlar menyusi
 api('setMyCommands', ['commands' => [
+    ['command' => 'sertifikat', 'description' => 'Sertifikat testi (BMBA formatida)'],
+    ['command' => 'natijalarim', 'description' => 'Natijalarim'],
     ['command' => 'newquiz', 'description' => 'Yangi test yaratish'],
     ['command' => 'mytests', 'description' => 'Mening testlarim'],
     ['command' => 'test', 'description' => 'Tayyor testlar'],

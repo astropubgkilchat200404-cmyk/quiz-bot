@@ -173,14 +173,20 @@ function private_message($msg)
     }
     if ($cmd === '/start' || $cmd === '/help') {
         $st['step'] = null; set_state($uid, $st);
-        return say($chat, "👋 Salom! Bu bot yordamida savollar va to'g'ri javoblari bo'lgan test (viktorina) yaratasiz, "
-            . "keyin uni shu yerda yoki guruhda o'tkazasiz.\n\n"
-            . "/newquiz — yangi test yaratish\n/mytests — mening testlarim\n/lab — laboratoriya testlari (139 savol)\n/funk — funksional diagnostika testlari (500 savol)\n"
-            . "/stop — joriy testni to'xtatish\n/help — yordam",
-            kb([[btn('➕ Yangi test yaratish', 'nw')], [btn('📚 Mening testlarim', 'my')],
-                [btn('📚 Tayyor testlar', 'ct:menu')]]));
+        $nm = h($msg['from']['first_name'] ?? '');
+        return say($chat, "🧬 <b>" . ($nm !== '' ? "$nm, " : '') . "BioKimyoAtm botiga xush kelibsiz!</b>\n\n"
+            . "🎓 <b>Sertifikat testi</b> — milliy sertifikat (BMBA) formatidagi 30 ta biologiya varianti. Javoblaringizni yozasiz, bot darhol tekshiradi. " . MS_PASS . "% va undan yuqori natija uchun sertifikat beriladi\n"
+            . "📚 <b>Tayyor testlar</b> — laboratoriya, funksional diagnostika va boshqa testlar\n"
+            . "👤 <b>Natijalarim</b> — sizning natijalaringiz va sertifikatlaringiz\n"
+            . "➕ <b>Test yaratish</b> — o'z testingizni tuzib, guruhda o'tkazing\n\n"
+            . "/stop — joriy testni to'xtatish",
+            kb([[btn('🎓 Sertifikat testi', 'ms:menu')],
+                [btn('📚 Tayyor testlar', 'ct:menu'), btn('👤 Natijalarim', 'ms:me')],
+                [btn('➕ Yangi test yaratish', 'nw'), btn('🗂 Mening testlarim', 'my')]]));
     }
     if ($cmd === '/id') return say($chat, 'Sizning ID: <code>' . $uid . '</code>');
+    if ($cmd === '/sertifikat') { $st['step'] = null; set_state($uid, $st); return ms_menu($chat); }
+    if ($cmd === '/natijalarim') return ms_my_results($chat, $uid);
     if ($cmd === '/newquiz') return start_create($chat, $uid);
     if ($cmd === '/mytests' || $cmd === '/myquizzes') return list_my($chat, $uid);
     if ($cmd === '/lab') return list_cat($chat, 'lab');
@@ -195,6 +201,9 @@ function private_message($msg)
         $st['step'] = null; set_state($uid, $st);
         return say($chat, 'Bekor qilindi.', nokb());
     }
+
+    // --- sertifikat testi javoblari ---
+    if (in_array($st['step'], ['ms1', 'ms2', 'ms_name'], true)) return ms_on_text($msg, $st);
 
     // --- bosqichma-bosqich yaratish ---
     switch ($st['step']) {
@@ -603,6 +612,7 @@ function on_callback($cq)
     if ($act === 'sp') { $ans(); return stop_game($chat, $uid); }
     if ($act === 'nw') { $ans(); return start_create($chat, $uid); }
     if ($act === 'my') { $ans(); return list_my($chat, $uid); }
+    if ($act === 'ms') return ms_callback($cq, $id, $arg);
     if ($act === 'ct') { $ans(); return $id === 'menu' ? cat_menu($chat) : list_cat($chat, $id); }
     if (!$chat) return $ans();
 
@@ -703,6 +713,8 @@ function group_message($msg)
         return say($chat, "Guruhda test o'tkazish uchun /test bosing yoki botning shaxsiy chatida test yaratib, «👥 Guruhda boshlash» tugmasidan foydalaning.\n/stop — testni to'xtatish",
             kb([[ubtn('➕ Test yaratish', 'https://t.me/' . me() . '?start')]]));
 }
+
+require __DIR__ . '/ms.php';
 
 // =================== Kirish nuqtasi ===================
 $IS_TICK = isset($_GET['tick']) && hash_equals(WEBHOOK_SECRET, (string)($_GET['key'] ?? ''));
