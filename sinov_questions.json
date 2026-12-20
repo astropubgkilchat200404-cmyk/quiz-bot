@@ -1,0 +1,7 @@
+[
+ {"n": 1, "q": "Hujayraning \"energiya stansiyasi\" deb qaysi organoid ataladi?", "o": ["Ribosoma", "Mitoxondriya", "Golji apparati", "Lizosoma"], "a": 1},
+ {"n": 2, "q": "Oqsil sintezi hujayraning qaysi organoidida boradi?", "o": ["Ribosomada", "Lizosomada", "Vakuolada", "Sentriolada"], "a": 0},
+ {"n": 3, "q": "Fotosintez o‘simlik hujayrasining qaysi organoidida boradi?", "o": ["Mitoxondriyada", "Yadroda", "Xloroplastda", "Ribosomada"], "a": 2},
+ {"n": 4, "q": "Quyidagi azotli asoslardan qaysi biri DNK tarkibida uchramaydi?", "o": ["Adenin", "Guanin", "Sitozin", "Urasil"], "a": 3},
+ {"n": 5, "q": "Odamning somatik (tana) hujayralarida nechta xromosoma bor?", "o": ["23 ta", "46 ta", "44 ta", "48 ta"], "a": 1}
+]

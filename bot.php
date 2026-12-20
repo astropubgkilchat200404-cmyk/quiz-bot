@@ -31,8 +31,14 @@ register_shutdown_function(function () {
 
 $TIMES = [10 => '10 soniya', 15 => '15 soniya', 20 => '20 soniya', 30 => '30 soniya', 45 => '45 soniya',
     60 => '1 daqiqa', 120 => '2 daqiqa', 180 => '3 daqiqa', 300 => '5 daqiqa'];
-$CATS = ['lab' => ['🧪 Laboratoriya testlari', 'Biologiya, 203-guruh', 7],
-    'funk' => ['🩺 Funksional diagnostika', 'Hamshiralar uchun yakuniy nazorat testi, 500 savol', 25]];
+// Tayyor bo'limlar: kalit => [tugma nomi, tavsif, savollar fayli, test nomi]
+// Yangi bo'lim qo'shish uchun shu yerga bir qator va savollar faylini qo'shish kifoya.
+$CATS = [
+    'lab' => ['🧪 Laboratoriya testlari', "Biologiya yo'nalishi, 203-guruh", 'lab_questions.json', 'Laboratoriya'],
+    'funk' => ['🩺 Funksional diagnostika', 'Funksional diagnostika hamshirasi — yakuniy nazorat testi', 'funk_questions.json', 'Funksional diagnostika'],
+    'sinov' => ['🔬 Sinov', "Sinov bo'limi: umumiy biologiya, 5 savol", 'sinov_questions.json', 'Sinov'],
+];
+if (!defined('PART_SIZE')) define('PART_SIZE', 20);
 $SHUF = ['all' => 'Hammasini aralashtirish', 'none' => 'Aralashtirmaslik',
     'q' => 'Faqat savollarni aralashtirish', 'a' => 'Faqat javoblarni aralashtirish'];
 
@@ -172,7 +178,7 @@ function private_message($msg)
             . "/newquiz — yangi test yaratish\n/mytests — mening testlarim\n/lab — laboratoriya testlari (139 savol)\n/funk — funksional diagnostika testlari (500 savol)\n"
             . "/stop — joriy testni to'xtatish\n/help — yordam",
             kb([[btn('➕ Yangi test yaratish', 'nw')], [btn('📚 Mening testlarim', 'my')],
-                [btn('🧪 Laboratoriya testlari', 'ct:lab')], [btn('🩺 Funksional diagnostika', 'ct:funk')]]));
+                [btn('📚 Tayyor testlar', 'ct:menu')]]));
     }
     if ($cmd === '/id') return say($chat, 'Sizning ID: <code>' . $uid . '</code>');
     if ($cmd === '/newquiz') return start_create($chat, $uid);
@@ -294,11 +300,42 @@ function list_my($chat, $uid)
     if (!$lines) return say($chat, "Sizda hali test yo'q. /newquiz bilan yarating.");
     say($chat, "📚 <b>Mening testlarim</b>\n\n" . implode("\n\n", $lines));
 }
+/** Bo'lim testlarini savollar faylidan yaratadi; fayl o'zgargan bo'lsa yangilaydi. */
+function seed_cats()
+{
+    global $CATS;
+    $mark = load('', 'seeded') ?: [];
+    $changed = false;
+    foreach ($CATS as $cat => $c) {
+        $file = __DIR__ . '/' . $c[2];
+        $mt = @filemtime($file);
+        if (!$mt || ($mark[$cat]['mt'] ?? 0) == $mt) continue;
+        $all = json_decode(file_get_contents($file), true);
+        if (!$all) continue;
+        $parts = array_chunk($all, PART_SIZE);
+        foreach ($parts as $i => $part) {
+            $id = $cat . ($i + 1);
+            $old = load('quiz', $id) ?: [];
+            store('quiz', $id, ['id' => $id, 'owner' => ADMIN_ID,
+                'title' => $c[3] . ' ' . ($i + 1) . '-qism (' . $part[0]['n'] . '–' . end($part)['n'] . ')',
+                'desc' => $c[1], 'time' => $old['time'] ?? 30, 'shuffle' => $old['shuffle'] ?? 'none',
+                'questions' => array_map(function ($x) { return ['q' => $x['n'] . '. ' . $x['q'], 'o' => $x['o'], 'a' => $x['a'], 'e' => $x['e'] ?? '', 'm' => null]; }, $part),
+                'created' => $old['created'] ?? time(), 'plays' => $old['plays'] ?? 0, 'people' => $old['people'] ?? []]);
+        }
+        for ($i = count($parts) + 1; load('quiz', $cat . $i); $i++) drop('quiz', $cat . $i); // ortiqcha qismlar
+        $mark[$cat] = ['mt' => $mt, 'parts' => count($parts)];
+        $changed = true;
+    }
+    if ($changed) store('', 'seeded', $mark);
+    return $mark;
+}
+
 function list_cat($chat, $cat)
 {
     global $CATS;
     if (!isset($CATS[$cat])) return;
-    list($name, $desc, $n) = $CATS[$cat];
+    $name = $CATS[$cat][0]; $desc = $CATS[$cat][1];
+    $n = seed_cats()[$cat]['parts'] ?? 0;
     $act = $chat < 0 ? 'st:' : 'cd:';
     $btns = [];
     for ($i = 1; $i <= $n; $i++) if ($q = load('quiz', $cat . $i)) {
@@ -630,7 +667,8 @@ function on_inline($iq)
             if ($q && ($qs === '' || stripos($q['title'], $qs) !== false)) $ids[] = $id;
         }
         global $CATS;
-        foreach ($CATS as $c => $info) for ($i = 1; $i <= $info[2]; $i++) {
+        $seeded = seed_cats();
+        foreach ($CATS as $c => $info) for ($i = 1; $i <= ($seeded[$c]['parts'] ?? 0); $i++) {
             $q = load('quiz', $c . $i);
             if ($q && ($qs === '' || stripos($q['title'], $qs) !== false)) $ids[] = $c . $i;
         }
@@ -693,6 +731,7 @@ if ($IS_TICK) {
 
 $u = json_decode(file_get_contents('php://input'), true);
 if (!$u) exit('ok');
+seed_cats();
 
 if (isset($u['message'])) {
     $msg = $u['message'];
