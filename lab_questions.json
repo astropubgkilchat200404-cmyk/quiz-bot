@@ -1,0 +1,1531 @@
+[
+ {
+  "n": 1,
+  "q": "Klassik asab-mushak preparati qaysi mushak va asabdan tayyorlanadi?",
+  "o": [
+   "Son mushagi va yuz asabi",
+   "Qorin mushagi va adashgan asab",
+   "Boldir mushagi va quymich asabi",
+   "Yelka mushagi va tirsak asabi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 2,
+  "q": "Nerv-muskul preparati baqaning qaysi a’zolaridan tayyorlanadi?",
+  "o": [
+   "Orqa oyoqlaridan",
+   "Old oyoqlaridan",
+   "Boshidan",
+   "Ichki a’zolaridan"
+  ],
+  "a": 0
+ },
+ {
+  "n": 3,
+  "q": "Baqaning orqa miyasi qanday usulda buziladi?",
+  "o": [
+   "Qaychi bilan boshini butunlay kesib",
+   "Pinset bilan umurtqani sindirib",
+   "Ringer eritmasiga botirib",
+   "Umurtqa pog‘onasi kanaliga zond kiritib"
+  ],
+  "a": 3
+ },
+ {
+  "n": 4,
+  "q": "Preparatni ajratib olish vaqtida to‘qimalarga doimo nima tomizib turiladi?",
+  "o": [
+   "Distillangan suv",
+   "Ringer eritmasi",
+   "Etil spirti",
+   "Sulfat kislota eritmasi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 5,
+  "q": "Asabning biror qismini ko‘tarish kerak bo‘lsa, qaysi asbobdan foydalaniladi?",
+  "o": [
+   "Anatomik pinset",
+   "Shisha ilgakcha",
+   "Katta qaychi",
+   "To‘g‘nag‘ich nina"
+  ],
+  "a": 1
+ },
+ {
+  "n": 6,
+  "q": "Preparat tayyorlashda asabga nisbatan qaysi qoida to‘g‘ri?",
+  "o": [
+   "Asabni pinset bilan mahkam qisib ushlash kerak",
+   "Asabni qaychi bilan tortib ajratish kerak",
+   "Asabni quruq holda qoldirish kerak",
+   "Asabni tortmaslik va ezmaslik kerak"
+  ],
+  "a": 3
+ },
+ {
+  "n": 7,
+  "q": "Boldir muskulining payi qanday nomlanadi?",
+  "o": [
+   "Axill payi",
+   "Tizza payi",
+   "Yelka payi",
+   "Son payi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 8,
+  "q": "Tayyor nerv-muskul preparati nimalardan iborat?",
+  "o": [
+   "Faqat boldir muskulidan",
+   "Yurak va o‘pkadan",
+   "Umurtqa qoldig‘i, quymich asabi va boldir muskulidan",
+   "Son suyagi va teridan"
+  ],
+  "a": 2
+ },
+ {
+  "n": 9,
+  "q": "Baqa tanasi ikkiga bo‘linganda umurtqa pog‘onasidan qancha qoldiriladi?",
+  "o": [
+   "Taxminan 5 sm",
+   "Taxminan 10 sm",
+   "Taxminan 1 sm",
+   "Umurtqa umuman qoldirilmaydi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 10,
+  "q": "Ajratilgan ikkinchi oyoq nimaga solib qo‘yiladi?",
+  "o": [
+   "Ringer eritmasiga",
+   "Sulfat kislota eritmasiga",
+   "Spirtga",
+   "Quruq taxtachaga"
+  ],
+  "a": 0
+ },
+ {
+  "n": 11,
+  "q": "Nerv-muskul preparatini tayyorlash ishidan maqsad nima?",
+  "o": [
+   "Ko‘rish o‘tkirligini aniqlash",
+   "Refleks vaqtini o‘lchash",
+   "Ko‘rish maydonini aniqlash",
+   "Baqaning orqa oyoqlaridan preparat tayyorlash usulini o‘rganish"
+  ],
+  "a": 3
+ },
+ {
+  "n": 12,
+  "q": "Quyidagilardan qaysi biri nerv-muskul preparatini tayyorlash uchun kerakli jihoz hisoblanmaydi?",
+  "o": [
+   "Zond",
+   "Sivtsev-Golovin jadvali",
+   "Shisha ilgakcha",
+   "Ringer eritmasi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 13,
+  "q": "Mushak va asabning fiziologik xossalarini o‘rganish uchun ko‘pincha nimadan foydalaniladi?",
+  "o": [
+   "Quyonning yuragidan",
+   "Baqaning orqa oyog‘idan tayyorlangan nerv-muskul preparatidan",
+   "Odam mushagidan",
+   "Kalamushning miyasidan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 14,
+  "q": "Baqaning ustki jag‘i qayerdan kesib tashlanadi?",
+  "o": [
+   "Burun uchidan",
+   "Qorin sohasidan",
+   "Oyoq panjasidan",
+   "Ko‘zlarining orqasidan"
+  ],
+  "a": 3
+ },
+ {
+  "n": 15,
+  "q": "Galvanning birinchi tajribasi qanday pinset yordamida o‘tkaziladi?",
+  "o": [
+   "Mis va rux plastinkalaridan iborat pinset",
+   "Faqat temir plastinkali pinset",
+   "Mis va alyuminiy plastinkali pinset",
+   "Shisha pinset"
+  ],
+  "a": 0
+ },
+ {
+  "n": 16,
+  "q": "Galvanning birinchi tajribasida galvanik pinsetning mis plastinkasi nimaning ildizlari tagiga kiritiladi?",
+  "o": [
+   "Boldir muskulining",
+   "Orqa miyaning",
+   "Quymich asabining",
+   "Yurakning"
+  ],
+  "a": 1
+ },
+ {
+  "n": 17,
+  "q": "Galvanning birinchi tajribasida oyoq muskullari qachon qisqaradi?",
+  "o": [
+   "Mis plastinka olib tashlanganda",
+   "Preparat Ringer eritmasiga solinganda",
+   "Baqa oyog‘i rux plastinkaga tekkanida",
+   "Asab qirqilganda"
+  ],
+  "a": 2
+ },
+ {
+  "n": 18,
+  "q": "Galvanning ikkinchi tajribasida preparat muskuli bilan nima qilinadi?",
+  "o": [
+   "Muskulning bir qismi yuzalab kesiladi",
+   "Muskul sulfat kislotaga botiriladi",
+   "Muskul muzlatiladi",
+   "Muskul butunlay olib tashlanadi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 19,
+  "q": "Galvanning ikkinchi tajribada asab muskulning qaysi qismlariga bir vaqtda tegiziladi?",
+  "o": [
+   "Faqat jarohatlangan qismiga",
+   "Faqat jarohatlanmagan qismiga",
+   "Muskul payiga",
+   "Jarohatlangan va jarohatlanmagan qismlariga"
+  ],
+  "a": 3
+ },
+ {
+  "n": 20,
+  "q": "Galvanning ikkinchi tajribasida muskul qisqarishi qaysi tok ta’sirida yuzaga keladi?",
+  "o": [
+   "Harakat toki",
+   "Tinchlik toki",
+   "Induksion tok",
+   "O‘zgaruvchan tok"
+  ],
+  "a": 1
+ },
+ {
+  "n": 21,
+  "q": "Tinchlik tokini galvanometr yordamida kuzatishda elektrodlar qanday qo‘yiladi?",
+  "o": [
+   "Ikkalasi ham jarohatlangan yuzaga",
+   "Biri muskulning jarohatlangan, ikkinchisi jarohatlanmagan yuzasiga",
+   "Ikkalasi ham jarohatlanmagan yuzaga",
+   "Biri asabga, ikkinchisi terisiga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 22,
+  "q": "Elektrodlar o‘rni almashtirilsa, galvanometr strelkasi qanday o‘zgaradi?",
+  "o": [
+   "Strelka harakatsiz qoladi",
+   "Tok kuchi ikki barobar oshadi",
+   "Tok yo‘qoladi",
+   "Tok yo‘nalishi o‘zgaradi"
+  ],
+  "a": 3
+ },
+ {
+  "n": 23,
+  "q": "Tinchlik tokida muskulning jarohatlangan qismi jarohatlanmagan qismiga nisbatan qanday zaryadlanadi?",
+  "o": [
+   "Manfiy",
+   "Musbat",
+   "Neytral",
+   "Zaryadlanmaydi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 24,
+  "q": "Tinchlik toki nimaga bog‘liq holda yuzaga keladi?",
+  "o": [
+   "Mushakning qisqarish kuchiga",
+   "Tashqi tok manbaiga",
+   "Hujayra membranasining tashqi va ichki tomoni orasidagi potensiallar farqiga",
+   "Ringer eritmasining haroratiga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 25,
+  "q": "Galvani tajribalari tirik to‘qimalarda nimaning mavjudligini ko‘rsatadi?",
+  "o": [
+   "Faqat issiqlik ajralishi",
+   "Faqat kimyoviy reaksiyalar",
+   "Bioelektrik hodisalar",
+   "Magnit maydon"
+  ],
+  "a": 2
+ },
+ {
+  "n": 26,
+  "q": "Qo‘zg‘aluvchi to‘qimalardagi bioelektrik hodisalar qanday usullar bilan aniqlanadi?",
+  "o": [
+   "Biologik yoki elektrofiziologik usullar bilan",
+   "Faqat rentgen nurlari bilan",
+   "Faqat mikroskop yordamida",
+   "Faqat kimyoviy tahlil bilan"
+  ],
+  "a": 0
+ },
+ {
+  "n": 27,
+  "q": "Galvanning birinchi tajribasidan maqsad nima?",
+  "o": [
+   "Harakat tokini o‘lchash",
+   "Refleks vaqtini aniqlash",
+   "Ikkilamchi tetanus hosil qilish",
+   "Tinchlik tokini aniqlab, unga ishonch hosil qilish"
+  ],
+  "a": 3
+ },
+ {
+  "n": 28,
+  "q": "Matteuchi o‘z tajribasini qaysi yilda o‘tkazgan?",
+  "o": [
+   "1862-yilda",
+   "1840-yilda",
+   "1901-yilda",
+   "1791-yilda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 29,
+  "q": "Matteuchi tajribasi nimani isbotladi?",
+  "o": [
+   "Tinchlik tokining mavjud emasligini",
+   "Qisqarayotgan mushakda hosil bo‘lgan tok boshqa preparat asabini ta’sirlay olishini",
+   "Orqa miyada tormozlanish borligini",
+   "Ko‘zning ko‘r dog‘i borligini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 30,
+  "q": "Mushak qo‘zg‘alganda hosil bo‘ladigan toklar qanday nomlandi?",
+  "o": [
+   "Tinchlik toklari",
+   "Doimiy toklar",
+   "Qisqa tutashuv toklari",
+   "Harakat toklari"
+  ],
+  "a": 3
+ },
+ {
+  "n": 31,
+  "q": "Matteuchi tajribasida ikkinchi preparatning asabi qayerga tashlanadi?",
+  "o": [
+   "Birinchi preparatning boldir muskuli ustiga",
+   "Galvanometr elektrodlari ustiga",
+   "Ringer eritmasi solingan idishga",
+   "Birinchi preparatning asabi ustiga"
+  ],
+  "a": 0
+ },
+ {
+  "n": 32,
+  "q": "Matteuchi tajribasida birinchi preparat asabi nima bilan ta’sirlanadi?",
+  "o": [
+   "Sulfat kislota bilan",
+   "Osh tuzi kristali bilan",
+   "Kuchi o‘rtacha induksion tok bilan",
+   "Mexanik bolg‘acha bilan"
+  ],
+  "a": 2
+ },
+ {
+  "n": 33,
+  "q": "Matteuchi tajribasida ikkinchi preparat muskulining qisqarishi qanday hodisa deyiladi?",
+  "o": [
+   "Parabioz",
+   "Akkomodatsiya",
+   "Ikkilamchi tetanus",
+   "Markaziy tormozlanish"
+  ],
+  "a": 2
+ },
+ {
+  "n": 34,
+  "q": "Reoskopik oyoq deb nimaga aytiladi?",
+  "o": [
+   "Quymich asabi tizza bo‘g‘imigacha ajratilgan baqa oyog‘i preparatiga",
+   "Faqat ajratilgan yurak preparatiga",
+   "Terisi shilingan butun baqaga",
+   "Galvanometr strelkasiga"
+  ],
+  "a": 0
+ },
+ {
+  "n": 35,
+  "q": "Matteuchi tajribasidan maqsad nima?",
+  "o": [
+   "Tinchlik tokini galvanometrda o‘lchash",
+   "Refleks yoyi butunligini tahlil qilish",
+   "Ko‘rish maydonini aniqlash",
+   "Tirik to‘qimalarda harakat toki borligiga ishonch hosil qilish"
+  ],
+  "a": 3
+ },
+ {
+  "n": 36,
+  "q": "Matteuchi tajribasida ikkala preparat qanday taxtacha ustiga joylashtiriladi?",
+  "o": [
+   "Ringer eritmasi bilan to‘ldirilgan idishga",
+   "Quruq taxtacha ustiga",
+   "Sulfat kislotali filtr qog‘ozi ustiga",
+   "Muzli idishga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 37,
+  "q": "Harakat toki nima?",
+  "o": [
+   "Dam olayotgan to‘qimadagi o‘zgarmas potensiallar farqi",
+   "Qo‘zg‘alish paytida to‘qimada hosil bo‘ladigan bioelektrik potensial tebranishi",
+   "Tashqi manbadan berilgan induksion tok",
+   "Galvanometr zanjiridagi tok"
+  ],
+  "a": 1
+ },
+ {
+  "n": 38,
+  "q": "Harakat potensialining asosiy fazalari qaysilar?",
+  "o": [
+   "Absolyut va nisbiy refrakterlik",
+   "Tenglashtiruvchi va paradoksal",
+   "Akkomodatsiya va adaptatsiya",
+   "Depolyarizatsiya va repolyarizatsiya"
+  ],
+  "a": 3
+ },
+ {
+  "n": 39,
+  "q": "Absolyut refrakterlik fazasida to‘qimaning qo‘zg‘aluvchanligi qanday bo‘ladi?",
+  "o": [
+   "Butunlay yo‘qoladi",
+   "Oshib ketadi",
+   "Normal holatda bo‘ladi",
+   "Biroz pasayadi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 40,
+  "q": "Refrakterlik fazalari qaysilar?",
+  "o": [
+   "Tenglashtiruvchi va tormozlovchi",
+   "Depolyarizatsiya va giperpolyarizatsiya",
+   "Absolyut va nisbiy refrakterlik",
+   "Tinchlik va faollik"
+  ],
+  "a": 2
+ },
+ {
+  "n": 41,
+  "q": "Parabioz nima?",
+  "o": [
+   "To‘qimaning qo‘zg‘aluvchanligi keskin oshishi",
+   "Ikkita preparat o‘rtasidagi tok almashinuvi",
+   "Kuchli ta’sirdan qo‘zg‘aluvchanlik va o‘tkazuvchanlik pasayib, chegaralangan holatga o‘tishi",
+   "Muskulning to‘liq bo‘shashishi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 42,
+  "q": "Parabiozning fazalari qaysilar?",
+  "o": [
+   "Tenglashtiruvchi, paradoksal va tormozlovchi",
+   "Absolyut, nisbiy va supernormal",
+   "Latent, depolyarizatsiya va repolyarizatsiya",
+   "Tinch, qo‘zg‘algan va tormozlangan"
+  ],
+  "a": 0
+ },
+ {
+  "n": 43,
+  "q": "I.M. Sechenov markaziy tormozlanishni qaysi yilda kuzatgan?",
+  "o": [
+   "1840-yilda",
+   "1901-yilda",
+   "1791-yilda",
+   "1862-yilda"
+  ],
+  "a": 3
+ },
+ {
+  "n": 44,
+  "q": "Sechenov tajribasi nimani isbotladi?",
+  "o": [
+   "Tinchlik toki mavjudligini",
+   "Markaziy asab tizimida tormozlanish jarayoni mavjudligini",
+   "Ikkilamchi tetanus hosil bo‘lishini",
+   "Ko‘rish maydoni chegarasini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 45,
+  "q": "Tormozlanish deb qanday jarayonga aytiladi?",
+  "o": [
+   "Faoliyat kuchayadigan jarayonga",
+   "Faoliyat pasayadigan yoki unga qarshilik qilinadigan jarayonga",
+   "Faqat mushak qisqarishiga",
+   "Faqat nerv tolasida tok hosil bo‘lishiga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 46,
+  "q": "Bosh miyaning qaysi bo‘limi ta’sirlanganda orqa miya reflekslari tormozlanadi?",
+  "o": [
+   "Yarim sharlar po‘stlog‘i",
+   "Miyacha",
+   "Uzunchoq miya",
+   "Oraliq miya (ko‘rish do‘mboqlari)"
+  ],
+  "a": 3
+ },
+ {
+  "n": 47,
+  "q": "Sechenov tajribasida ko‘rish do‘mboqlarining kesilgan yuzasiga nima qo‘yiladi?",
+  "o": [
+   "NaCl kristali",
+   "Shakar kristali",
+   "Sulfat kislota tomchisi",
+   "Ringer eritmasi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 48,
+  "q": "Sechenov tajribasida refleks chaqirish uchun baqa oyog‘i nimaga tushiriladi?",
+  "o": [
+   "Osh tuzi eritmasiga",
+   "Sovuq suvga",
+   "Sulfat kislota eritmasiga",
+   "Ringer eritmasiga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 49,
+  "q": "Tuz kristalini qo‘yishdan oldin ko‘rish do‘mbog‘i nima uchun paxta bilan quritiladi?",
+  "o": [
+   "Qon ketishini tezlatish uchun",
+   "Refleksni kuchaytirish uchun",
+   "Tuz erib, uzunchoq va orqa miyaga oqib tushmasligi uchun",
+   "Miya haroratini oshirish uchun"
+  ],
+  "a": 2
+ },
+ {
+  "n": 50,
+  "q": "Tuz kristali qo‘yilgandan keyin refleks vaqti qanday o‘zgaradi?",
+  "o": [
+   "Uzayadi yoki refleks umuman namoyon bo‘lmaydi",
+   "Qisqaradi",
+   "O‘zgarmaydi",
+   "Avval qisqaradi, keyin yo‘qoladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 51,
+  "q": "Tuz olib tashlangach, miya yuzasi nima bilan yuviladi?",
+  "o": [
+   "Sulfat kislota bilan",
+   "Spirt bilan",
+   "Distillangan suv bilan",
+   "Fiziologik eritma bilan"
+  ],
+  "a": 3
+ },
+ {
+  "n": 52,
+  "q": "Refleks vaqti qaysi usul bilan aniqlanadi?",
+  "o": [
+   "Perimetriya usuli bilan",
+   "Tyurk usuli bilan",
+   "Matteuchi usuli bilan",
+   "Mariotto usuli bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 53,
+  "q": "Sovuqqonli hayvonlar uchun izoosmotik eritma sifatida qaysi eritma ishlatiladi?",
+  "o": [
+   "0,9% li natriy xlorid eritmasi",
+   "0,65% li natriy xlorid eritmasi",
+   "5% li glyukoza eritmasi",
+   "0,3% li sulfat kislota eritmasi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 54,
+  "q": "Sechenov tajribasida baqa boshining terisi qanday shaklda qirqiladi?",
+  "o": [
+   "Doira shaklida",
+   "Ko‘ndalang to‘g‘ri chiziq bo‘ylab",
+   "Spiral shaklida",
+   "P harfi shaklida"
+  ],
+  "a": 3
+ },
+ {
+  "n": 55,
+  "q": "Sechenov tajribasida tayyorlangan baqa tajriba davomida qayerga osib qo‘yiladi?",
+  "o": [
+   "Shtativ ilmog‘iga",
+   "Taxtachaga mixlanadi",
+   "Stakan ichiga solinadi",
+   "Qo‘lda ushlab turiladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 56,
+  "q": "Tajribada tuz kristali ta’sirida ko‘rish do‘mboqlarida qanday jarayon kuchayadi?",
+  "o": [
+   "Orqa miya neyronlarining qo‘zg‘alishi",
+   "Muskul retseptorlarining faollashishi",
+   "Tormozlovchi markazlarning qo‘zg‘alishi, bu orqa miya neyronlarini tormozlaydi",
+   "Sezuvchi nerv tolasi o‘tkazuvchanligining oshishi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 57,
+  "q": "Refleks yoyi deb nimaga aytiladi?",
+  "o": [
+   "Faqat markaziy asab tizimining ichki tuzilmasiga",
+   "Mushak tolalarining to‘plamiga",
+   "Qo‘zg‘alishning retseptordan ishchi organgacha bosib o‘tgan yo‘liga",
+   "Qon tomirlar tarmog‘iga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 58,
+  "q": "Umumiy ko‘rinishda refleks yoyi nechta qismdan iborat?",
+  "o": [
+   "5 ta",
+   "3 ta",
+   "7 ta",
+   "10 ta"
+  ],
+  "a": 0
+ },
+ {
+  "n": 59,
+  "q": "Refleks yoyining birinchi qismi qaysi?",
+  "o": [
+   "Effektor",
+   "Markaziy asab",
+   "Efferent tola",
+   "Retseptor"
+  ],
+  "a": 3
+ },
+ {
+  "n": 60,
+  "q": "Afferent (sezuvchi) asab tolasi qanday vazifani bajaradi?",
+  "o": [
+   "Qo‘zg‘alishni markazdan ishchi organga o‘tkazadi",
+   "Qo‘zg‘alishni retseptordan markaziy asab tizimiga o‘tkazadi",
+   "Mushakni qisqartiradi",
+   "Tashqi ta’sirni qabul qiladi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 61,
+  "q": "Efferent (harakatlantiruvchi) asab tolasi qanday vazifani bajaradi?",
+  "o": [
+   "Qo‘zg‘alishni retseptordan markazga o‘tkazadi",
+   "Qo‘zg‘alishni markaziy asabdan ishchi organga o‘tkazadi",
+   "Tashqi ta’sirni qabul qiladi",
+   "Qo‘zg‘alishni tormozlaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 62,
+  "q": "Refleks yoyining oxirgi, beshinchi qismi qaysi?",
+  "o": [
+   "Retseptor",
+   "Afferent tola",
+   "Markaziy asab",
+   "Effektor (ishchi organ)"
+  ],
+  "a": 3
+ },
+ {
+  "n": 63,
+  "q": "Refleks sodir bo‘lishi uchun refleks yoyi qanday bo‘lishi zarur?",
+  "o": [
+   "Bir butun (yaxlit)",
+   "Faqat ikki qismli",
+   "Faqat markaziy qismi saqlangan",
+   "Faqat effektor saqlangan"
+  ],
+  "a": 0
+ },
+ {
+  "n": 64,
+  "q": "Terisi shilib tashlangan oyoq panjasi kislotaga tegizilganda refleks bo‘lmaydi. Sababi nima?",
+  "o": [
+   "Efferent tola qirqilgan",
+   "Mushak yo‘q bo‘lgan",
+   "Retseptorlar olib tashlangan",
+   "Orqa miya jarohatlangan"
+  ],
+  "a": 2
+ },
+ {
+  "n": 65,
+  "q": "Nervi qirqilgan oyoq panjasi kislotaga tegizilganda javob reaksiyasi yo‘qoladi. Sababi nima?",
+  "o": [
+   "Retseptorlar olib tashlangan",
+   "Effektor bo‘lmagan",
+   "Refleks yoyining o‘tkazuvchi qismi qirqilgan",
+   "Kislota kuchsiz bo‘lgan"
+  ],
+  "a": 2
+ },
+ {
+  "n": 66,
+  "q": "Orqa miya jarohatlangandan so‘ng kislotali qog‘oz bilan ta’sirlansa, refleks nima uchun bo‘lmaydi?",
+  "o": [
+   "Nerv markazlari jarohatlangan",
+   "Retseptorlar yo‘qolgan",
+   "Mushaklar yo‘q bo‘lgan",
+   "Ringer eritmasi yetishmagan"
+  ],
+  "a": 0
+ },
+ {
+  "n": 67,
+  "q": "Kislotaga botirilgan filtr qog‘ozi butun orqa miyali baqaning ko‘krak terisiga qo‘yilsa nima kuzatiladi?",
+  "o": [
+   "Orqa oyoq muskullarining bo‘shashishi",
+   "Hech qanday o‘zgarish bo‘lmaydi",
+   "Yurak urishining to‘xtashi",
+   "Old oyoq muskullarining refleks qisqarishi"
+  ],
+  "a": 3
+ },
+ {
+  "n": 68,
+  "q": "Refleks deb nimaga aytiladi?",
+  "o": [
+   "Retseptorlar ta’sirlanganda markaziy asab tizimi ishtirokida organizmning javob reaksiyasiga",
+   "Mushakning o‘z-o‘zidan qisqarishiga",
+   "Faqat bosh miya po‘stlog‘ining faoliyatiga",
+   "Qonning tomirlar orqali oqishiga"
+  ],
+  "a": 0
+ },
+ {
+  "n": 69,
+  "q": "Refleks vaqti deb nimaga aytiladi?",
+  "o": [
+   "Mushakning to‘liq bo‘shashish vaqtiga",
+   "Qo‘zg‘alishning faqat afferent tola bo‘ylab o‘tish vaqtiga",
+   "Retseptorga ta’sir berilgandan ishchi organ javob bergunga qadar ketgan vaqtga",
+   "Tajribaning umumiy davomiyligiga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 70,
+  "q": "Tyurk usulida vaqt qaysi asbob bilan o‘lchanadi?",
+  "o": [
+   "Galvanometr",
+   "Perimetr",
+   "Sekundometr",
+   "Refleks bolg‘achasi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 71,
+  "q": "Tyurk usulida ta’sirlovchi sifatida nima ishlatiladi?",
+  "o": [
+   "Sulfat kislotaning turli konsentratsiyali eritmalari",
+   "Osh tuzi kristali",
+   "Induksion tok",
+   "Ringer eritmasi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 72,
+  "q": "Sulfat kislota konsentratsiyasi oshirilganda refleks vaqti qanday o‘zgaradi?",
+  "o": [
+   "Uzayadi",
+   "O‘zgarmaydi",
+   "Avval uzayadi, keyin o‘zgarmaydi",
+   "Qisqaradi"
+  ],
+  "a": 3
+ },
+ {
+  "n": 73,
+  "q": "Har bir tajribadan keyin baqa oyog‘i nima bilan yuvib tashlanadi?",
+  "o": [
+   "Spirt bilan",
+   "Suv bilan",
+   "Kislota bilan",
+   "Osh tuzi eritmasi bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 74,
+  "q": "Tyurk usulida refleks vaqtining nimaga bog‘liqligi o‘rganiladi?",
+  "o": [
+   "Baqaning jinsiga",
+   "Tajriba o‘tkaziladigan soatga",
+   "Shtativ balandligiga",
+   "Ta’sirlovchi kuchiga"
+  ],
+  "a": 3
+ },
+ {
+  "n": 75,
+  "q": "Tyurk usulidagi tajriba uchun baqa qanday tayyorlanadi?",
+  "o": [
+   "Bosh miyasi olib tashlanib, shtativ ilmog‘iga osiladi",
+   "Butun holda stolga yotqiziladi",
+   "Yurak va o‘pkasi olib tashlanib, suvga solinadi",
+   "Terisi to‘liq shilinadi va quritiladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 76,
+  "q": "Retseptiv maydon deb nimaga aytiladi?",
+  "o": [
+   "Mushakning qisqaruvchi qismiga",
+   "Orqa miyaning kulrang moddasiga",
+   "Ma’lum bir refleksni chaqiruvchi retseptorlar to‘plamiga",
+   "Asab tolasining miyelinli qismiga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 77,
+  "q": "Orqa miya qanday asosiy vazifalarni bajaradi?",
+  "o": [
+   "Faqat ko‘rish",
+   "Faqat gormon ishlab chiqarish",
+   "Reflektor va o‘tkazuvchi",
+   "Faqat qon hosil qilish"
+  ],
+  "a": 2
+ },
+ {
+  "n": 78,
+  "q": "Quyidagi sulfat kislota eritmalaridan qaysi biri ta’sirida refleks vaqti eng qisqa bo‘ladi?",
+  "o": [
+   "1,00% li",
+   "0,15% li",
+   "0,35% li",
+   "0,50% li"
+  ],
+  "a": 0
+ },
+ {
+  "n": 79,
+  "q": "Refleks vaqtining eng katta qismi nimaga sarflanadi?",
+  "o": [
+   "Qo‘zg‘alishning efferent tola bo‘ylab o‘tishiga",
+   "Mushakning bo‘shashishiga",
+   "Kislotaning suvga tushishiga",
+   "Qo‘zg‘alishning markaziy asab tizimidagi sinapslardan o‘tishiga"
+  ],
+  "a": 3
+ },
+ {
+  "n": 80,
+  "q": "Tizza refleksini chaqirish uchun bolg‘acha qayerga uriladi?",
+  "o": [
+   "Tizza kosasining ustiga",
+   "Tizza kosasi tagidagi to‘rt boshli mushak payiga",
+   "Boldirning orqa qismiga",
+   "Son suyagining tashqi yuziga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 81,
+  "q": "Tizza refleksida qaysi mushak qisqaradi?",
+  "o": [
+   "Boldirning uch boshli mushagi",
+   "Sonning to‘rt boshli mushagi",
+   "Yelkaning ikki boshli mushagi",
+   "Qorin to‘g‘ri mushagi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 82,
+  "q": "Tizza refleksining natijasi qanday?",
+  "o": [
+   "Tizza bo‘g‘imidan oyoqning bukilishi",
+   "Oyoq kaftining bukilishi",
+   "Qo‘lning ko‘tarilishi",
+   "Tizza bo‘g‘imidan oyoqning yozilishi"
+  ],
+  "a": 3
+ },
+ {
+  "n": 83,
+  "q": "Tizza refleksining markaziy neyronlari orqa miyaning qaysi segmentlarida joylashgan?",
+  "o": [
+   "3–4 bel segmentlarida",
+   "1–2 dumg‘aza segmentlarida",
+   "1–2 bo‘yin segmentlarida",
+   "5–6 ko‘krak segmentlarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 84,
+  "q": "Axillov refleksining markaziy neyronlari orqa miyaning qaysi segmentlarida joylashgan?",
+  "o": [
+   "3–4 bel segmentlarida",
+   "3–4 bo‘yin segmentlarida",
+   "1–2 dumg‘aza segmentlarida",
+   "7–8 ko‘krak segmentlarida"
+  ],
+  "a": 2
+ },
+ {
+  "n": 85,
+  "q": "Axillov refleksida qaysi mushak qisqaradi?",
+  "o": [
+   "Sonning to‘rt boshli mushagi",
+   "Yelkaning uch boshli mushagi",
+   "Boldirning uch boshli mushagi",
+   "Dumba mushagi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 86,
+  "q": "Axillov refleksining natijasi qanday?",
+  "o": [
+   "Oyoq kaftining to‘piqdan yozilishi",
+   "Oyoqning tizza bo‘g‘imidan yozilishi",
+   "Qo‘lning tirsakdan bukilishi",
+   "Ko‘z qorachig‘ining torayishi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 87,
+  "q": "Tizza refleksini tekshirishda sinaluvchi qanday o‘tiradi?",
+  "o": [
+   "Ikkala oyog‘ini yerga tirab, tik turib",
+   "Yotgan holda",
+   "Cho‘nqayib",
+   "Bir oyog‘ini ikkinchi oyog‘i ustiga tashlab"
+  ],
+  "a": 3
+ },
+ {
+  "n": 88,
+  "q": "Axillov refleksini tekshirishda sinaluvchi qanday holatda bo‘ladi?",
+  "o": [
+   "Bir oyog‘ini ikkinchisi ustiga tashlab o‘tiradi",
+   "Stulda tizzalab o‘tiradi, oyoq kaftlari osilib turadi",
+   "Tik turadi",
+   "Yonboshlab yotadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 89,
+  "q": "Pay reflekslari deb nimaga aytiladi?",
+  "o": [
+   "Teri ta’sirlanganda mushakning qisqarishiga",
+   "Mushak payiga bolg‘acha bilan urilganda mushakning refleks qisqarishiga",
+   "Ko‘z qorachig‘ining torayishiga",
+   "Hazm bezlarining sekretsiyasiga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 90,
+  "q": "Pay reflekslarini tekshirishda tekshiriladigan oyoq muskullari qanday holatda bo‘lishi kerak?",
+  "o": [
+   "Bo‘shashgan",
+   "Kuchli taranglashgan",
+   "Sovutilgan",
+   "Qisqargan"
+  ],
+  "a": 0
+ },
+ {
+  "n": 91,
+  "q": "Pay reflekslarini tekshirish uchun qaysi asbob ishlatiladi?",
+  "o": [
+   "Sekundometr",
+   "Perimetr",
+   "Refleks bolg‘achasi",
+   "Galvanometr"
+  ],
+  "a": 2
+ },
+ {
+  "n": 92,
+  "q": "Ko‘rish o‘tkirligi deb nimaga aytiladi?",
+  "o": [
+   "Ko‘zning rangni ajratish qobiliyatiga",
+   "Ko‘z atrofidagi ko‘rinadigan maydonga",
+   "Ko‘zning ikkita nur chiqarayotgan nuqtani alohida ko‘rish qobiliyatiga",
+   "Ko‘zning qorong‘ida ko‘rish qobiliyatiga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 93,
+  "q": "Normal ko‘z ikki nuqtani qanday ko‘rish burchagi ostida alohida ko‘radi?",
+  "o": [
+   "1 burchak daqiqasi",
+   "10 burchak daqiqasi",
+   "1 gradus",
+   "10 gradus"
+  ],
+  "a": 0
+ },
+ {
+  "n": 94,
+  "q": "Ikki nuqtani alohida ko‘rish uchun ularning to‘r pardadagi tasviri oralig‘i kamida qancha bo‘lishi kerak?",
+  "o": [
+   "1 mkm",
+   "0,5 mkm",
+   "10 mkm",
+   "4 mkm"
+  ],
+  "a": 3
+ },
+ {
+  "n": 95,
+  "q": "Nur chiqarayotgan ikki nuqta qachon qo‘shilib ko‘rinadi?",
+  "o": [
+   "Ko‘rish burchagi 1 burchak daqiqasidan katta bo‘lsa",
+   "Ko‘rish burchagi 1 burchak daqiqasidan kichik bo‘lsa",
+   "Nuqtalar orasidagi masofa 5 m bo‘lsa",
+   "Yorug‘lik juda kuchli bo‘lsa"
+  ],
+  "a": 1
+ },
+ {
+  "n": 96,
+  "q": "Ko‘rish o‘tkirligini aniqlash uchun qaysi jadvaldan foydalaniladi?",
+  "o": [
+   "Mariotto jadvalidan",
+   "Sivtsev-Golovin jadvalidan",
+   "Forster jadvalidan",
+   "Tyurk jadvalidan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 97,
+  "q": "Tekshiriluvchi jadvaldan qancha masofada o‘tiradi?",
+  "o": [
+   "1 m",
+   "10 m",
+   "50 sm",
+   "5 m"
+  ],
+  "a": 3
+ },
+ {
+  "n": 98,
+  "q": "Ko‘rish o‘tkirligi tekshirilganda boshqa ko‘z qanday holatda bo‘lishi kerak?",
+  "o": [
+   "Ko‘z olmasini bosmagan holda berkitilishi kerak",
+   "Ko‘z olmasi bosib berkitilishi kerak",
+   "Ochiq qoldirilishi kerak",
+   "Ko‘z qorachig‘iga dori tomiziladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 99,
+  "q": "Jadvaldagi belgilar qaysi tartibda ko‘rsatiladi?",
+  "o": [
+   "Pastki qatordan yuqoriga qarab",
+   "Faqat oxirgi qator",
+   "Yuqori qatordan pastga qarab",
+   "Faqat o‘rta qator"
+  ],
+  "a": 2
+ },
+ {
+  "n": 100,
+  "q": "Ko‘rish o‘tkirligining ko‘rsatkichi sifatida qaysi qator hisoblanadi?",
+  "o": [
+   "Eng yuqori qator",
+   "Birinchi xato o‘qilgan qator",
+   "Tekshiriluvchi xatosiz o‘qigan eng quyi qator",
+   "Jadvalning o‘rta qatori"
+  ],
+  "a": 2
+ },
+ {
+  "n": 101,
+  "q": "Normal ko‘zning ko‘rish o‘tkirligi qanday bo‘ladi?",
+  "o": [
+   "0,8–1,0",
+   "0,1–0,2",
+   "0,3–0,5",
+   "3,0–4,0"
+  ],
+  "a": 0
+ },
+ {
+  "n": 102,
+  "q": "V = d / D formulasida d nimani bildiradi?",
+  "o": [
+   "Jadvaldagi harflar sonini",
+   "Ko‘z olmasining diametrini",
+   "Tekshirish vaqtini",
+   "Tekshiriluvchidan jadvalgacha bo‘lgan masofani"
+  ],
+  "a": 3
+ },
+ {
+  "n": 103,
+  "q": "V = d / D formulasida D nimani bildiradi?",
+  "o": [
+   "Tekshiriluvchining yoshini",
+   "Berilgan qatorni normal ko‘z ko‘ra oladigan masofani (m)",
+   "Harflar sonini",
+   "Jadvalning yoritilganligini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 104,
+  "q": "Ko‘rish o‘tkirligini aniqlash jadvali qayerga osiladi?",
+  "o": [
+   "Qorong‘i xonaga",
+   "Tekshiriluvchi orqasiga",
+   "Devorning yaxshi yoritilgan joyiga",
+   "Shiftga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 105,
+  "q": "Analizator qanday qismlardan tashkil topgan?",
+  "o": [
+   "Retseptor, o‘tkazuvchi yo‘llar va bosh miya po‘stlog‘idagi markaz",
+   "Faqat retseptor",
+   "Faqat o‘tkazuvchi yo‘llar",
+   "Mushak va suyak"
+  ],
+  "a": 0
+ },
+ {
+  "n": 106,
+  "q": "Ko‘zning optik tizimiga qaysi tuzilmalar kiradi?",
+  "o": [
+   "Shox parda, to‘r parda va ko‘rish nervi",
+   "Qovoq, kirpik va qosh",
+   "Sklera, tomirli parda va to‘r parda",
+   "Shox parda, old kamera suyuqligi, gavhar va shishasimon tana"
+  ],
+  "a": 3
+ },
+ {
+  "n": 107,
+  "q": "Ko‘zning optik tizimida eng kuchli nur sindiruvchi qism qaysi?",
+  "o": [
+   "To‘r parda",
+   "Shox parda",
+   "Ko‘rish nervi",
+   "Sklera"
+  ],
+  "a": 1
+ },
+ {
+  "n": 108,
+  "q": "Yaqindan ko‘rmaslik (miopiya) holatida tasvir qayerda hosil bo‘ladi?",
+  "o": [
+   "To‘r pardada",
+   "To‘r pardadan oldinda",
+   "To‘r pardadan orqada",
+   "Ko‘rish nervida"
+  ],
+  "a": 1
+ },
+ {
+  "n": 109,
+  "q": "Uzoqdan ko‘rmaslik (gipermetropiya) holatida tasvir qayerda hosil bo‘ladi?",
+  "o": [
+   "To‘r pardadan oldinda",
+   "To‘r pardada",
+   "Shox pardada",
+   "To‘r pardadan orqada"
+  ],
+  "a": 3
+ },
+ {
+  "n": 110,
+  "q": "Yaqindan ko‘rmaslik (miopiya) qanday linzalar bilan tuzatiladi?",
+  "o": [
+   "Botiq (sochuvchi) linzalar",
+   "Qavariq (yig‘uvchi) linzalar",
+   "Silindrik prizma",
+   "Rangli oynalar"
+  ],
+  "a": 0
+ },
+ {
+  "n": 111,
+  "q": "Uzoqdan ko‘rmaslik (gipermetropiya) qanday linzalar bilan tuzatiladi?",
+  "o": [
+   "Botiq (sochuvchi) linzalar",
+   "Qorong‘i oynalar",
+   "Qavariq (yig‘uvchi) linzalar",
+   "Prizmali oynalar"
+  ],
+  "a": 2
+ },
+ {
+  "n": 112,
+  "q": "Akkomodatsiya deb nimaga aytiladi?",
+  "o": [
+   "Ko‘zning qorong‘ilikka moslashishiga",
+   "Ko‘rish maydonining kengayishiga",
+   "Ko‘zning turli masofadagi narsalarni aniq ko‘rishga moslashishiga",
+   "Rangni ajratish qobiliyatiga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 113,
+  "q": "Yaqin masofadagi narsaga qaraganda gavharning shakli qanday o‘zgaradi?",
+  "o": [
+   "Qavariqroq bo‘ladi",
+   "Yassiroq bo‘ladi",
+   "O‘zgarmaydi",
+   "Butunlay yo‘qoladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 114,
+  "q": "Ko‘rish o‘tkirligi har bir ko‘z uchun qanday aniqlanadi?",
+  "o": [
+   "Ikkala ko‘z bir vaqtda",
+   "Faqat o‘ng ko‘z",
+   "Faqat chap ko‘z",
+   "Alohida-alohida"
+  ],
+  "a": 3
+ },
+ {
+  "n": 115,
+  "q": "Ko‘rish maydoni deb nimaga aytiladi?",
+  "o": [
+   "Ko‘zning ikki nuqtani ajrata olish qobiliyatiga",
+   "Ko‘z bir nuqtaga qarab turganda atrofdagi ko‘rinadigan maydonga",
+   "Ko‘zning qorong‘ilikka moslashishiga",
+   "Ko‘z soqqasining hajmiga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 116,
+  "q": "Ko‘rish maydonini aniqlash usuli qanday ataladi?",
+  "o": [
+   "Tonometriya",
+   "Perimetriya",
+   "Audiometriya",
+   "Spirometriya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 117,
+  "q": "Ko‘rish maydonini aniqlashda qaysi asbobdan foydalaniladi?",
+  "o": [
+   "Sivtsev-Golovin jadvali",
+   "Sekundometr",
+   "Refleks bolg‘achasi",
+   "Forster perimetri"
+  ],
+  "a": 3
+ },
+ {
+  "n": 118,
+  "q": "Qaysi ko‘rish maydoni kattaroq bo‘ladi?",
+  "o": [
+   "Axromatik (rangsiz)",
+   "Xromatik (rangli)",
+   "Ikkalasi bir xil",
+   "Ikkalasi ham 0° ga teng"
+  ],
+  "a": 0
+ },
+ {
+  "n": 119,
+  "q": "Axromatik ko‘rish maydoni xromatik maydondan nima uchun katta?",
+  "o": [
+   "Kolbachalar to‘r pardaning chekkasida ko‘p",
+   "Gavhar chekkaga ko‘proq nur sindiradi",
+   "Axromatik ko‘rish to‘r pardaning chekka qismidagi tayoqchalar faoliyati bilan bog‘liq",
+   "Ko‘rish nervi chekkada joylashgan"
+  ],
+  "a": 2
+ },
+ {
+  "n": 120,
+  "q": "Axromatik ko‘rish maydonining tashqi tomonga chegarasi qancha?",
+  "o": [
+   "60° gacha",
+   "65° gacha",
+   "100° gacha",
+   "30° gacha"
+  ],
+  "a": 2
+ },
+ {
+  "n": 121,
+  "q": "Axromatik ko‘rish maydonining ichki tomonga va yuqoriga chegarasi qancha?",
+  "o": [
+   "60° gacha",
+   "100° gacha",
+   "90° gacha",
+   "30° gacha"
+  ],
+  "a": 0
+ },
+ {
+  "n": 122,
+  "q": "Axromatik ko‘rish maydonining pastga chegarasi qancha?",
+  "o": [
+   "100° gacha",
+   "60° gacha",
+   "20° gacha",
+   "65° gacha"
+  ],
+  "a": 3
+ },
+ {
+  "n": 123,
+  "q": "Qaysi rang uchun ko‘rish maydoni eng katta?",
+  "o": [
+   "Yashil",
+   "Sariq",
+   "Qizil",
+   "Qora"
+  ],
+  "a": 1
+ },
+ {
+  "n": 124,
+  "q": "Qaysi rang uchun ko‘rish maydoni eng tor?",
+  "o": [
+   "Sariq",
+   "Yashil",
+   "Oq",
+   "Ko‘k"
+  ],
+  "a": 1
+ },
+ {
+  "n": 125,
+  "q": "Quyidagilardan qaysi biri ko‘rish maydoni kattaligiga ta’sir qilmaydi?",
+  "o": [
+   "Ko‘z soqqasining shakli",
+   "Qosh usti yoyi va burun shakli",
+   "To‘r pardaning funksional holati",
+   "Quloq suprasining shakli"
+  ],
+  "a": 3
+ },
+ {
+  "n": 126,
+  "q": "Perimetrda tekshiriluvchi qayerga qarab turishi kerak?",
+  "o": [
+   "Yoyning markazidagi oq nuqtaga, ko‘zni harakatsiz tutib",
+   "Yoy bo‘ylab harakatlanayotgan markaga",
+   "Perimetr chetiga",
+   "Tekshiruvchining yuziga"
+  ],
+  "a": 0
+ },
+ {
+  "n": 127,
+  "q": "Perimetrda tekshiriluvchining engagi qayerga qo‘yiladi?",
+  "o": [
+   "Stol chetiga",
+   "Yoyning ustiga",
+   "Maxsus taglikka",
+   "Tekshiruvchi qo‘liga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 128,
+  "q": "Tekshirilmayotgan ikkinchi ko‘z qanday holatda bo‘ladi?",
+  "o": [
+   "Ochiq",
+   "Rangli oyna bilan yopilgan",
+   "Berkitilgan",
+   "Yorug‘likka qaratilgan"
+  ],
+  "a": 2
+ },
+ {
+  "n": 129,
+  "q": "Marka perimetr yoyining ichki yuzasi bo‘ylab qanday harakatlantiriladi?",
+  "o": [
+   "Markazdan chetga qarab sekin",
+   "Chetdan markazga tez",
+   "Tez-tez almashtirib",
+   "Aylana bo‘ylab"
+  ],
+  "a": 0
+ },
+ {
+  "n": 130,
+  "q": "Ko‘rish maydonini aniqlashda tekshiriluvchi nimani aytishi kerak?",
+  "o": [
+   "Marka harakatlanish tezligini",
+   "Yoyning gradusini",
+   "O‘z yoshini",
+   "Ko‘rayotgan markasining rangini"
+  ],
+  "a": 3
+ },
+ {
+  "n": 131,
+  "q": "Yuqori va pastki ko‘rish maydonini o‘lchash uchun perimetr yoyi necha gradusga aylantiriladi?",
+  "o": [
+   "45° ga",
+   "90° ga",
+   "180° ga",
+   "10° ga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 132,
+  "q": "O‘ng va chap tomonga oraliq yo‘nalishlarni o‘lchash uchun yoy necha gradusga aylantiriladi?",
+  "o": [
+   "90° ga",
+   "45° ga",
+   "180° ga",
+   "10° ga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 133,
+  "q": "Perimetriyani o‘tkazishning asosiy sharti nima?",
+  "o": [
+   "Ko‘zni yoyning markazidagi nuqtaga harakatsiz qaratish",
+   "Ikkala ko‘zni ochiq tutish",
+   "Perimetrni qorong‘i xonaga qo‘yish",
+   "Tekshiriluvchining tez gapirishi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 134,
+  "q": "Perimetr qanday joyga o‘rnatiladi va tekshiriluvchi qanday o‘tiradi?",
+  "o": [
+   "Qorong‘i xonaga, tekshiriluvchi yorug‘likka qarab",
+   "Yerga, tekshiriluvchi tik turib",
+   "Yorug‘lik yaxshi tushadigan stolga, tekshiriluvchi yorug‘likka orqasini o‘girib",
+   "Deraza yonidagi tokchaga, tekshiriluvchi yotib"
+  ],
+  "a": 2
+ },
+ {
+  "n": 135,
+  "q": "Perimetriya ishini boshlashdan oldin daftarga nima chizish kerak?",
+  "o": [
+   "Galvani sxemasi",
+   "Refleks yoyi",
+   "Perimetrik blank",
+   "Sivtsev jadvali"
+  ],
+  "a": 2
+ },
+ {
+  "n": 136,
+  "q": "To‘r pardaning periferik qismi nima uchun ranglarni qabul qilmaydi?",
+  "o": [
+   "U yerda kolbachalar kam, asosan tayoqchalar joylashgan",
+   "U yerda faqat kolbachalar joylashgan",
+   "U yerda retseptorlar umuman yo‘q",
+   "Ko‘rish nervi u yerda uziladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 137,
+  "q": "Ranglarni ajratishni ta’minlovchi retseptorlar qaysilar?",
+  "o": [
+   "Tayoqchalar",
+   "Gavhar tolalari",
+   "Shox parda hujayralari",
+   "Kolbachalar"
+  ],
+  "a": 3
+ },
+ {
+  "n": 138,
+  "q": "Qorong‘ida (shom vaqtida) ko‘rishni ta’minlovchi retseptorlar qaysilar?",
+  "o": [
+   "Kolbachalar",
+   "Tayoqchalar",
+   "Shox parda hujayralari",
+   "Gavhar tolalari"
+  ],
+  "a": 1
+ },
+ {
+  "n": 139,
+  "q": "Olingan perimetrik rasm nima bilan solishtiriladi?",
+  "o": [
+   "Sivtsev-Golovin jadvali bilan",
+   "Galvanometr ko‘rsatkichi bilan",
+   "Refleks vaqti jadvali bilan",
+   "Plakatdagi normal ko‘rish maydoni chegaralari bilan"
+  ],
+  "a": 3
+ }
+]

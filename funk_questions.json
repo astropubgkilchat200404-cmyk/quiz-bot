@@ -1,0 +1,5502 @@
+[
+ {
+  "n": 1,
+  "q": "Funksional diagnostika deganda organizm a’zolarining faoliyatini maxsus usullar yordamida baholash tushuniladimi?",
+  "o": [
+   "Faqat morfologiyani o‘rganish",
+   "Organlar funksiyasini baholash",
+   "Faqat davolash usuli",
+   "Jarrohlik turi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 2,
+  "q": "Zamonaviy funksional diagnostika usullariga qaysi tekshiruvlar kiradi?",
+  "o": [
+   "Palpatsiya",
+   "Perkussiya",
+   "Elektrokardiografiya",
+   "Kuzatish"
+  ],
+  "a": 2
+ },
+ {
+  "n": 3,
+  "q": "Elektrokardiografiya (EKG) yordamida yurakning qaysi faoliyati o‘rganiladi?",
+  "o": [
+   "Mexanik harakati",
+   "Elektr faolligi",
+   "Qon tarkibi",
+   "Nafas olish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 4,
+  "q": "Yurak-qon tomir tizimining asosiy vazifasi nimadan iborat?",
+  "o": [
+   "Ovqat hazm qilish",
+   "Qon aylanishini ta’minlash",
+   "Nafas olish",
+   "Gormon ishlab chiqarish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 5,
+  "q": "EKG dagi P tishchasi yurakning qaysi qismiga tegishli jarayonni ko‘rsatadi?",
+  "o": [
+   "Qorincha qo‘zg‘alishi",
+   "Bo‘lmacha qo‘zg‘alishi",
+   "Repolyarizatsiya",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 6,
+  "q": "EKG dagi QRS kompleksi nimani ifodalaydi?",
+  "o": [
+   "Bo‘lmacha faoliyati",
+   "Qorincha qo‘zg‘alishi",
+   "Yurak pauzasi",
+   "Nafas ritmi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 7,
+  "q": "EKG apparatining ishlash prinsipi nimaga asoslangan?",
+  "o": [
+   "Issiqlik energiyasiga",
+   "Elektr signallarini yozib olishga",
+   "Mexanik bosimga",
+   "Yorug‘likka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 8,
+  "q": "Elektrodlar EKG tekshiruvida bemor tanasining qaysi qismlariga joylashtiriladi?",
+  "o": [
+   "Faqat qo‘lga",
+   "Faqat oyoqqa",
+   "Qo‘l, oyoq va ko‘krak sohasiga",
+   "Faqat boshga"
+  ],
+  "a": 2
+ },
+ {
+  "n": 9,
+  "q": "Exokardiografiya usuli yordamida yurak qanday tekshiriladi?",
+  "o": [
+   "Rentgen orqali",
+   "Ultrasonografiya orqali",
+   "Qon tahlili orqali",
+   "Endoskopiya orqali"
+  ],
+  "a": 1
+ },
+ {
+  "n": 10,
+  "q": "Angiografiya tekshiruvining asosiy maqsadi nimadan iborat?",
+  "o": [
+   "Suyaklarni tekshirish",
+   "Qon tomirlarni ko‘rish",
+   "Oshqozonni tekshirish",
+   "O‘pkani tekshirish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 11,
+  "q": "Koronarografiya usuli qaysi tomirlarni tekshirish uchun qo‘llaniladi?",
+  "o": [
+   "Buyrak tomirlari",
+   "Yurak koronar tomirlari",
+   "O‘pka tomirlari",
+   "Miya tomirlari"
+  ],
+  "a": 1
+ },
+ {
+  "n": 12,
+  "q": "Spirometriya usuli yordamida nima aniqlanadi?",
+  "o": [
+   "Qon bosimi",
+   "Nafas hajmi",
+   "Yurak urishi",
+   "Qon shakari"
+  ],
+  "a": 1
+ },
+ {
+  "n": 13,
+  "q": "Spirografiya tekshiruvi nimani yozib beradi?",
+  "o": [
+   "Nafas jarayonini grafik ko‘rinishda",
+   "Yurak faoliyatini",
+   "Qon bosimini",
+   "Haroratni"
+  ],
+  "a": 0
+ },
+ {
+  "n": 14,
+  "q": "Pikfloumetriya yordamida qanday ko‘rsatkich o‘lchanadi?",
+  "o": [
+   "Qon hajmi",
+   "Nafas chiqarish tezligi",
+   "Yurak ritmi",
+   "Qon tarkibi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 15,
+  "q": "Pulsoksimetriya usuli nimani aniqlashga yordam beradi?",
+  "o": [
+   "Qon bosimini",
+   "Qondagi kislorod darajasini",
+   "Qon shakarini",
+   "Yurak kattaligini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 16,
+  "q": "Bronxoskopiya tekshiruvi qaysi a’zoni ko‘rish imkonini beradi?",
+  "o": [
+   "Yurakni",
+   "Bronxlarni",
+   "Ichaklarni",
+   "Buyrakni"
+  ],
+  "a": 1
+ },
+ {
+  "n": 17,
+  "q": "Endoskopiya usuli yordamida nima amalga oshiriladi?",
+  "o": [
+   "Tashqi ko‘rik",
+   "Ichki a’zolarni kamera orqali ko‘rish",
+   "Qon tahlili",
+   "Rentgen tekshiruvi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 18,
+  "q": "Kolonoskopiya qaysi a’zoni tekshirish uchun qo‘llaniladi?",
+  "o": [
+   "Oshqozon",
+   "Yo‘g‘on ichak",
+   "Yurak",
+   "O‘pka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 19,
+  "q": "Ultrasonografiya (UTT) usuli nimaga asoslangan?",
+  "o": [
+   "Rentgen nurlariga",
+   "Ultratush to‘lqinlariga",
+   "Magnit maydonga",
+   "Elektr tokiga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 20,
+  "q": "Kompyuter tomografiya (KT) qanday usul hisoblanadi?",
+  "o": [
+   "Ultrasonografiya",
+   "Rentgen asosidagi kesimli tasvirlash",
+   "Elektr usul",
+   "Mexanik usul"
+  ],
+  "a": 1
+ },
+ {
+  "n": 21,
+  "q": "Magnit-rezonans tomografiya (MRT) nimaga asoslangan?",
+  "o": [
+   "Rentgen nurlariga",
+   "Magnit maydon va radio to‘lqinlarga",
+   "Elektr tokiga",
+   "Issiqlikka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 22,
+  "q": "Tsistoskopiya qaysi a’zoni tekshirish uchun ishlatiladi?",
+  "o": [
+   "Yurak",
+   "Siydik pufagi",
+   "O‘pka",
+   "Ichak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 23,
+  "q": "Ekskretor urografiya orqali qaysi tizim o‘rganiladi?",
+  "o": [
+   "Yurak tizimi",
+   "Siydik ajratish tizimi",
+   "Nafas tizimi",
+   "Nerv tizimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 24,
+  "q": "Elektroensefalografiya (EEG) nimani tekshiradi?",
+  "o": [
+   "Yurak faoliyatini",
+   "Miya elektr faolligini",
+   "Nafas jarayonini",
+   "Qon aylanishini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 25,
+  "q": "Dopplerografiya yordamida qanday jarayon o‘rganiladi?",
+  "o": [
+   "Suyak tuzilishi",
+   "Qon oqimi",
+   "Nafas hajmi",
+   "Oshqozon faoliyati"
+  ],
+  "a": 1
+ },
+ {
+  "n": 26,
+  "q": "Markaziy nerv tizimiga qaysi a’zolar kiradi?",
+  "o": [
+   "Yurak va o‘pka",
+   "Bosh miya va orqa miya",
+   "Buyrak va jigar",
+   "Ichak va oshqozon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 27,
+  "q": "Insult kasalligi nimaning buzilishi bilan bog‘liq?",
+  "o": [
+   "Oshqozon faoliyati",
+   "Miya qon aylanishi",
+   "Nafas olish",
+   "Buyrak faoliyati"
+  ],
+  "a": 1
+ },
+ {
+  "n": 28,
+  "q": "Nafas tizimining asosiy vazifasi nimadan iborat?",
+  "o": [
+   "Ovqat hazm qilish",
+   "Gaz almashinuvi",
+   "Qon ishlab chiqarish",
+   "Gormon ajratish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 29,
+  "q": "Funksional diagnostikada bemorni tekshiruvga tayyorlash nima uchun muhim?",
+  "o": [
+   "Muhim emas",
+   "Natijaning aniqligini oshiradi",
+   "Faqat shifokor uchun kerak",
+   "Faqat laboratoriya uchun"
+  ],
+  "a": 1
+ },
+ {
+  "n": 30,
+  "q": "Bolalarda funksional diagnostika o‘tkazishda nimaga e’tibor beriladi?",
+  "o": [
+   "Faqat apparatga",
+   "Yosh va fiziologik xususiyatlarga",
+   "Faqat kasallikka",
+   "Faqat laboratoriyaga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 31,
+  "q": "Yurakning anatomik tuzilishiga ko‘ra nechta bo‘limdan iborat ekanligi aniqlangan?",
+  "o": [
+   "2 ta",
+   "3 ta",
+   "4 ta",
+   "5 ta"
+  ],
+  "a": 2
+ },
+ {
+  "n": 32,
+  "q": "Yurakning chap qorinchasi qanday asosiy vazifani bajaradi?",
+  "o": [
+   "Venoz qon qabul qiladi",
+   "Kichik qon aylanishini ta’minlaydi",
+   "Katta qon aylanishiga qon haydaydi",
+   "Nafasni boshqaradi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 33,
+  "q": "Arteriyalar qanday qon tashiydi va ularning asosiy vazifasi nimadan iborat?",
+  "o": [
+   "Venoz qon tashiydi",
+   "Kislorodga boy qon tashiydi",
+   "Limfa tashiydi",
+   "Hazm fermentlarini tashiydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 34,
+  "q": "Venalar organizmda qanday vazifani bajaradi?",
+  "o": [
+   "Kislorodga boy qon olib boradi",
+   "Qonni yurakka qaytaradi",
+   "Nafasni boshqaradi",
+   "Gormon ishlab chiqaradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 35,
+  "q": "Elektrokardiogrammada ST segmenti nimani ifodalaydi?",
+  "o": [
+   "Bo‘lmacha qo‘zg‘alishini",
+   "Qorincha repolyarizatsiya davrini",
+   "Yurak pauzasini",
+   "Nafas ritmini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 36,
+  "q": "Yurak ritmini buzilishi qanday ataladi?",
+  "o": [
+   "Gipoksiya",
+   "Aritmiya",
+   "Gipertoniya",
+   "Ishemiya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 37,
+  "q": "Arterial qon bosimi qanday o‘lchanadi?",
+  "o": [
+   "Termometr bilan",
+   "Tonometr bilan",
+   "Spirometr bilan",
+   "Endoskop bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 38,
+  "q": "Gipertoniya kasalligi nimaning oshishi bilan bog‘liq?",
+  "o": [
+   "Qon shakari",
+   "Arterial bosim",
+   "Nafas tezligi",
+   "Yurak hajmi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 39,
+  "q": "Gipotoniya nima bilan xarakterlanadi?",
+  "o": [
+   "Qon bosimi oshishi",
+   "Qon bosimi pasayishi",
+   "Nafas tezlashishi",
+   "Harorat oshishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 40,
+  "q": "Yurakning avtomatizmi nimani anglatadi?",
+  "o": [
+   "Tashqi ta’sirsiz qisqarish qobiliyati",
+   "Qon aylanishi",
+   "Nafas boshqaruvi",
+   "Gormon ishlab chiqarish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 41,
+  "q": "O‘pkaning asosiy funksiyasi nimadan iborat?",
+  "o": [
+   "Qon ishlab chiqarish",
+   "Gaz almashinuvini ta’minlash",
+   "Ovqat hazm qilish",
+   "Gormon ishlab chiqarish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 42,
+  "q": "Nafas olish jarayonida kislorod qayerda almashinadi?",
+  "o": [
+   "Bronxlarda",
+   "Alveolalarda",
+   "Traxeyada",
+   "Diafragmada"
+  ],
+  "a": 1
+ },
+ {
+  "n": 43,
+  "q": "Bronxial astma kasalligi nimaga bog‘liq?",
+  "o": [
+   "Yurak yetishmovchiligi",
+   "Bronxlarning torayishi",
+   "Buyrak kasalligi",
+   "Jigar kasalligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 44,
+  "q": "Nafas yetishmovchiligi nimani anglatadi?",
+  "o": [
+   "Qon bosimi pasayishi",
+   "Organizmda kislorod yetishmasligi",
+   "Qon ko‘payishi",
+   "Yurak tez urishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 45,
+  "q": "Spirometriya tekshiruvida bemor qanday holatda bo‘lishi kerak?",
+  "o": [
+   "Yotgan holda",
+   "Tinch va to‘g‘ri o‘tirgan holda",
+   "Yugurib kelgan",
+   "Ovqatdan keyin darhol"
+  ],
+  "a": 1
+ },
+ {
+  "n": 46,
+  "q": "Oshqozonning asosiy vazifasi nimadan iborat?",
+  "o": [
+   "Qon aylanishi",
+   "Ovqatni hazm qilish",
+   "Nafas olish",
+   "Gormon ishlab chiqarish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 47,
+  "q": "Jigar organizmda qanday muhim vazifani bajaradi?",
+  "o": [
+   "Nafas olish",
+   "Detoksikatsiya va modda almashinuvi",
+   "Yurak urishini boshqaradi",
+   "Siydik hosil qiladi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 48,
+  "q": "Oshqozon-ichak tizimi kasalliklarini aniqlashda qaysi usul keng qo‘llaniladi?",
+  "o": [
+   "EKG",
+   "Endoskopiya",
+   "Spirometriya",
+   "EEG"
+  ],
+  "a": 1
+ },
+ {
+  "n": 49,
+  "q": "Gastroskopiya oldidan bemor qanday tayyorlanadi?",
+  "o": [
+   "To‘liq ovqatlanadi",
+   "Och qoringa keladi",
+   "Ko‘p suv ichadi",
+   "Yuguradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 50,
+  "q": "Kolonoskopiya tekshiruvi oldidan nima qilish zarur?",
+  "o": [
+   "Ovqatlanish",
+   "Ichakni tozalash",
+   "Uyqu",
+   "Sport"
+  ],
+  "a": 1
+ },
+ {
+  "n": 51,
+  "q": "Buyraklarning asosiy vazifasi nimadan iborat?",
+  "o": [
+   "Nafas olish",
+   "Siydik hosil qilish",
+   "Qon aylanishi",
+   "Hazm qilish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 52,
+  "q": "Siydik tizimi kasalliklarida eng ko‘p qo‘llaniladigan usul qaysi?",
+  "o": [
+   "EKG",
+   "UTT (ultratovush)",
+   "EEG",
+   "Spirometriya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 53,
+  "q": "Siydik tahlili nimani aniqlashga yordam beradi?",
+  "o": [
+   "Nafas holatini",
+   "Buyrak va metabolizm holatini",
+   "Yurak faoliyatini",
+   "Miya faoliyatini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 54,
+  "q": "Tsistoskopiya vaqtida nima ko‘riladi?",
+  "o": [
+   "Yurak",
+   "Siydik pufagi ichki qavati",
+   "O‘pka",
+   "Ichak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 55,
+  "q": "Endokrin tizim qanday vazifani bajaradi?",
+  "o": [
+   "Qon aylanish",
+   "Gormonlar ishlab chiqarish",
+   "Nafas olish",
+   "Hazm qilish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 56,
+  "q": "Qandli diabet kasalligi nimaga bog‘liq?",
+  "o": [
+   "Yurak kasalligi",
+   "Insulin yetishmovchiligi",
+   "Nafas buzilishi",
+   "Buyrak kasalligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 57,
+  "q": "Qalqonsimon bez qanday gormon ishlab chiqaradi?",
+  "o": [
+   "Insulin",
+   "Tiroksin",
+   "Adrenalin",
+   "Kortizol"
+  ],
+  "a": 1
+ },
+ {
+  "n": 58,
+  "q": "Markaziy nerv tizimining asosiy vazifasi nimadan iborat?",
+  "o": [
+   "Ovqat hazm qilish",
+   "Organizm faoliyatini boshqarish",
+   "Siydik ajratish",
+   "Qon ishlab chiqarish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 59,
+  "q": "EEG tekshiruvi qaysi kasalliklarni aniqlashda muhim?",
+  "o": [
+   "Gastrit",
+   "Epilepsiya",
+   "Nefrit",
+   "Bronxit"
+  ],
+  "a": 1
+ },
+ {
+  "n": 60,
+  "q": "MRT tekshiruvi qachon qo‘llaniladi?",
+  "o": [
+   "Faqat suyaklarda",
+   "Yumshoq to‘qimalarni tekshirishda",
+   "Faqat yurakda",
+   "Faqat qon tahlilida"
+  ],
+  "a": 1
+ },
+ {
+  "n": 61,
+  "q": "Yurakning o‘ng bo‘lmachasi qanday vazifani bajaradi?",
+  "o": [
+   "Arterial qon haydaydi",
+   "Venoz qon qabul qiladi",
+   "Nafasni boshqaradi",
+   "Gormon ishlab chiqaradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 62,
+  "q": "Kichik qon aylanish doirasi qayerdan boshlanadi?",
+  "o": [
+   "Chap qorinchadan",
+   "O‘ng qorinchadan",
+   "Chap bo‘lmachadan",
+   "Aortadan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 63,
+  "q": "Aorta qanday tomir hisoblanadi?",
+  "o": [
+   "Vena",
+   "Eng katta arteriya",
+   "Kapillyar",
+   "Limfa tomiri"
+  ],
+  "a": 1
+ },
+ {
+  "n": 64,
+  "q": "Kapillyarlar qanday vazifani bajaradi?",
+  "o": [
+   "Qon haydash",
+   "Modda almashinuvi",
+   "Nafas olish",
+   "Gormon ajratish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 65,
+  "q": "Yurak tonlari qanday usul bilan eshitiladi?",
+  "o": [
+   "Perkussiya",
+   "Auskultatsiya",
+   "Palpatsiya",
+   "Rentgen"
+  ],
+  "a": 1
+ },
+ {
+  "n": 66,
+  "q": "Auskultatsiya nimani anglatadi?",
+  "o": [
+   "Ko‘rish",
+   "Eshitish orqali tekshirish",
+   "Bosib ko‘rish",
+   "O‘lchash"
+  ],
+  "a": 1
+ },
+ {
+  "n": 67,
+  "q": "Perkussiya usuli nima uchun ishlatiladi?",
+  "o": [
+   "Qon olish",
+   "Organ chegarasini aniqlash",
+   "Yurak urishini yozish",
+   "Nafasni o‘lchash"
+  ],
+  "a": 1
+ },
+ {
+  "n": 68,
+  "q": "Palpatsiya usuli nimani bildiradi?",
+  "o": [
+   "Eshitish",
+   "Qo‘l bilan tekshirish",
+   "Ko‘rish",
+   "Rentgen"
+  ],
+  "a": 1
+ },
+ {
+  "n": 69,
+  "q": "Yurak yetishmovchiligi nimaga olib keladi?",
+  "o": [
+   "Qon aylanish buzilishiga",
+   "Nafas yaxshilanishiga",
+   "Hazm kuchayishiga",
+   "Gormon oshishiga"
+  ],
+  "a": 0
+ },
+ {
+  "n": 70,
+  "q": "Ishemik yurak kasalligi nimaga bog‘liq?",
+  "o": [
+   "Nafas buzilishi",
+   "Yurakka qon yetishmasligi",
+   "Buyrak kasalligi",
+   "Jigar kasalligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 71,
+  "q": "O‘pka ventilyatsiyasi nima?",
+  "o": [
+   "Qon aylanish",
+   "Nafas kirib-chiqishi",
+   "Hazm",
+   "Gormon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 72,
+  "q": "Diafragma qanday vazifani bajaradi?",
+  "o": [
+   "Qon haydaydi",
+   "Nafas harakatida ishtirok etadi",
+   "Gormon ishlab chiqaradi",
+   "Siydik ajratadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 73,
+  "q": "Traxeya nima?",
+  "o": [
+   "Yurak qismi",
+   "Nafas yo‘li",
+   "Ichak qismi",
+   "Buyrak qismi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 74,
+  "q": "Bronxlar qayerga olib boradi?",
+  "o": [
+   "Yurakka",
+   "Alveolalarga",
+   "Oshqozonga",
+   "Buyrakka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 75,
+  "q": "Pneumoniya nima?",
+  "o": [
+   "Yurak kasalligi",
+   "O‘pka yallig‘lanishi",
+   "Buyrak kasalligi",
+   "Jigar kasalligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 76,
+  "q": "Gastrit qanday kasallik?",
+  "o": [
+   "Yurak",
+   "Oshqozon yallig‘lanishi",
+   "O‘pka",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 77,
+  "q": "Oshqozon shirasi tarkibida nima bor?",
+  "o": [
+   "Insulin",
+   "Tuz kislotasi",
+   "Adrenalin",
+   "Kislorod"
+  ],
+  "a": 1
+ },
+ {
+  "n": 78,
+  "q": "Ichaklarning asosiy vazifasi nima?",
+  "o": [
+   "Nafas",
+   "So‘rilish",
+   "Qon aylanish",
+   "Siydik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 79,
+  "q": "Jigar kasalliklarida qaysi usul muhim?",
+  "o": [
+   "EKG",
+   "UTT",
+   "EEG",
+   "Spirometriya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 80,
+  "q": "Safro qayerda ishlab chiqiladi?",
+  "o": [
+   "Oshqozon",
+   "Jigar",
+   "Ichak",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 81,
+  "q": "Me’da-ichak tizimida ovqat hazm qilish qayerda boshlanadi?",
+  "o": [
+   "Ichakda",
+   "Og‘iz bo‘shlig‘ida",
+   "Oshqozonda",
+   "Jigarda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 82,
+  "q": "Oshqozon shirasining asosiy fermenti qaysi?",
+  "o": [
+   "Amilaza",
+   "Pepsin",
+   "Lipaza",
+   "Tripsin"
+  ],
+  "a": 1
+ },
+ {
+  "n": 83,
+  "q": "Ichak peristaltikasi nima?",
+  "o": [
+   "Nafas harakati",
+   "Ichak devorining qisqarishi",
+   "Qon aylanish",
+   "Gormon ajralishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 84,
+  "q": "Buyraklarning asosiy struktur birligi nima?",
+  "o": [
+   "Nefron",
+   "Alveola",
+   "Kapillyar",
+   "Bronx"
+  ],
+  "a": 0
+ },
+ {
+  "n": 85,
+  "q": "Siydik hosil bo‘lish jarayoni qayerda sodir bo‘ladi?",
+  "o": [
+   "Yurakda",
+   "Buyraklarda",
+   "O‘pkada",
+   "Ichakda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 86,
+  "q": "Glomerulyar filtratsiya nima?",
+  "o": [
+   "Nafas olish",
+   "Qonni filtrlash jarayoni",
+   "Hazm qilish",
+   "Qon aylanish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 87,
+  "q": "Diurez nima degani?",
+  "o": [
+   "Nafas olish",
+   "Siydik ajralishi",
+   "Qon aylanish",
+   "Ovqat hazm qilish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 88,
+  "q": "Siydik tarkibida norma holatda nima bo‘ladi?",
+  "o": [
+   "Qon",
+   "Oqsil",
+   "Suv",
+   "Bakteriya"
+  ],
+  "a": 2
+ },
+ {
+  "n": 89,
+  "q": "Endokrin bezlar qanday bezlar hisoblanadi?",
+  "o": [
+   "Tashqi sekretsiya",
+   "Ichki sekretsiya",
+   "Aralash",
+   "Mexanik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 90,
+  "q": "Gipofiz bezining vazifasi nima?",
+  "o": [
+   "Nafas olish",
+   "Boshqa bezlarni boshqarish",
+   "Qon aylanish",
+   "Siydik ajratish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 91,
+  "q": "Adrenalin qayerda ishlab chiqariladi?",
+  "o": [
+   "Jigar",
+   "Buyrak usti bezida",
+   "Oshqozon",
+   "Ichak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 92,
+  "q": "Nerv impulsi nima?",
+  "o": [
+   "Qon harakati",
+   "Elektr signal",
+   "Nafas",
+   "Gormon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 93,
+  "q": "Refleks nima?",
+  "o": [
+   "Ongli harakat",
+   "Avtomatik javob reaksiyasi",
+   "Nafas olish",
+   "Qon aylanish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 94,
+  "q": "Orqa miya qanday vazifani bajaradi?",
+  "o": [
+   "Nafas",
+   "Refleks va o‘tkazuvchanlik",
+   "Hazm",
+   "Siydik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 95,
+  "q": "Neyron nima?",
+  "o": [
+   "Mushak",
+   "Nerv hujayrasi",
+   "Qon hujayrasi",
+   "Suyak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 96,
+  "q": "Bolalarda yurak urishi kattalarga nisbatan qanday?",
+  "o": [
+   "Sekin",
+   "Tezroq",
+   "Bir xil",
+   "Notekis"
+  ],
+  "a": 1
+ },
+ {
+  "n": 97,
+  "q": "Bolalarda nafas olish qanday bo‘ladi?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "Bir xil",
+   "To‘xtab-to‘xtab"
+  ],
+  "a": 1
+ },
+ {
+  "n": 98,
+  "q": "Bolalar organizmida modda almashinuvi qanday?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "O‘zgarmaydi",
+   "To‘xtaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 99,
+  "q": "Bolalarda diagnostika usullarini tanlashda nima muhim?",
+  "o": [
+   "Faqat apparat",
+   "Yosh va holat",
+   "Faqat kasallik",
+   "Faqat shifokor"
+  ],
+  "a": 1
+ },
+ {
+  "n": 100,
+  "q": "Funksional diagnostika apparatlari nima uchun kerak?",
+  "o": [
+   "Davolash uchun",
+   "Diagnostika uchun",
+   "Jarrohlik uchun",
+   "Reabilitatsiya uchun"
+  ],
+  "a": 1
+ },
+ {
+  "n": 101,
+  "q": "EKG da yurak ritmi qanday aniqlanadi?",
+  "o": [
+   "Qon orqali",
+   "Tishchalar oralig‘i orqali",
+   "Nafas orqali",
+   "Harorat orqali"
+  ],
+  "a": 1
+ },
+ {
+  "n": 102,
+  "q": "Taxikardiya nima?",
+  "o": [
+   "Yurak sekin urishi",
+   "Yurak tez urishi",
+   "Nafas tezlashishi",
+   "Qon bosimi pasayishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 103,
+  "q": "Bradikardiya nima?",
+  "o": [
+   "Yurak tez urishi",
+   "Yurak sekin urishi",
+   "Nafas tezligi",
+   "Qon bosimi oshishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 104,
+  "q": "Yurakning normal ritmi nima deyiladi?",
+  "o": [
+   "Aritmiya",
+   "Sinus ritmi",
+   "Taxikardiya",
+   "Bradikardiya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 105,
+  "q": "Elektrodlar teriga qanday o‘rnatiladi?",
+  "o": [
+   "Quruq holda",
+   "Gel bilan",
+   "Yog‘ bilan",
+   "Suv bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 106,
+  "q": "Stress-test qachon qo‘llaniladi?",
+  "o": [
+   "Tinchlikda",
+   "Jismoniy yuklama vaqtida",
+   "Uyquda",
+   "Ovqatdan keyin"
+  ],
+  "a": 1
+ },
+ {
+  "n": 107,
+  "q": "Yurak yetishmovchiligi belgilaridan biri nima?",
+  "o": [
+   "Ko‘rish yaxshilanishi",
+   "Nafas qisishi",
+   "Soch o‘sishi",
+   "Eshitish kuchayishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 108,
+  "q": "Spirometriya natijasi nimada ifodalanadi?",
+  "o": [
+   "Volt",
+   "Litr",
+   "Gradus",
+   "Milligram"
+  ],
+  "a": 1
+ },
+ {
+  "n": 109,
+  "q": "Nafas chiqarish hajmi qanday ataladi?",
+  "o": [
+   "Inspiratsiya",
+   "Ekspiratsiya",
+   "Puls",
+   "Ritm"
+  ],
+  "a": 1
+ },
+ {
+  "n": 110,
+  "q": "Plevrit nima?",
+  "o": [
+   "Yurak kasalligi",
+   "Plevra yallig‘lanishi",
+   "Buyrak kasalligi",
+   "Ichak kasalligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 111,
+  "q": "O‘pka sig‘imi nimani bildiradi?",
+  "o": [
+   "Qon hajmi",
+   "Maksimal nafas hajmi",
+   "Yurak urishi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 112,
+  "q": "Bronxlar torayishi nimaga olib keladi?",
+  "o": [
+   "Nafas yengillashadi",
+   "Nafas qiyinlashadi",
+   "Qon oshadi",
+   "Harorat tushadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 113,
+  "q": "Gastroskopiya paytida nima ko‘riladi?",
+  "o": [
+   "Yurak",
+   "Oshqozon ichki devori",
+   "O‘pka",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 114,
+  "q": "Endoskopiya uchun qanday asbob ishlatiladi?",
+  "o": [
+   "Tonometr",
+   "Endoskop",
+   "Spirometr",
+   "Elektrod"
+  ],
+  "a": 1
+ },
+ {
+  "n": 115,
+  "q": "Ichak kasalliklarida qaysi simptom ko‘p uchraydi?",
+  "o": [
+   "Nafas qisishi",
+   "Ich ketishi",
+   "Yurak og‘rishi",
+   "Ko‘rish pasayishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 116,
+  "q": "Buyrak yetishmovchiligi nimaga olib keladi?",
+  "o": [
+   "Nafas yaxshilanadi",
+   "Toksinlar to‘planadi",
+   "Yurak tezlashadi",
+   "Qon kamayadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 117,
+  "q": "Qon tahlilida gemoglobin nimani bildiradi?",
+  "o": [
+   "Yog‘",
+   "Kislorod tashuvchi oqsil",
+   "Gormon",
+   "Ferment"
+  ],
+  "a": 1
+ },
+ {
+  "n": 118,
+  "q": "Puls nima?",
+  "o": [
+   "Nafas",
+   "Yurak urishining tomirlarda sezilishi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 119,
+  "q": "Tonometr nima o‘lchaydi?",
+  "o": [
+   "Nafas",
+   "Qon bosimi",
+   "Harorat",
+   "Qon shakari"
+  ],
+  "a": 1
+ },
+ {
+  "n": 120,
+  "q": "Funksional diagnostika natijalari nimaga yordam beradi?",
+  "o": [
+   "Faqat yozuv uchun",
+   "To‘g‘ri tashxis qo‘yishga",
+   "Faqat statistikaga",
+   "Faqat laboratoriyaga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 121,
+  "q": "Yurakning chap bo‘lmachasi qanday vazifani bajaradi?",
+  "o": [
+   "Venoz qon qabul qiladi",
+   "Arterial qonni qabul qiladi",
+   "Nafasni boshqaradi",
+   "Siydik ajratadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 122,
+  "q": "Katta qon aylanish doirasi qayerdan boshlanadi?",
+  "o": [
+   "O‘ng qorinchadan",
+   "Chap qorinchadan",
+   "O‘ng bo‘lmachadan",
+   "O‘pka arteriyasidan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 123,
+  "q": "Yurak mushagi qanday xususiyatga ega?",
+  "o": [
+   "Ixtiyoriy",
+   "Ixtiyorsiz",
+   "Harakatsiz",
+   "Qattiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 124,
+  "q": "Qonning asosiy vazifasi nimadan iborat?",
+  "o": [
+   "Nafas olish",
+   "Moddalarni tashish",
+   "Hazm qilish",
+   "Siydik ajratish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 125,
+  "q": "Gemoglobin qanday vazifani bajaradi?",
+  "o": [
+   "Gormon ishlab chiqaradi",
+   "Kislorod tashiydi",
+   "Yog‘ni parchalaydi",
+   "Qonni tozalaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 126,
+  "q": "O‘pka arteriyasi qanday qon tashiydi?",
+  "o": [
+   "Arterial qon",
+   "Venoz qon",
+   "Limfa",
+   "Aralash qon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 127,
+  "q": "O‘pka venasi qanday qon olib keladi?",
+  "o": [
+   "Venoz qon",
+   "Arterial qon",
+   "Limfa",
+   "Aralash qon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 128,
+  "q": "Nafas olish markazi qayerda joylashgan?",
+  "o": [
+   "Yurakda",
+   "Bosh miyada",
+   "Buyrakda",
+   "Jigarda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 129,
+  "q": "Nafas olish chastotasi nimani bildiradi?",
+  "o": [
+   "Yurak urishi",
+   "Nafas soni",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 130,
+  "q": "Giperventilyatsiya nima?",
+  "o": [
+   "Nafas sekinlashishi",
+   "Nafas tezlashishi",
+   "Yurak sekinlashishi",
+   "Qon kamayishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 131,
+  "q": "Oshqozon-ichak tizimida fermentlar nima vazifani bajaradi?",
+  "o": [
+   "Qon aylanish",
+   "Ovqatni parchalaydi",
+   "Nafasni boshqaradi",
+   "Siydik hosil qiladi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 132,
+  "q": "Pankreas qanday bez hisoblanadi?",
+  "o": [
+   "Faqat tashqi",
+   "Aralash bez",
+   "Faqat ichki",
+   "Mexanik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 133,
+  "q": "Insulin qanday vazifani bajaradi?",
+  "o": [
+   "Qon bosimini oshiradi",
+   "Qon shakarini pasaytiradi",
+   "Nafasni tezlashtiradi",
+   "Yurakni sekinlashtiradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 134,
+  "q": "Glyukoza organizmda nimaning manbai hisoblanadi?",
+  "o": [
+   "Vitamin",
+   "Energiya",
+   "Gormon",
+   "Ferment"
+  ],
+  "a": 1
+ },
+ {
+  "n": 135,
+  "q": "Buyraklar organizmda qanday muvozanatni saqlaydi?",
+  "o": [
+   "Issiqlik",
+   "Suv-tuz muvozanati",
+   "Nafas",
+   "Yurak ritmi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 136,
+  "q": "Siydik hosil bo‘lishi nechta bosqichdan iborat?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "a": 2
+ },
+ {
+  "n": 137,
+  "q": "Reabsorbsiya nima?",
+  "o": [
+   "Qon filtrlanishi",
+   "Moddalarni qayta so‘rilishi",
+   "Nafas olish",
+   "Ovqat hazm qilish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 138,
+  "q": "Sekretsiya jarayoni nimani bildiradi?",
+  "o": [
+   "Qon chiqarish",
+   "Moddalarni chiqarish",
+   "Nafas olish",
+   "Qon aylanish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 139,
+  "q": "Asab tizimining periferik qismi nimadan iborat?",
+  "o": [
+   "Faqat bosh miya",
+   "Nerv tolalari",
+   "Yurak",
+   "O‘pka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 140,
+  "q": "Vegetativ nerv tizimi nimani boshqaradi?",
+  "o": [
+   "Ongli harakatlar",
+   "Ichki organlar faoliyati",
+   "Ko‘rish",
+   "Eshitish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 141,
+  "q": "Simpatik nerv tizimi qanday ta’sir qiladi?",
+  "o": [
+   "Sekinlashtiradi",
+   "Faollashtiradi",
+   "To‘xtatadi",
+   "Pasaytiradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 142,
+  "q": "Parasimpatik nerv tizimi qanday ta’sir qiladi?",
+  "o": [
+   "Faollashtiradi",
+   "Tinchlantiradi",
+   "Tezlashtiradi",
+   "Kuchaytiradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 143,
+  "q": "Bolalarda immun tizimi qanday bo‘ladi?",
+  "o": [
+   "Juda kuchli",
+   "To‘liq rivojlanmagan",
+   "O‘zgarmaydi",
+   "Juda sust"
+  ],
+  "a": 1
+ },
+ {
+  "n": 144,
+  "q": "Bolalarda tana harorati qanday bo‘ladi?",
+  "o": [
+   "Past",
+   "Bir oz yuqoriroq",
+   "O‘zgarmaydi",
+   "Juda past"
+  ],
+  "a": 1
+ },
+ {
+  "n": 145,
+  "q": "Bolalarda nafas yo‘llari qanday?",
+  "o": [
+   "Keng",
+   "Torroq",
+   "O‘zgarmaydi",
+   "Qattiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 146,
+  "q": "Funksional diagnostika xonasida sterilizatsiya nima uchun kerak?",
+  "o": [
+   "Tozalik uchun",
+   "Infeksiyani oldini olish uchun",
+   "Issiqlik uchun",
+   "Qulaylik uchun"
+  ],
+  "a": 1
+ },
+ {
+  "n": 147,
+  "q": "Diagnostika apparatlari bilan ishlashda nima muhim?",
+  "o": [
+   "Tezlik",
+   "Xavfsizlik qoidalari",
+   "Rang",
+   "Og‘irlik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 148,
+  "q": "Elektr xavfsizligi nimani talab qiladi?",
+  "o": [
+   "Suv bilan ishlash",
+   "Izolyatsiya",
+   "Ochiq simlar",
+   "Namlik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 149,
+  "q": "MRT tekshiruviga kimlarga ruxsat berilmaydi?",
+  "o": [
+   "Sog‘lom odamga",
+   "Metall implantlari borlarga",
+   "Bolalarga",
+   "Keksa odamlarga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 150,
+  "q": "KT tekshiruvining zarari nimada?",
+  "o": [
+   "Issiqlik",
+   "Rentgen nurlanishi",
+   "Elektr toki",
+   "Suv"
+  ],
+  "a": 1
+ },
+ {
+  "n": 151,
+  "q": "UTT tekshiruvining afzalligi nimada?",
+  "o": [
+   "Zararli",
+   "Xavfsiz",
+   "Qimmat",
+   "Og‘riqli"
+  ],
+  "a": 1
+ },
+ {
+  "n": 152,
+  "q": "Endoskopiya paytida bemorga nima beriladi?",
+  "o": [
+   "Antibiotik",
+   "Anesteziya",
+   "Vitamin",
+   "Gormon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 153,
+  "q": "Kolonoskopiya oldidan bemor nima qiladi?",
+  "o": [
+   "Ovqat yeydi",
+   "Ichakni tozalaydi",
+   "Yuguradi",
+   "Dam oladi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 154,
+  "q": "Spirometriya oldidan bemor nima qilmasligi kerak?",
+  "o": [
+   "Dam olishi",
+   "Chekish",
+   "Suv ichish",
+   "O‘tirish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 155,
+  "q": "EKG oldidan bemor qanday bo‘lishi kerak?",
+  "o": [
+   "Hayajonli",
+   "Tinch",
+   "Yugurib kelgan",
+   "Och"
+  ],
+  "a": 1
+ },
+ {
+  "n": 156,
+  "q": "Pulsoksimetr qayerga qo‘yiladi?",
+  "o": [
+   "Qo‘lga",
+   "Barmoq uchiga",
+   "Oyoqqa",
+   "Ko‘krakka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 157,
+  "q": "Doppler tekshiruvi nimani ko‘rsatadi?",
+  "o": [
+   "Suyak",
+   "Qon oqimi tezligi",
+   "Nafas hajmi",
+   "Oshqozon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 158,
+  "q": "EEG tekshiruvida elektrodlar qayerga qo‘yiladi?",
+  "o": [
+   "Qo‘lga",
+   "Bosh terisiga",
+   "Oyoqqa",
+   "Ko‘krakka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 159,
+  "q": "Nerv impulsining tezligi nimaga bog‘liq?",
+  "o": [
+   "Qon bosimi",
+   "Nerv tolasi xususiyatiga",
+   "Nafasga",
+   "Haroratga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 160,
+  "q": "Funksional diagnostika natijalari qayerda qo‘llaniladi?",
+  "o": [
+   "Faqat o‘qishda",
+   "Tashxis va davolashda",
+   "Faqat statistikada",
+   "Faqat laboratoriyada"
+  ],
+  "a": 1
+ },
+ {
+  "n": 161,
+  "q": "Yurakning o‘tkazuvchi tizimi qaysi tuzilmadan boshlanadi?",
+  "o": [
+   "AV tugun",
+   "Sinus tugun",
+   "Gis tutami",
+   "Purkinye tolalari"
+  ],
+  "a": 1
+ },
+ {
+  "n": 162,
+  "q": "Sinus tugun qanday vazifani bajaradi?",
+  "o": [
+   "Qon haydaydi",
+   "Yurak ritmini boshqaradi",
+   "Nafasni boshqaradi",
+   "Qonni tozalaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 163,
+  "q": "AV tugun nimani ta’minlaydi?",
+  "o": [
+   "Nafas",
+   "Impulsni o‘tkazish",
+   "Qon aylanish",
+   "Gormon ishlab chiqarish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 164,
+  "q": "Gis tutami qanday vazifani bajaradi?",
+  "o": [
+   "Qonni tashiydi",
+   "Impulsni qorinchalarga yetkazadi",
+   "Nafasni boshqaradi",
+   "Siydik ajratadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 165,
+  "q": "Purkinye tolalari qayerda joylashgan?",
+  "o": [
+   "Bo‘lmachada",
+   "Qorinchalarda",
+   "O‘pkada",
+   "Buyrakda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 166,
+  "q": "Yurakning sistola fazasi nimani bildiradi?",
+  "o": [
+   "Bo‘shashish",
+   "Qisqarish",
+   "Nafas olish",
+   "Qon to‘planishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 167,
+  "q": "Diastola nima?",
+  "o": [
+   "Qisqarish",
+   "Bo‘shashish",
+   "Nafas chiqarish",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 168,
+  "q": "Yurak urish tezligi qanday o‘lchanadi?",
+  "o": [
+   "Gradusda",
+   "Daqiqadagi urish soni",
+   "Litrda",
+   "Volt"
+  ],
+  "a": 1
+ },
+ {
+  "n": 169,
+  "q": "Normal yurak urish tezligi kattalarda nechaga teng?",
+  "o": [
+   "30–40",
+   "60–80",
+   "100–120",
+   "150–160"
+  ],
+  "a": 1
+ },
+ {
+  "n": 170,
+  "q": "Arterial gipertenziya qachon deyiladi?",
+  "o": [
+   "Bosim past bo‘lsa",
+   "Bosim yuqori bo‘lsa",
+   "Nafas tez bo‘lsa",
+   "Puls past bo‘lsa"
+  ],
+  "a": 1
+ },
+ {
+  "n": 171,
+  "q": "Nafas olishda qaysi mushak muhim rol o‘ynaydi?",
+  "o": [
+   "Yurak mushagi",
+   "Diafragma",
+   "Qorin mushagi",
+   "Qo‘l mushagi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 172,
+  "q": "Nafas chiqarish qanday jarayon?",
+  "o": [
+   "Faol",
+   "Passiv",
+   "Mexanik",
+   "Elektr"
+  ],
+  "a": 1
+ },
+ {
+  "n": 173,
+  "q": "O‘pka hajmi qanday birlikda o‘lchanadi?",
+  "o": [
+   "Volt",
+   "Litr",
+   "Gradus",
+   "Kilogramm"
+  ],
+  "a": 1
+ },
+ {
+  "n": 174,
+  "q": "Vital sig‘im nima?",
+  "o": [
+   "Qon hajmi",
+   "Maksimal nafas hajmi",
+   "Yurak hajmi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 175,
+  "q": "Spirometriyada FEV1 nimani bildiradi?",
+  "o": [
+   "Nafas soni",
+   "1 sekunddagi chiqarilgan havo",
+   "Qon hajmi",
+   "Puls"
+  ],
+  "a": 1
+ },
+ {
+  "n": 176,
+  "q": "Oshqozon qaysi qismda joylashgan?",
+  "o": [
+   "Ko‘krakda",
+   "Qorin bo‘shlig‘ida",
+   "Boshda",
+   "Oyoqda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 177,
+  "q": "Ingichka ichakning vazifasi nima?",
+  "o": [
+   "Qon aylanish",
+   "So‘rilish",
+   "Nafas",
+   "Siydik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 178,
+  "q": "Yo‘g‘on ichakning asosiy vazifasi nima?",
+  "o": [
+   "Nafas olish",
+   "Suvni so‘rish",
+   "Qon ishlab chiqarish",
+   "Gormon ajratish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 179,
+  "q": "Jigar qanday organga kiradi?",
+  "o": [
+   "Nafas",
+   "Hazm tizimi",
+   "Nerv tizimi",
+   "Yurak tizimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 180,
+  "q": "Safro pufagi qanday vazifani bajaradi?",
+  "o": [
+   "Nafas",
+   "Safroni saqlaydi",
+   "Qon aylanish",
+   "Siydik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 181,
+  "q": "Buyraklar qaysi tizimga kiradi?",
+  "o": [
+   "Nafas",
+   "Siydik ajratish",
+   "Yurak",
+   "Hazm"
+  ],
+  "a": 1
+ },
+ {
+  "n": 182,
+  "q": "Nefronning qaysi qismi filtratsiyada ishtirok etadi?",
+  "o": [
+   "Naycha",
+   "Glomerula",
+   "Kapillyar",
+   "Bronx"
+  ],
+  "a": 1
+ },
+ {
+  "n": 183,
+  "q": "Siydik pufagi qanday vazifani bajaradi?",
+  "o": [
+   "Qon haydaydi",
+   "Siydikni saqlaydi",
+   "Nafas",
+   "Gormon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 184,
+  "q": "Uretra nima?",
+  "o": [
+   "Qon tomir",
+   "Siydik chiqarish yo‘li",
+   "Nafas yo‘li",
+   "Nerv"
+  ],
+  "a": 1
+ },
+ {
+  "n": 185,
+  "q": "Gormonlar qanday moddalardir?",
+  "o": [
+   "Mexanik",
+   "Biologik faol modda",
+   "Gaz",
+   "Tuz"
+  ],
+  "a": 1
+ },
+ {
+  "n": 186,
+  "q": "Qalqonsimon bez qayerda joylashgan?",
+  "o": [
+   "Qorin",
+   "Bo‘yin sohasida",
+   "Ko‘krak",
+   "Oyoq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 187,
+  "q": "Tireoid gormonlar nimani boshqaradi?",
+  "o": [
+   "Nafas",
+   "Modda almashinuvi",
+   "Siydik",
+   "Yurak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 188,
+  "q": "Markaziy nerv tizimi nimadan iborat?",
+  "o": [
+   "Nerv tolalari",
+   "Bosh va orqa miya",
+   "Mushak",
+   "Qon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 189,
+  "q": "Periferik nerv tizimi nimani o‘z ichiga oladi?",
+  "o": [
+   "Bosh miya",
+   "Nervlar",
+   "Yurak",
+   "O‘pka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 190,
+  "q": "Reflektor yoy nima?",
+  "o": [
+   "Qon aylanish",
+   "Nerv yo‘li",
+   "Nafas yo‘li",
+   "Hazm"
+  ],
+  "a": 1
+ },
+ {
+  "n": 191,
+  "q": "EEG qanday signalni yozadi?",
+  "o": [
+   "Mexanik",
+   "Elektr",
+   "Issiqlik",
+   "Kimyoviy"
+  ],
+  "a": 1
+ },
+ {
+  "n": 192,
+  "q": "Doppler ultratovush nimaga asoslangan?",
+  "o": [
+   "Elektr",
+   "To‘lqin aks etishi",
+   "Issiqlik",
+   "Mexanik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 193,
+  "q": "MRT da kontrast modda nima uchun ishlatiladi?",
+  "o": [
+   "Issiqlik",
+   "Tasvirni yaxshilash",
+   "Nafas",
+   "Qon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 194,
+  "q": "KT da kontrast nima uchun kerak?",
+  "o": [
+   "Rang uchun",
+   "Tuzilmalarni aniqlash uchun",
+   "Nafas uchun",
+   "Yurak uchun"
+  ],
+  "a": 1
+ },
+ {
+  "n": 195,
+  "q": "Endoskopiya qachon qo‘llaniladi?",
+  "o": [
+   "Tashqi tekshiruvda",
+   "Ichki ko‘rikda",
+   "Qon tahlilida",
+   "Nafasda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 196,
+  "q": "Bronxoskopiya qachon kerak?",
+  "o": [
+   "Yurak kasalligida",
+   "Nafas yo‘llarini tekshirishda",
+   "Buyrak kasalligida",
+   "Ichak kasalligida"
+  ],
+  "a": 1
+ },
+ {
+  "n": 197,
+  "q": "Kolonoskopiya qaysi kasallikda muhim?",
+  "o": [
+   "Yurak",
+   "Ichak kasalliklarida",
+   "Nafas",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 198,
+  "q": "Tsistoskopiya qachon qo‘llaniladi?",
+  "o": [
+   "Yurak",
+   "Siydik tizimi kasalliklarida",
+   "Nafas",
+   "Miya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 199,
+  "q": "Funksional testlar nimani ko‘rsatadi?",
+  "o": [
+   "Faqat tuzilma",
+   "Organ faoliyati",
+   "Rang",
+   "Hajm"
+  ],
+  "a": 1
+ },
+ {
+  "n": 200,
+  "q": "Funksional diagnostika nimaga xizmat qiladi?",
+  "o": [
+   "Faqat yozuv",
+   "Tashxis qo‘yish",
+   "Faqat davolash",
+   "Faqat nazariya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 201,
+  "q": "Yurakning o‘tkazuvchi tizimida impuls qayerdan boshlanadi?",
+  "o": [
+   "AV tugun",
+   "Sinus tugun",
+   "Gis tutami",
+   "Purkinye tolalari"
+  ],
+  "a": 1
+ },
+ {
+  "n": 202,
+  "q": "Yurak avtomatizmi nimani bildiradi?",
+  "o": [
+   "Tashqi ta’sir bilan ishlash",
+   "O‘z-o‘zidan impuls hosil qilish",
+   "Nafas olish",
+   "Qon aylanish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 203,
+  "q": "Elektrokardiogrammada interval nima?",
+  "o": [
+   "Qon hajmi",
+   "Tishchalar orasidagi vaqt",
+   "Nafas soni",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 204,
+  "q": "EKG da PQ interval nimani ko‘rsatadi?",
+  "o": [
+   "Qorincha faoliyati",
+   "Bo‘lmachadan qorinchaga impuls o‘tishi",
+   "Nafas ritmi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 205,
+  "q": "EKG da QT interval nimani bildiradi?",
+  "o": [
+   "Nafas",
+   "Qorincha faoliyati davomiyligi",
+   "Qon hajmi",
+   "Puls"
+  ],
+  "a": 1
+ },
+ {
+  "n": 206,
+  "q": "Aritmiya qanday aniqlanadi?",
+  "o": [
+   "Spirometriya",
+   "EKG",
+   "UTT",
+   "Rentgen"
+  ],
+  "a": 1
+ },
+ {
+  "n": 207,
+  "q": "Yurak shovqinlari nimani bildiradi?",
+  "o": [
+   "Normal holat",
+   "Patologik o‘zgarish",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 208,
+  "q": "Yurak yetishmovchiligi qanday belgilar bilan kechadi?",
+  "o": [
+   "Ko‘rish yaxshilanadi",
+   "Nafas qisishi va shishlar",
+   "Eshitish kuchayadi",
+   "Soch o‘sadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 209,
+  "q": "Nafas olishda kislorod qonga qanday o‘tadi?",
+  "o": [
+   "Aktiv transport",
+   "Diffuziya",
+   "Filtratsiya",
+   "Sekretsiya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 210,
+  "q": "O‘pkada karbonat angidrid qanday chiqariladi?",
+  "o": [
+   "Filtratsiya",
+   "Diffuziya",
+   "Sekretsiya",
+   "Reabsorbsiya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 211,
+  "q": "Nafas markazi qayerda joylashgan?",
+  "o": [
+   "Yurakda",
+   "Uzunchoq miyada",
+   "Buyrakda",
+   "Jigarda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 212,
+  "q": "Gipoksiya nimani bildiradi?",
+  "o": [
+   "Qon ko‘payishi",
+   "Kislorod yetishmasligi",
+   "Nafas tezlashishi",
+   "Qon bosimi oshishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 213,
+  "q": "Bronxial astma xuruji nimaga bog‘liq?",
+  "o": [
+   "Yurak kasalligi",
+   "Bronx spazmi",
+   "Buyrak kasalligi",
+   "Jigar kasalligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 214,
+  "q": "Spirografiya natijalari qanday ko‘rinishda bo‘ladi?",
+  "o": [
+   "Jadval",
+   "Grafik",
+   "Rasm",
+   "Matn"
+  ],
+  "a": 1
+ },
+ {
+  "n": 215,
+  "q": "Oshqozon kislotaliligi qanday o‘lchanadi?",
+  "o": [
+   "Gradus",
+   "pH",
+   "Volt",
+   "Litr"
+  ],
+  "a": 1
+ },
+ {
+  "n": 216,
+  "q": "Ovqat hazm qilish fermentlari qayerda ishlab chiqariladi?",
+  "o": [
+   "Faqat yurakda",
+   "Oshqozon va bezlarda",
+   "O‘pkada",
+   "Buyrakda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 217,
+  "q": "Ichaklarda vitaminlar qanday hosil bo‘ladi?",
+  "o": [
+   "Nafas orqali",
+   "Mikroflora yordamida",
+   "Qon orqali",
+   "Yurak orqali"
+  ],
+  "a": 1
+ },
+ {
+  "n": 218,
+  "q": "Jigar zararlanganda qaysi belgilar kuzatiladi?",
+  "o": [
+   "Nafas yaxshilanadi",
+   "Sariqlik",
+   "Yurak tezlashadi",
+   "Harorat tushadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 219,
+  "q": "Buyrak kasalliklarida shish nima sababdan yuzaga keladi?",
+  "o": [
+   "Nafas tezlashadi",
+   "Suyuqlik to‘planadi",
+   "Qon kamayadi",
+   "Yurak tezlashadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 220,
+  "q": "Siydikda oqsil bo‘lishi nimani bildiradi?",
+  "o": [
+   "Normal holat",
+   "Patologiya",
+   "Nafas tezligi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 221,
+  "q": "Gormonlar qanday ta’sir qiladi?",
+  "o": [
+   "Mexanik",
+   "Kimyoviy",
+   "Elektr",
+   "Issiqlik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 222,
+  "q": "Endokrin tizim buzilishi nimaga olib keladi?",
+  "o": [
+   "Nafas yaxshilanadi",
+   "Gormonal nomutanosiblik",
+   "Qon kamayadi",
+   "Yurak kuchayadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 223,
+  "q": "Nerv tizimi qanday signal uzatadi?",
+  "o": [
+   "Kimyoviy",
+   "Elektr impuls",
+   "Issiqlik",
+   "Mexanik"
+  ],
+  "a": 1
+ },
+ {
+  "n": 224,
+  "q": "Sinaps nima?",
+  "o": [
+   "Qon tomir",
+   "Nerv hujayralari tutashuvi",
+   "Mushak",
+   "Suyak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 225,
+  "q": "Refleks yoy nechta qismdan iborat?",
+  "o": [
+   "2",
+   "3",
+   "5",
+   "6"
+  ],
+  "a": 2
+ },
+ {
+  "n": 226,
+  "q": "EEG yordamida nima aniqlanadi?",
+  "o": [
+   "Yurak",
+   "Miya faoliyati",
+   "Nafas",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 227,
+  "q": "Epilepsiya qaysi usul bilan aniqlanadi?",
+  "o": [
+   "EKG",
+   "EEG",
+   "UTT",
+   "Spirometriya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 228,
+  "q": "MRT qanday to‘qimalarni yaxshi ko‘rsatadi?",
+  "o": [
+   "Suyak",
+   "Yumshoq to‘qimalar",
+   "Qon",
+   "Havo"
+  ],
+  "a": 1
+ },
+ {
+  "n": 229,
+  "q": "KT qaysi tuzilmalarni yaxshi ko‘rsatadi?",
+  "o": [
+   "Yumshoq to‘qima",
+   "Suyak",
+   "Havo",
+   "Suv"
+  ],
+  "a": 1
+ },
+ {
+  "n": 230,
+  "q": "Kontrast moddalar nima uchun ishlatiladi?",
+  "o": [
+   "Rang berish",
+   "Tasvirni aniqlashtirish",
+   "Nafas olish",
+   "Yurak urishi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 231,
+  "q": "Endoskopiya qachon o‘tkaziladi?",
+  "o": [
+   "Tashqi ko‘rikda",
+   "Ichki organlarni tekshirishda",
+   "Qon tahlilida",
+   "Nafasda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 232,
+  "q": "Bronxoskopiya oldidan bemor nima qilishi kerak?",
+  "o": [
+   "Ovqat yeydi",
+   "Och bo‘lishi",
+   "Yuguradi",
+   "Dam olmaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 233,
+  "q": "Kolonoskopiya vaqtida nima ko‘riladi?",
+  "o": [
+   "Yurak",
+   "Ichak devori",
+   "O‘pka",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 234,
+  "q": "Tsistoskopiya qanday asbob bilan o‘tkaziladi?",
+  "o": [
+   "Tonometr",
+   "Tsistoskop",
+   "Spirometr",
+   "Elektrod"
+  ],
+  "a": 1
+ },
+ {
+  "n": 235,
+  "q": "Funksional testlar qanday ahamiyatga ega?",
+  "o": [
+   "Kam",
+   "Juda muhim",
+   "Keraksiz",
+   "Faqat nazariy"
+  ],
+  "a": 1
+ },
+ {
+  "n": 236,
+  "q": "Diagnostika natijalari qayerda qayd etiladi?",
+  "o": [
+   "Daftarda",
+   "Tibbiy hujjatlarda",
+   "Telefon",
+   "Kompyuter o‘yinida"
+  ],
+  "a": 1
+ },
+ {
+  "n": 237,
+  "q": "Sterilizatsiya nima?",
+  "o": [
+   "Tozalash",
+   "Mikroblarni yo‘q qilish",
+   "Quritish",
+   "Sovitish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 238,
+  "q": "Dezinfeksiya nima?",
+  "o": [
+   "Issiqlik",
+   "Mikroblarni kamaytirish",
+   "Sovitish",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 239,
+  "q": "Tibbiy asboblar qanday saqlanishi kerak?",
+  "o": [
+   "Ochiq",
+   "Steril holda",
+   "Nam",
+   "Issiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 240,
+  "q": "Elektr apparatlar bilan ishlashda nima muhim?",
+  "o": [
+   "Rang",
+   "Xavfsizlik",
+   "Og‘irlik",
+   "Narx"
+  ],
+  "a": 1
+ },
+ {
+  "n": 241,
+  "q": "MRT tekshiruvi qancha davom etadi?",
+  "o": [
+   "1 daqiqa",
+   "15–30 daqiqa",
+   "2 soat",
+   "5 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 242,
+  "q": "KT tekshiruvi qancha vaqt oladi?",
+  "o": [
+   "1–2 daqiqa",
+   "Bir necha daqiqa",
+   "1 soat",
+   "2 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 243,
+  "q": "UTT tekshiruvi qanday o‘tkaziladi?",
+  "o": [
+   "Og‘riqli",
+   "Og‘riqsiz",
+   "Qon bilan",
+   "Operatsiya bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 244,
+  "q": "Pulsoksimetriya qanchalik tez natija beradi?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "1 soat",
+   "1 kun"
+  ],
+  "a": 1
+ },
+ {
+  "n": 245,
+  "q": "Spirometriya nechta marta takrorlanadi?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "a": 2
+ },
+ {
+  "n": 246,
+  "q": "Bemor tekshiruv vaqtida qanday bo‘lishi kerak?",
+  "o": [
+   "Hayajonli",
+   "Tinch",
+   "Yugurib kelgan",
+   "Och"
+  ],
+  "a": 1
+ },
+ {
+  "n": 247,
+  "q": "Diagnostika natijalariga nima ta’sir qiladi?",
+  "o": [
+   "Rang",
+   "Bemor holati",
+   "Xona",
+   "Vaqt"
+  ],
+  "a": 1
+ },
+ {
+  "n": 248,
+  "q": "Funksional diagnostika qayerda o‘tkaziladi?",
+  "o": [
+   "Uyda",
+   "Tibbiyot muassasasida",
+   "Ko‘chada",
+   "Ishxonada"
+  ],
+  "a": 1
+ },
+ {
+  "n": 249,
+  "q": "Tibbiyot xodimi qanday bo‘lishi kerak?",
+  "o": [
+   "Beparvo",
+   "Mas’uliyatli",
+   "Shoshqaloq",
+   "E’tiborsiz"
+  ],
+  "a": 1
+ },
+ {
+  "n": 250,
+  "q": "Funksional diagnostika rivoji nimaga bog‘liq?",
+  "o": [
+   "Tasodifga",
+   "Texnologiyaga",
+   "Ob-havoga",
+   "Vaqtga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 251,
+  "q": "Oshqozon shirasining asosiy vazifasi nima?",
+  "o": [
+   "Ovqatni hazm qilish uchun kislotalik yaratish",
+   "Kislorod tashish",
+   "Qonni filtrlash",
+   "Gormon ishlab chiqarish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 252,
+  "q": "Ovqat hazm qilishda lipaza qaysi modda bilan ishlaydi?",
+  "o": [
+   "Yog‘lar",
+   "Uglevodlar",
+   "Oqsillar",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 253,
+  "q": "Amilaza qaysi ferment turiga kiradi?",
+  "o": [
+   "Lipaza",
+   "Oqsil parchalaydi",
+   "Uglevod parchalaydi",
+   "Kislorod tashiydi"
+  ],
+  "a": 2
+ },
+ {
+  "n": 254,
+  "q": "Pepsin qayerda ishlab chiqariladi?",
+  "o": [
+   "Ichakda",
+   "Oshqozonda",
+   "Jigar",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 255,
+  "q": "Ovqat hazm qilish jarayonida tripsin qaysi a’zoda ishlaydi?",
+  "o": [
+   "Oshqozon",
+   "Ichak",
+   "O‘pka",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 256,
+  "q": "Ichak mikroflorasi nima uchun kerak?",
+  "o": [
+   "Nafas olish",
+   "Vitaminlar ishlab chiqarish",
+   "Qonni tozalash",
+   "Gormon ishlab chiqarish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 257,
+  "q": "Kolon sig‘imi qanday belgilanadi?",
+  "o": [
+   "O‘pka hajmi",
+   "Ichak hajmi",
+   "Yurak urishi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 258,
+  "q": "Gastroskopiya qachon qo‘llaniladi?",
+  "o": [
+   "Yurak kasalliklarida",
+   "Oshqozon va o‘n ikki barmoqli ichakni tekshirishda",
+   "Buyrak kasalliklarida",
+   "Nafas kasalliklarida"
+  ],
+  "a": 1
+ },
+ {
+  "n": 259,
+  "q": "Kolonoskopiya qachon zarur?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Buyrak kasalliklarida",
+   "Miya kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 260,
+  "q": "Ultrasonografiya asosiy afzalligi nima?",
+  "o": [
+   "Rentgen nurlanishi bilan ishlaydi",
+   "Xavfsiz va og‘riqsiz",
+   "Qiynovchi",
+   "Uzoq davom etadi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 261,
+  "q": "Buyrak funktsiyasini baholashda qaysi test ishlatiladi?",
+  "o": [
+   "Spirometriya",
+   "Ekskretor urografiya",
+   "EKG",
+   "EEG"
+  ],
+  "a": 1
+ },
+ {
+  "n": 262,
+  "q": "Ekskretor urografiya nima o‘lchaydi?",
+  "o": [
+   "Buyrak funktsiyasi",
+   "Yurak ritmi",
+   "Nafas tezligi",
+   "Oshqozon kislotasi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 263,
+  "q": "Tsistoskopiya qachon ishlatiladi?",
+  "o": [
+   "Ichakni tekshirishda",
+   "Siydik pufagi va uretrani tekshirishda",
+   "Yurakni tekshirishda",
+   "O‘pka tekshiruvda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 264,
+  "q": "Adrenal bez qayerda joylashgan?",
+  "o": [
+   "Buyrak ustida",
+   "Jigar ustida",
+   "Oshqozon ustida",
+   "Yurak ustida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 265,
+  "q": "Adrenalin qanday vazifani bajaradi?",
+  "o": [
+   "Qon bosimini oshiradi va yurak tezligini oshiradi",
+   "Qon bosimini pasaytiradi",
+   "Nafas tezligini sekinlashtiradi",
+   "Ovqat hazm qilishni to‘xtatadi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 266,
+  "q": "Insulin qayerda ishlab chiqariladi?",
+  "o": [
+   "Oshqozon",
+   "Pankreas",
+   "Jigar",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 267,
+  "q": "Insulin vazifasi nima?",
+  "o": [
+   "Qon shakarini oshiradi",
+   "Qon shakarini pasaytiradi",
+   "Kislorod tashiydi",
+   "Modda almashinuvini sekinlashtiradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 268,
+  "q": "Glyukagon qaysi vazifani bajaradi?",
+  "o": [
+   "Qon shakarini oshiradi",
+   "Qon shakarini pasaytiradi",
+   "Yurak tezligini oshiradi",
+   "Nafas tezligini oshiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 269,
+  "q": "Parasimpatik nerv tizimi qaysi vazifani bajaradi?",
+  "o": [
+   "Organlarni faollashtiradi",
+   "Organlarni tinchlantiradi",
+   "Yurakni tezlashtiradi",
+   "Nafasni tezlashtiradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 270,
+  "q": "Simpatik nerv tizimi qaysi holatga ta’sir qiladi?",
+  "o": [
+   "Organlarni tinchlantiradi",
+   "Faollashtiradi",
+   "Uyquni rag‘batlantiradi",
+   "Ovqat hazm qilishni yaxshilaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 271,
+  "q": "Refleks qayerdan boshlanadi?",
+  "o": [
+   "Miyadan",
+   "Receptorlardan",
+   "Mushakdan",
+   "Qon tomirdan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 272,
+  "q": "EEG qanday signalni qayd etadi?",
+  "o": [
+   "Mexanik",
+   "Elektr",
+   "Issiqlik",
+   "Kimyoviy"
+  ],
+  "a": 1
+ },
+ {
+  "n": 273,
+  "q": "Doppler tekshiruvi nima uchun ishlatiladi?",
+  "o": [
+   "Suyak tuzilishini ko‘rsatish",
+   "Qon oqimini aniqlash",
+   "Ovqat hazm qilishni baholash",
+   "Nafas hajmini o‘lchash"
+  ],
+  "a": 1
+ },
+ {
+  "n": 274,
+  "q": "MRT qaysi to‘qimalarni yaxshi ko‘rsatadi?",
+  "o": [
+   "Suyak",
+   "Yumshoq to‘qima",
+   "Havo",
+   "Suv"
+  ],
+  "a": 1
+ },
+ {
+  "n": 275,
+  "q": "KT tekshiruvi qaysi to‘qimalarni ko‘rsatishda yaxshi?",
+  "o": [
+   "Yumshoq to‘qima",
+   "Suyak",
+   "Havo",
+   "Qon"
+  ],
+  "a": 1
+ },
+ {
+  "n": 276,
+  "q": "Endoskopiya qanday holatda qo‘llaniladi?",
+  "o": [
+   "Ichki organlarni ko‘rish uchun",
+   "Tashqi ko‘rik",
+   "Nafas tekshiruv",
+   "Yurak tekshiruv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 277,
+  "q": "Bronhoskopiya nima uchun kerak?",
+  "o": [
+   "O‘pka va bronxlarni tekshirishda",
+   "Yurak kasalligi",
+   "Buyrak kasalligi",
+   "Ichak kasalligi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 278,
+  "q": "Kolonoskopiya qachon tavsiya etiladi?",
+  "o": [
+   "Yurak kasalligi",
+   "Ichak kasalliklarida",
+   "O‘pka kasalligi",
+   "Buyrak kasalligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 279,
+  "q": "Funksional testlar asosiy vazifasi nima?",
+  "o": [
+   "Organ strukturasini ko‘rsatadi",
+   "Organ faoliyatini baholaydi",
+   "Rang beradi",
+   "Hajm o‘lchaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 280,
+  "q": "Tibbiy asboblarni saqlash qoidasi qanday?",
+  "o": [
+   "Nam holda",
+   "Steril holda",
+   "Ochiq",
+   "Issiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 281,
+  "q": "Sterilizatsiya nima uchun kerak?",
+  "o": [
+   "Tozalash",
+   "Mikroblarni yo‘q qilish",
+   "Quritish",
+   "Sovitish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 282,
+  "q": "Dezinfeksiya nima?",
+  "o": [
+   "Mikroblarni yo‘q qilish",
+   "Mikroblarni kamaytirish",
+   "Issiqlik berish",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 283,
+  "q": "Elektr xavfsizligi qachon muhim?",
+  "o": [
+   "Namlik bo‘lganda",
+   "Quruq joyda",
+   "Sovuqda",
+   "Harorat yuqorida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 284,
+  "q": "MRT tekshiruvi qancha davom etadi?",
+  "o": [
+   "1 daqiqa",
+   "15–30 daqiqa",
+   "2 soat",
+   "5 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 285,
+  "q": "KT tekshiruvi qancha vaqt oladi?",
+  "o": [
+   "1–2 daqiqa",
+   "Bir necha daqiqa",
+   "1 soat",
+   "2 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 286,
+  "q": "UTT tekshiruvi qanday o‘tkaziladi?",
+  "o": [
+   "Og‘riqli",
+   "Og‘riqsiz",
+   "Qon bilan",
+   "Operatsiya bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 287,
+  "q": "Pulsoksimetriya qayerga qo‘yiladi?",
+  "o": [
+   "Qo‘lga",
+   "Barmoq uchiga",
+   "Ko‘krakka",
+   "Oyoqqa"
+  ],
+  "a": 1
+ },
+ {
+  "n": 288,
+  "q": "Spirometriya nechta marta takrorlanadi?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "a": 2
+ },
+ {
+  "n": 289,
+  "q": "Diagnostika xonasida bemor qanday bo‘lishi kerak?",
+  "o": [
+   "Hayajonli",
+   "Tinch",
+   "Yugurib kelgan",
+   "Och"
+  ],
+  "a": 1
+ },
+ {
+  "n": 290,
+  "q": "Funksional diagnostika qayerda o‘tkaziladi?",
+  "o": [
+   "Uyda",
+   "Tibbiyot muassasasida",
+   "Ko‘chada",
+   "Ishxonada"
+  ],
+  "a": 1
+ },
+ {
+  "n": 291,
+  "q": "Funksional diagnostika rivoji nimaga bog‘liq?",
+  "o": [
+   "Tasodifga",
+   "Texnologiyaga",
+   "Ob-havoga",
+   "Vaqtga"
+  ],
+  "a": 1
+ },
+ {
+  "n": 292,
+  "q": "Bolalarda yurak urishi kattalarga nisbatan qanday?",
+  "o": [
+   "Sekin",
+   "Tezroq",
+   "Bir xil",
+   "Notekis"
+  ],
+  "a": 1
+ },
+ {
+  "n": 293,
+  "q": "Bolalarda nafas chastotasi qanday?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "Bir xil",
+   "To‘xtab-to‘xtab"
+  ],
+  "a": 1
+ },
+ {
+  "n": 294,
+  "q": "Bolalarda tana harorati qanday bo‘ladi?",
+  "o": [
+   "Past",
+   "Biroz yuqoriroq",
+   "Bir xil",
+   "Juda past"
+  ],
+  "a": 1
+ },
+ {
+  "n": 295,
+  "q": "Bolalarda modda almashinuvi qanday?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "O‘zgarmaydi",
+   "To‘xtaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 296,
+  "q": "Bolalar diagnostikasida nima muhim?",
+  "o": [
+   "Faqat apparat",
+   "Yosh va holat",
+   "Faqat kasallik",
+   "Faqat shifokor"
+  ],
+  "a": 1
+ },
+ {
+  "n": 297,
+  "q": "Bolalarda funksional testlar nima uchun kerak?",
+  "o": [
+   "Faqat yozuv",
+   "Tashxis va davolash",
+   "Statistikada",
+   "Nazariyada"
+  ],
+  "a": 1
+ },
+ {
+  "n": 298,
+  "q": "Bolalar uchun EKG qanday o‘lchov beradi?",
+  "o": [
+   "Yurak ritmi",
+   "Nafas tezligi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 0
+ },
+ {
+  "n": 299,
+  "q": "Spirometriya bolalarda nimani ko‘rsatadi?",
+  "o": [
+   "Qon hajmi",
+   "Nafas hajmi",
+   "Yurak urishi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 300,
+  "q": "Bolalarda pulsoksimetriya nima o‘lchaydi?",
+  "o": [
+   "Yurak urishi",
+   "Qon kislorod darajasi",
+   "Nafas hajmi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 301,
+  "q": "Yurak qaysi qon tomiri orqali qon oladi?",
+  "o": [
+   "Koronar arteriyalar",
+   "O‘pka arteriyasi",
+   "Bo‘lmacha arteriyasi",
+   "Jugulyar vena"
+  ],
+  "a": 0
+ },
+ {
+  "n": 302,
+  "q": "Koronar arteriyalar nima vazifani bajaradi?",
+  "o": [
+   "Yurakni oziqlantiradi",
+   "Qon tashiydi",
+   "Nafasni boshqaradi",
+   "Ovqat hazm qiladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 303,
+  "q": "Yurak mushagi qaysi to‘qimadan iborat?",
+  "o": [
+   "Skelet mushagi",
+   "Yurak mushagi",
+   "Silliq mushak",
+   "Nerv to‘qimasi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 304,
+  "q": "EKG da Q to‘lqini nimani ko‘rsatadi?",
+  "o": [
+   "Bo‘lmacha qisqarishi",
+   "Qorinchalar qisqarishi",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 305,
+  "q": "EKG da R to‘lqini nimani bildiradi?",
+  "o": [
+   "Bo‘lmacha qisqarishi",
+   "Qorinchalar qisqarishi",
+   "Nafas hajmi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 306,
+  "q": "EKG da T to‘lqini nimani ko‘rsatadi?",
+  "o": [
+   "Bo‘lmacha qisqarishi",
+   "Qorinchalarning repolarizatsiyasi",
+   "Qon bosimi",
+   "Nafas"
+  ],
+  "a": 1
+ },
+ {
+  "n": 307,
+  "q": "Yurak stimulyatori qachon kerak bo‘ladi?",
+  "o": [
+   "Yurak ritmi buzilganda",
+   "Nafas tezlashganda",
+   "Qon bosimi oshganda",
+   "Ovqat hazm qilganda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 308,
+  "q": "O‘pka hajmi nechta parametr bilan o‘lchanadi?",
+  "o": [
+   "1",
+   "3",
+   "5",
+   "7"
+  ],
+  "a": 1
+ },
+ {
+  "n": 309,
+  "q": "Vital sig‘im nima?",
+  "o": [
+   "Maksimal nafas chiqarish hajmi",
+   "Minimal nafas",
+   "Yurak urishi",
+   "Qon bosimi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 310,
+  "q": "FEV1 nima?",
+  "o": [
+   "1 sekunddagi chiqarilgan havo",
+   "1 minutdagi urish",
+   "Nafas chastotasi",
+   "Qon bosimi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 311,
+  "q": "Bronxial astma qayerda hosil bo‘ladi?",
+  "o": [
+   "Buyrak",
+   "O‘pka bronxlarida",
+   "Oshqozon",
+   "Yurak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 312,
+  "q": "Spirometriya qaysi vazifani o‘lchaydi?",
+  "o": [
+   "Yurak urishi",
+   "Nafas hajmi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 313,
+  "q": "Pulsoksimetriya qaysi ko‘rsatkichni beradi?",
+  "o": [
+   "Qon bosimi",
+   "Qon kislorod darajasi",
+   "Yurak ritmi",
+   "Nafas tezligi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 314,
+  "q": "Jigar funktsiyasini baholashda qaysi test ishlatiladi?",
+  "o": [
+   "Qon tahlili",
+   "EKG",
+   "UTT",
+   "EEG"
+  ],
+  "a": 0
+ },
+ {
+  "n": 315,
+  "q": "Jigar kasalliklari belgilari qaysi?",
+  "o": [
+   "Sariqlik",
+   "Nafas tezligi",
+   "Qon bosimi",
+   "Yurak urishi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 316,
+  "q": "Oshqozon shirasining asosiy tarkibi nima?",
+  "o": [
+   "Vodorod klorid",
+   "Kislorod",
+   "Qon",
+   "Yog‘"
+  ],
+  "a": 0
+ },
+ {
+  "n": 317,
+  "q": "Ovqat hazm qilish fermentlari qanday turga kiradi?",
+  "o": [
+   "Biologik katalizator",
+   "Gormon",
+   "Vitamin",
+   "Tuz"
+  ],
+  "a": 0
+ },
+ {
+  "n": 318,
+  "q": "Pankreas nima vazifani bajaradi?",
+  "o": [
+   "Insulin ishlab chiqaradi",
+   "Qon bosimini oshiradi",
+   "Nafas tezligini oshiradi",
+   "Ovqat hazm qilmaydi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 319,
+  "q": "Glyukozaning asosiy manbai nima?",
+  "o": [
+   "Yog‘",
+   "Uglevodlar",
+   "Oqsil",
+   "Vitamin"
+  ],
+  "a": 1
+ },
+ {
+  "n": 320,
+  "q": "Ovqat hazm qilish tizimida suv qayerda so‘riladi?",
+  "o": [
+   "Oshqozon",
+   "Yo‘g‘on ichak",
+   "Ichak bo‘sh",
+   "O‘pka"
+  ],
+  "a": 1
+ },
+ {
+  "n": 321,
+  "q": "Jigar qanday moddalarni ishlab chiqaradi?",
+  "o": [
+   "Qon",
+   "Safro",
+   "Kislorod",
+   "Insulin"
+  ],
+  "a": 1
+ },
+ {
+  "n": 322,
+  "q": "Safro nima vazifani bajaradi?",
+  "o": [
+   "Yog‘ni emulsifikatsiya qiladi",
+   "Qonni tozalaydi",
+   "Ovqat hazm qilmaydi",
+   "Kislorod tashiydi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 323,
+  "q": "Ichak mikroflorasi nimaga yordam beradi?",
+  "o": [
+   "Vitamin ishlab chiqarish",
+   "Nafas olish",
+   "Qon haydash",
+   "Yurak urishi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 324,
+  "q": "Buyrakning asosiy vazifasi nima?",
+  "o": [
+   "Ovqat hazm qilish",
+   "Suyuqlik va elektrolitlarni boshqarish",
+   "Nafas tezligini oshirish",
+   "Qon bosimini kamaytirish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 325,
+  "q": "Nefronning asosiy qismi nima?",
+  "o": [
+   "Glomerula",
+   "Uretra",
+   "Siydik pufagi",
+   "Ko‘krak"
+  ],
+  "a": 0
+ },
+ {
+  "n": 326,
+  "q": "Uretra nima vazifani bajaradi?",
+  "o": [
+   "Qon tashiydi",
+   "Siydik chiqaradi",
+   "Ovqat hazm qiladi",
+   "Nafas oladi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 327,
+  "q": "Endokrin bezlar nima ishlab chiqaradi?",
+  "o": [
+   "Oqsil",
+   "Gormon",
+   "Kislorod",
+   "Ovqat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 328,
+  "q": "Qalqonsimon bez qanday vazifani bajaradi?",
+  "o": [
+   "Modda almashinuvni boshqaradi",
+   "Nafasni oshiradi",
+   "Qonni filtrlash",
+   "Ovqat hazm qiladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 329,
+  "q": "Adrenalin qanday effektga ega?",
+  "o": [
+   "Yurak tezligini oshiradi",
+   "Nafasni sekinlashtiradi",
+   "Ovqat hazm qiladi",
+   "Qon bosimini pasaytiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 330,
+  "q": "Parasimpatik tizim organlarga qanday ta’sir qiladi?",
+  "o": [
+   "Faollashtiradi",
+   "Tinchlantiradi",
+   "Charchatadi",
+   "Tezlashtiradi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 331,
+  "q": "Simpatik tizim organlarga qanday ta’sir qiladi?",
+  "o": [
+   "Faollashtiradi",
+   "Tinchlantiradi",
+   "Sekinlashtiradi",
+   "To‘xtatadi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 332,
+  "q": "Nerv to‘qimasining asosiy vazifasi nima?",
+  "o": [
+   "Signal uzatish",
+   "Ovqat hazm qilish",
+   "Qon bosimini oshirish",
+   "Kislorod tashish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 333,
+  "q": "Refleks yoy nechta qismdan iborat?",
+  "o": [
+   "3",
+   "5",
+   "7",
+   "2"
+  ],
+  "a": 1
+ },
+ {
+  "n": 334,
+  "q": "EEG nima o‘lchaydi?",
+  "o": [
+   "Yurak ritmi",
+   "Miya faoliyati",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 335,
+  "q": "Epilepsiya qanday diagnostika bilan aniqlanadi?",
+  "o": [
+   "EKG",
+   "EEG",
+   "Spirometriya",
+   "UTT"
+  ],
+  "a": 1
+ },
+ {
+  "n": 336,
+  "q": "MRT qaysi to‘qimalarni ko‘rsatishda eng samarali?",
+  "o": [
+   "Yumshoq to‘qima",
+   "Suyak",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 337,
+  "q": "KT qaysi to‘qimalarda samarali?",
+  "o": [
+   "Suyak",
+   "Yumshoq to‘qima",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 338,
+  "q": "Endoskopiya nima uchun qo‘llaniladi?",
+  "o": [
+   "Ichki organlarni ko‘rish",
+   "Tashqi ko‘rik",
+   "Qon testlari",
+   "Yurak tekshiruv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 339,
+  "q": "Bronhoskopiya qachon zarur?",
+  "o": [
+   "O‘pka va bronxlarni tekshirishda",
+   "Buyrak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Ichak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 340,
+  "q": "Kolonoskopiya qachon tavsiya etiladi?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "O‘pka kasalliklarida",
+   "Buyrak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 341,
+  "q": "Funksional testlar nima ko‘rsatadi?",
+  "o": [
+   "Organ strukturasini",
+   "Organ faoliyatini",
+   "Rangini",
+   "Hajmini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 342,
+  "q": "Tibbiy asboblar qanday saqlanishi kerak?",
+  "o": [
+   "Nam",
+   "Steril holda",
+   "Ochiq",
+   "Issiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 343,
+  "q": "Sterilizatsiya nima?",
+  "o": [
+   "Tozalash",
+   "Mikroblarni yo‘q qilish",
+   "Sovitish",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 344,
+  "q": "Dezinfeksiya nima?",
+  "o": [
+   "Mikroblarni yo‘q qilish",
+   "Mikroblarni kamaytirish",
+   "Issiqlik",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 345,
+  "q": "Elektr xavfsizligi qachon muhim?",
+  "o": [
+   "Namlik bo‘lganda",
+   "Quruq joyda",
+   "Sovuqda",
+   "Harorat yuqorida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 346,
+  "q": "MRT tekshiruvi qancha davom etadi?",
+  "o": [
+   "1 daqiqa",
+   "15–30 daqiqa",
+   "2 soat",
+   "5 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 347,
+  "q": "KT tekshiruvi qancha vaqt oladi?",
+  "o": [
+   "1–2 daqiqa",
+   "Bir necha daqiqa",
+   "1 soat",
+   "2 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 348,
+  "q": "UTT tekshiruvi qanday o‘tkaziladi?",
+  "o": [
+   "Og‘riqli",
+   "Og‘riqsiz",
+   "Qon bilan",
+   "Operatsiya bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 349,
+  "q": "Pulsoksimetriya qayerga qo‘yiladi?",
+  "o": [
+   "Qo‘lga",
+   "Barmoq uchiga",
+   "Ko‘krakka",
+   "Oyoqqa"
+  ],
+  "a": 1
+ },
+ {
+  "n": 350,
+  "q": "Spirometriya nechta marta takrorlanadi?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "a": 2
+ },
+ {
+  "n": 351,
+  "q": "Yurakning o‘tkazuvchi tizimi qaysi qismdan boshlanadi?",
+  "o": [
+   "AV tugun",
+   "Sinus tugun",
+   "Purkinye tolalari",
+   "His tutami"
+  ],
+  "a": 1
+ },
+ {
+  "n": 352,
+  "q": "AV tugun qayerda joylashgan?",
+  "o": [
+   "Bo‘lmacha va qorinchalar orasida",
+   "Qorincha devorida",
+   "Purkinye tolalarida",
+   "Sinus tugunda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 353,
+  "q": "Purkinye tolalari vazifasi nima?",
+  "o": [
+   "Bo‘lmacha qisqarishi",
+   "Qorinchalarni tez qisqartirish",
+   "Yurak to‘xtatish",
+   "Nafas olish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 354,
+  "q": "Yurak ritmi buzilganda nima ishlatiladi?",
+  "o": [
+   "Bronhoskopiya",
+   "Yurak stimulyatori",
+   "Spirometriya",
+   "Pulsoksimetriya"
+  ],
+  "a": 1
+ },
+ {
+  "n": 355,
+  "q": "Tachikardiya nimani bildiradi?",
+  "o": [
+   "Yurak tez urishi",
+   "Yurak sekin urishi",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 356,
+  "q": "Bradikardiya nimani bildiradi?",
+  "o": [
+   "Yurak tez urishi",
+   "Yurak sekin urishi",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 357,
+  "q": "Aritmiya nima?",
+  "o": [
+   "Yurak ritmining normal bo‘lishi",
+   "Yurak ritmining buzilishi",
+   "Nafas ritmi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 358,
+  "q": "Nafas markazi qayerda joylashgan?",
+  "o": [
+   "Uzunchoq miyada",
+   "Yurakda",
+   "Buyrakda",
+   "Oshqozonda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 359,
+  "q": "Nafas olishda kislorod qanday qonga o‘tadi?",
+  "o": [
+   "Diffuziya",
+   "Aktiv transport",
+   "Filtratsiya",
+   "Sekretsiya"
+  ],
+  "a": 0
+ },
+ {
+  "n": 360,
+  "q": "Nafas olishda karbonat angidrid qayerdan chiqariladi?",
+  "o": [
+   "Qon tomir orqali",
+   "O‘pkadan",
+   "Oshqozondan",
+   "Buyrakdan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 361,
+  "q": "Spirografiya nima o‘lchaydi?",
+  "o": [
+   "Yurak ritmi",
+   "Nafas hajmi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 362,
+  "q": "FEV1 qaysi parametrni bildiradi?",
+  "o": [
+   "1 sekunddagi chiqarilgan havo",
+   "1 minutdagi urish",
+   "Nafas chastotasi",
+   "Qon bosimi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 363,
+  "q": "Peak flow meter nima o‘lchaydi?",
+  "o": [
+   "Yurak urishi",
+   "Nafas tezligi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 364,
+  "q": "Pulsoksimetriya nimani o‘lchaydi?",
+  "o": [
+   "Qon bosimi",
+   "Qon kislorod darajasi",
+   "Yurak ritmi",
+   "Nafas hajmi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 365,
+  "q": "Bronhoskopiya oldidan bemor nima qilishi kerak?",
+  "o": [
+   "Och bo‘lishi",
+   "Yeyishi",
+   "Yugurishi",
+   "Dam olmasligi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 366,
+  "q": "Gastroenterologiyada endoskopiya nima uchun qo‘llaniladi?",
+  "o": [
+   "Oshqozon va ichakni ko‘rish",
+   "Yurakni tekshirish",
+   "Buyrakni tekshirish",
+   "O‘pka tekshirish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 367,
+  "q": "Kolonoskopiya qachon zarur?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Buyrak kasalliklarida",
+   "O‘pka kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 368,
+  "q": "Gastrokardiyomonitoring nima o‘lchaydi?",
+  "o": [
+   "Qon bosimi",
+   "Oshqozon kislotasi va yurak ritmi",
+   "Nafas hajmi",
+   "Qon kislorod"
+  ],
+  "a": 1
+ },
+ {
+  "n": 369,
+  "q": "Buyrak funktsiyasini baholashda qaysi test ishlatiladi?",
+  "o": [
+   "Ekskretor urografiya",
+   "EKG",
+   "EEG",
+   "Spirometriya"
+  ],
+  "a": 0
+ },
+ {
+  "n": 370,
+  "q": "Ekskretor urografiya nima o‘lchaydi?",
+  "o": [
+   "Buyrak funktsiyasi",
+   "Yurak ritmi",
+   "Nafas tezligi",
+   "Oshqozon kislotasi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 371,
+  "q": "Tsistoskopiya nima uchun qo‘llaniladi?",
+  "o": [
+   "Siydik pufagi va uretrani tekshirishda",
+   "Ichakni tekshirishda",
+   "Yurakni tekshirishda",
+   "O‘pka tekshirishda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 372,
+  "q": "Endokrin bezlar nima ishlab chiqaradi?",
+  "o": [
+   "Gormon",
+   "Kislorod",
+   "Oqsil",
+   "Vitamin"
+  ],
+  "a": 0
+ },
+ {
+  "n": 373,
+  "q": "Insulin qayerda ishlab chiqariladi?",
+  "o": [
+   "Oshqozon",
+   "Pankreas",
+   "Jigar",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 374,
+  "q": "Glyukagon qayerda ishlab chiqariladi?",
+  "o": [
+   "Pankreas",
+   "Jigar",
+   "Oshqozon",
+   "Buyrak"
+  ],
+  "a": 0
+ },
+ {
+  "n": 375,
+  "q": "Qalqonsimon bez qanday vazifa bajaradi?",
+  "o": [
+   "Modda almashinuvni boshqaradi",
+   "Kislorod tashiydi",
+   "Ovqat hazm qiladi",
+   "Qon bosimini oshiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 376,
+  "q": "Parasimpatik tizim qanday vazifani bajaradi?",
+  "o": [
+   "Organlarni tinchlantiradi",
+   "Faollashtiradi",
+   "Uyquni kamaytiradi",
+   "Nafasni tezlashtiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 377,
+  "q": "Simpatik tizim organlarga qanday ta’sir qiladi?",
+  "o": [
+   "Faollashtiradi",
+   "Tinchlantiradi",
+   "Sekinlashtiradi",
+   "To‘xtatadi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 378,
+  "q": "Nerv to‘qimasining vazifasi nima?",
+  "o": [
+   "Signal uzatish",
+   "Ovqat hazm qilish",
+   "Qon bosimini oshirish",
+   "Kislorod tashish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 379,
+  "q": "Refleks yoy nechta qismdan iborat?",
+  "o": [
+   "3",
+   "5",
+   "7",
+   "2"
+  ],
+  "a": 1
+ },
+ {
+  "n": 380,
+  "q": "EEG nima o‘lchaydi?",
+  "o": [
+   "Yurak ritmi",
+   "Miya faoliyati",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 381,
+  "q": "Epilepsiya qanday diagnostika bilan aniqlanadi?",
+  "o": [
+   "EKG",
+   "EEG",
+   "Spirometriya",
+   "UTT"
+  ],
+  "a": 1
+ },
+ {
+  "n": 382,
+  "q": "MRT qaysi to‘qimalarni yaxshi ko‘rsatadi?",
+  "o": [
+   "Yumshoq to‘qima",
+   "Suyak",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 383,
+  "q": "KT qaysi to‘qimalarda samarali?",
+  "o": [
+   "Suyak",
+   "Yumshoq to‘qima",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 384,
+  "q": "Endoskopiya qachon qo‘llaniladi?",
+  "o": [
+   "Ichki organlarni ko‘rish uchun",
+   "Tashqi ko‘rik",
+   "Qon testlari",
+   "Yurak tekshiruv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 385,
+  "q": "Bronhoskopiya qachon zarur?",
+  "o": [
+   "O‘pka va bronxlarni tekshirishda",
+   "Buyrak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Ichak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 386,
+  "q": "Kolonoskopiya qachon tavsiya etiladi?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "O‘pka kasalliklarida",
+   "Buyrak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 387,
+  "q": "Funksional testlar nima ko‘rsatadi?",
+  "o": [
+   "Organ strukturasini",
+   "Organ faoliyatini",
+   "Rangini",
+   "Hajmini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 388,
+  "q": "Tibbiy asboblar qanday saqlanishi kerak?",
+  "o": [
+   "Nam",
+   "Steril holda",
+   "Ochiq",
+   "Issiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 389,
+  "q": "Sterilizatsiya nima?",
+  "o": [
+   "Tozalash",
+   "Mikroblarni yo‘q qilish",
+   "Sovitish",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 390,
+  "q": "Dezinfeksiya nima?",
+  "o": [
+   "Mikroblarni yo‘q qilish",
+   "Mikroblarni kamaytirish",
+   "Issiqlik",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 391,
+  "q": "Elektr xavfsizligi qachon muhim?",
+  "o": [
+   "Namlik bo‘lganda",
+   "Quruq joyda",
+   "Sovuqda",
+   "Harorat yuqorida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 392,
+  "q": "MRT tekshiruvi qancha davom etadi?",
+  "o": [
+   "1 daqiqa",
+   "15–30 daqiqa",
+   "2 soat",
+   "5 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 393,
+  "q": "KT tekshiruvi qancha vaqt oladi?",
+  "o": [
+   "1–2 daqiqa",
+   "Bir necha daqiqa",
+   "1 soat",
+   "2 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 394,
+  "q": "UTT tekshiruvi qanday o‘tkaziladi?",
+  "o": [
+   "Og‘riqli",
+   "Og‘riqsiz",
+   "Qon bilan",
+   "Operatsiya bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 395,
+  "q": "Pulsoksimetriya qayerga qo‘yiladi?",
+  "o": [
+   "Qo‘lga",
+   "Barmoq uchiga",
+   "Ko‘krakka",
+   "Oyoqqa"
+  ],
+  "a": 1
+ },
+ {
+  "n": 396,
+  "q": "Spirometriya nechta marta takrorlanadi?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "a": 2
+ },
+ {
+  "n": 397,
+  "q": "Bolalarda yurak urishi kattalarga nisbatan qanday?",
+  "o": [
+   "Sekin",
+   "Tezroq",
+   "Bir xil",
+   "Notekis"
+  ],
+  "a": 1
+ },
+ {
+  "n": 398,
+  "q": "Bolalarda nafas chastotasi qanday?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "Bir xil",
+   "To‘xtab-to‘xtab"
+  ],
+  "a": 1
+ },
+ {
+  "n": 399,
+  "q": "Bolalarda tana harorati qanday?",
+  "o": [
+   "Past",
+   "Biroz yuqoriroq",
+   "Bir xil",
+   "Juda past"
+  ],
+  "a": 1
+ },
+ {
+  "n": 400,
+  "q": "Bolalarda modda almashinuvi qanday?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "O‘zgarmaydi",
+   "To‘xtaydi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 401,
+  "q": "Bolalar uchun EKG qaysi parametrni beradi?",
+  "o": [
+   "Yurak ritmi",
+   "Nafas hajmi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 0
+ },
+ {
+  "n": 402,
+  "q": "Bolalarda spirometriya nimani o‘lchaydi?",
+  "o": [
+   "Qon hajmi",
+   "Nafas hajmi",
+   "Yurak urishi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 403,
+  "q": "Bolalarda pulsoksimetriya nima o‘lchaydi?",
+  "o": [
+   "Yurak urishi",
+   "Qon kislorod darajasi",
+   "Nafas hajmi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 404,
+  "q": "Yurak mushagi qaysi to‘qimadan iborat?",
+  "o": [
+   "Skelet mushagi",
+   "Yurak mushagi",
+   "Silliq mushak",
+   "Nerv to‘qimasi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 405,
+  "q": "Koronar arteriyalar nima vazifa bajaradi?",
+  "o": [
+   "Yurakni oziqlantiradi",
+   "Qon tashiydi",
+   "Nafasni boshqaradi",
+   "Ovqat hazm qiladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 406,
+  "q": "EKG da Q to‘lqini nimani ko‘rsatadi?",
+  "o": [
+   "Bo‘lmacha qisqarishi",
+   "Qorinchalar qisqarishi",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 407,
+  "q": "EKG da R to‘lqini nimani bildiradi?",
+  "o": [
+   "Bo‘lmacha qisqarishi",
+   "Qorinchalar qisqarishi",
+   "Nafas hajmi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 408,
+  "q": "EKG da T to‘lqini nimani ko‘rsatadi?",
+  "o": [
+   "Bo‘lmacha qisqarishi",
+   "Qorinchalarning repolarizatsiyasi",
+   "Qon bosimi",
+   "Nafas"
+  ],
+  "a": 1
+ },
+ {
+  "n": 409,
+  "q": "Yurak stimulyatori qachon kerak bo‘ladi?",
+  "o": [
+   "Yurak ritmi buzilganda",
+   "Nafas tezlashganda",
+   "Qon bosimi oshganda",
+   "Ovqat hazm qilganda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 410,
+  "q": "Tachikardiya nimani bildiradi?",
+  "o": [
+   "Yurak tez urishi",
+   "Yurak sekin urishi",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 411,
+  "q": "Bradikardiya nimani bildiradi?",
+  "o": [
+   "Yurak tez urishi",
+   "Yurak sekin urishi",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 412,
+  "q": "Aritmiya nima?",
+  "o": [
+   "Yurak ritmining normal bo‘lishi",
+   "Yurak ritmining buzilishi",
+   "Nafas ritmi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 413,
+  "q": "Nafas markazi qayerda joylashgan?",
+  "o": [
+   "Uzunchoq miyada",
+   "Yurakda",
+   "Buyrakda",
+   "Oshqozonda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 414,
+  "q": "Nafas olishda kislorod qonga qanday o‘tadi?",
+  "o": [
+   "Diffuziya",
+   "Aktiv transport",
+   "Filtratsiya",
+   "Sekretsiya"
+  ],
+  "a": 0
+ },
+ {
+  "n": 415,
+  "q": "Nafas olishda karbonat angidrid qayerdan chiqariladi?",
+  "o": [
+   "Qon tomir orqali",
+   "O‘pkadan",
+   "Oshqozondan",
+   "Buyrakdan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 416,
+  "q": "Spirografiya nima o‘lchaydi?",
+  "o": [
+   "Yurak ritmi",
+   "Nafas hajmi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 417,
+  "q": "FEV1 qaysi parametrni bildiradi?",
+  "o": [
+   "1 sekunddagi chiqarilgan havo",
+   "1 minutdagi urish",
+   "Nafas chastotasi",
+   "Qon bosimi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 418,
+  "q": "Peak flow meter nima o‘lchaydi?",
+  "o": [
+   "Yurak urishi",
+   "Nafas tezligi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 419,
+  "q": "Pulsoksimetriya nimani o‘lchaydi?",
+  "o": [
+   "Qon bosimi",
+   "Qon kislorod darajasi",
+   "Yurak ritmi",
+   "Nafas hajmi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 420,
+  "q": "Bronhoskopiya oldidan bemor nima qilishi kerak?",
+  "o": [
+   "Och bo‘lishi",
+   "Yeyishi",
+   "Yugurishi",
+   "Dam olmasligi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 421,
+  "q": "Gastroenterologiyada endoskopiya nima uchun qo‘llaniladi?",
+  "o": [
+   "Oshqozon va ichakni ko‘rish",
+   "Yurakni tekshirish",
+   "Buyrakni tekshirish",
+   "O‘pka tekshirish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 422,
+  "q": "Kolonoskopiya qachon zarur?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Buyrak kasalliklarida",
+   "O‘pka kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 423,
+  "q": "Gastrokardiyomonitoring nima o‘lchaydi?",
+  "o": [
+   "Qon bosimi",
+   "Oshqozon kislotasi va yurak ritmi",
+   "Nafas hajmi",
+   "Qon kislorod"
+  ],
+  "a": 1
+ },
+ {
+  "n": 424,
+  "q": "Buyrak funktsiyasini baholashda qaysi test ishlatiladi?",
+  "o": [
+   "Ekskretor urografiya",
+   "EKG",
+   "EEG",
+   "Spirometriya"
+  ],
+  "a": 0
+ },
+ {
+  "n": 425,
+  "q": "Ekskretor urografiya nima o‘lchaydi?",
+  "o": [
+   "Buyrak funktsiyasi",
+   "Yurak ritmi",
+   "Nafas tezligi",
+   "Oshqozon kislotasi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 426,
+  "q": "Tsistoskopiya nima uchun qo‘llaniladi?",
+  "o": [
+   "Siydik pufagi va uretrani tekshirishda",
+   "Ichakni tekshirishda",
+   "Yurakni tekshirishda",
+   "O‘pka tekshiruvda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 427,
+  "q": "Endokrin bezlar nima ishlab chiqaradi?",
+  "o": [
+   "Gormon",
+   "Kislorod",
+   "Oqsil",
+   "Vitamin"
+  ],
+  "a": 0
+ },
+ {
+  "n": 428,
+  "q": "Insulin qayerda ishlab chiqariladi?",
+  "o": [
+   "Oshqozon",
+   "Pankreas",
+   "Jigar",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 429,
+  "q": "Glyukagon qayerda ishlab chiqariladi?",
+  "o": [
+   "Pankreas",
+   "Jigar",
+   "Oshqozon",
+   "Buyrak"
+  ],
+  "a": 0
+ },
+ {
+  "n": 430,
+  "q": "Qalqonsimon bez qanday vazifa bajaradi?",
+  "o": [
+   "Modda almashinuvni boshqaradi",
+   "Kislorod tashiydi",
+   "Ovqat hazm qiladi",
+   "Qon bosimini oshiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 431,
+  "q": "Parasimpatik tizim qanday vazifani bajaradi?",
+  "o": [
+   "Organlarni tinchlantiradi",
+   "Faollashtiradi",
+   "Uyquni kamaytiradi",
+   "Nafasni tezlashtiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 432,
+  "q": "Simpatik tizim organlarga qanday ta’sir qiladi?",
+  "o": [
+   "Faollashtiradi",
+   "Tinchlantiradi",
+   "Sekinlashtiradi",
+   "To‘xtatadi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 433,
+  "q": "Nerv to‘qimasining vazifasi nima?",
+  "o": [
+   "Signal uzatish",
+   "Ovqat hazm qilish",
+   "Qon bosimini oshirish",
+   "Kislorod tashish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 434,
+  "q": "Refleks yoy nechta qismdan iborat?",
+  "o": [
+   "3",
+   "5",
+   "7",
+   "2"
+  ],
+  "a": 1
+ },
+ {
+  "n": 435,
+  "q": "EEG nima o‘lchaydi?",
+  "o": [
+   "Yurak ritmi",
+   "Miya faoliyati",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 436,
+  "q": "Epilepsiya qanday diagnostika bilan aniqlanadi?",
+  "o": [
+   "EKG",
+   "EEG",
+   "Spirometriya",
+   "UTT"
+  ],
+  "a": 1
+ },
+ {
+  "n": 437,
+  "q": "MRT qaysi to‘qimalarni yaxshi ko‘rsatadi?",
+  "o": [
+   "Yumshoq to‘qima",
+   "Suyak",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 438,
+  "q": "KT qaysi to‘qimalarda samarali?",
+  "o": [
+   "Suyak",
+   "Yumshoq to‘qima",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 439,
+  "q": "Endoskopiya qachon qo‘llaniladi?",
+  "o": [
+   "Ichki organlarni ko‘rish uchun",
+   "Tashqi ko‘rik",
+   "Qon testlari",
+   "Yurak tekshiruv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 440,
+  "q": "Bronhoskopiya qachon zarur?",
+  "o": [
+   "O‘pka va bronxlarni tekshirishda",
+   "Buyrak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Ichak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 441,
+  "q": "Kolonoskopiya qachon tavsiya etiladi?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "O‘pka kasalliklarida",
+   "Buyrak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 442,
+  "q": "Funksional testlar nima ko‘rsatadi?",
+  "o": [
+   "Organ strukturasini",
+   "Organ faoliyatini",
+   "Rangini",
+   "Hajmini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 443,
+  "q": "Tibbiy asboblar qanday saqlanishi kerak?",
+  "o": [
+   "Nam",
+   "Steril holda",
+   "Ochiq",
+   "Issiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 444,
+  "q": "Sterilizatsiya nima?",
+  "o": [
+   "Tozalash",
+   "Mikroblarni yo‘q qilish",
+   "Sovitish",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 445,
+  "q": "Dezinfeksiya nima?",
+  "o": [
+   "Mikroblarni yo‘q qilish",
+   "Mikroblarni kamaytirish",
+   "Issiqlik",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 446,
+  "q": "Elektr xavfsizligi qachon muhim?",
+  "o": [
+   "Namlik bo‘lganda",
+   "Quruq joyda",
+   "Sovuqda",
+   "Harorat yuqorida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 447,
+  "q": "MRT tekshiruvi qancha davom etadi?",
+  "o": [
+   "1 daqiqa",
+   "15–30 daqiqa",
+   "2 soat",
+   "5 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 448,
+  "q": "KT tekshiruvi qancha vaqt oladi?",
+  "o": [
+   "1–2 daqiqa",
+   "Bir necha daqiqa",
+   "1 soat",
+   "2 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 449,
+  "q": "UTT tekshiruvi qanday o‘tkaziladi?",
+  "o": [
+   "Og‘riqli",
+   "Og‘riqsiz",
+   "Qon bilan",
+   "Operatsiya bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 450,
+  "q": "Pulsoksimetriya qayerga qo‘yiladi?",
+  "o": [
+   "Qo‘lga",
+   "Barmoq uchiga",
+   "Ko‘krakka",
+   "Oyoqqa"
+  ],
+  "a": 1
+ },
+ {
+  "n": 451,
+  "q": "Spirometriya nechta marta takrorlanadi samarali natija uchun?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "a": 2
+ },
+ {
+  "n": 452,
+  "q": "Yurakning asosiy qismlari qaysilar?",
+  "o": [
+   "Bo‘lmacha va qorinchalar",
+   "Buyrak va uretra",
+   "Oshqozon va ichak",
+   "O‘pka va bronxlar"
+  ],
+  "a": 0
+ },
+ {
+  "n": 453,
+  "q": "Yurak ritmini tartibga soluvchi tugun qaysi?",
+  "o": [
+   "Sinus tugun",
+   "AV tugun",
+   "Purkinye tolalari",
+   "His tutami"
+  ],
+  "a": 0
+ },
+ {
+  "n": 454,
+  "q": "AV tugun vazifasi nima?",
+  "o": [
+   "Qorinchalar qisqarishini kechiktiradi",
+   "Bo‘lmachalarni tezlashtiradi",
+   "Nafas tezligini oshiradi",
+   "Ovqat hazm qiladi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 455,
+  "q": "Purkinye tolalari nima vazifa bajaradi?",
+  "o": [
+   "Bo‘lmachalarni qisqartirish",
+   "Qorinchalarni tez qisqartirish",
+   "Yurak to‘xtatish",
+   "Nafas olish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 456,
+  "q": "Tachikardiya qachon yuz beradi?",
+  "o": [
+   "Yurak tez urganda",
+   "Yurak sekin urganda",
+   "Qon bosimi pasayganda",
+   "Nafas tezlashganda emas"
+  ],
+  "a": 0
+ },
+ {
+  "n": 457,
+  "q": "Bradikardiya qachon yuz beradi?",
+  "o": [
+   "Yurak tez urganda",
+   "Yurak sekin urganda",
+   "Qon bosimi oshganda",
+   "Nafas tezlashganda"
+  ],
+  "a": 1
+ },
+ {
+  "n": 458,
+  "q": "Aritmiya qanday kasallik?",
+  "o": [
+   "Yurak ritmining buzilishi",
+   "Yurak urishining normal bo‘lishi",
+   "Nafas ritmining buzilishi",
+   "Qon bosimi oshishi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 459,
+  "q": "Nafas markazi qayerda joylashgan?",
+  "o": [
+   "Uzunchoq miya",
+   "Yurak",
+   "Buyrak",
+   "Oshqozon"
+  ],
+  "a": 0
+ },
+ {
+  "n": 460,
+  "q": "Kislorod qonga qanday o‘tadi?",
+  "o": [
+   "Diffuziya",
+   "Aktiv transport",
+   "Filtratsiya",
+   "Sekretsiya"
+  ],
+  "a": 0
+ },
+ {
+  "n": 461,
+  "q": "Karbonat angidrid qayerdan chiqariladi?",
+  "o": [
+   "Qon tomirlar orqali",
+   "O‘pkadan",
+   "Oshqozondan",
+   "Buyrakdan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 462,
+  "q": "Spirografiya nima o‘lchaydi?",
+  "o": [
+   "Yurak urishi",
+   "Nafas hajmi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 463,
+  "q": "FEV1 nima?",
+  "o": [
+   "1 sekunddagi chiqarilgan havo",
+   "1 minutdagi urish",
+   "Nafas chastotasi",
+   "Qon bosimi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 464,
+  "q": "Peak flow meter qaysi parametrni o‘lchaydi?",
+  "o": [
+   "Yurak urishi",
+   "Nafas tezligi",
+   "Qon bosimi",
+   "Harorat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 465,
+  "q": "Pulsoksimetriya nima o‘lchaydi?",
+  "o": [
+   "Qon bosimi",
+   "Qon kislorod darajasi",
+   "Yurak ritmi",
+   "Nafas hajmi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 466,
+  "q": "Bronhoskopiya oldidan bemor nima qilishi kerak?",
+  "o": [
+   "Och bo‘lishi",
+   "Yeyishi",
+   "Yugurishi",
+   "Dam olmasligi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 467,
+  "q": "Endoskopiya nima uchun qo‘llaniladi?",
+  "o": [
+   "Ichki organlarni ko‘rish",
+   "Yurakni tekshirish",
+   "Buyrakni tekshirish",
+   "O‘pka tekshirish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 468,
+  "q": "Kolonoskopiya qachon zarur?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Buyrak kasalliklarida",
+   "O‘pka kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 469,
+  "q": "Gastrokardiyomonitoring nima o‘lchaydi?",
+  "o": [
+   "Qon bosimi",
+   "Oshqozon kislotasi va yurak ritmi",
+   "Nafas hajmi",
+   "Qon kislorod"
+  ],
+  "a": 1
+ },
+ {
+  "n": 470,
+  "q": "Buyrak funktsiyasini baholashda qaysi test ishlatiladi?",
+  "o": [
+   "Ekskretor urografiya",
+   "EKG",
+   "EEG",
+   "Spirometriya"
+  ],
+  "a": 0
+ },
+ {
+  "n": 471,
+  "q": "Tsistoskopiya nima uchun qo‘llaniladi?",
+  "o": [
+   "Siydik pufagi va uretrani tekshirishda",
+   "Ichakni tekshirishda",
+   "Yurakni tekshirishda",
+   "O‘pka tekshirishda"
+  ],
+  "a": 0
+ },
+ {
+  "n": 472,
+  "q": "Endokrin bezlar nima ishlab chiqaradi?",
+  "o": [
+   "Gormon",
+   "Kislorod",
+   "Oqsil",
+   "Vitamin"
+  ],
+  "a": 0
+ },
+ {
+  "n": 473,
+  "q": "Insulin qayerda ishlab chiqariladi?",
+  "o": [
+   "Oshqozon",
+   "Pankreas",
+   "Jigar",
+   "Buyrak"
+  ],
+  "a": 1
+ },
+ {
+  "n": 474,
+  "q": "Glyukagon qayerda ishlab chiqariladi?",
+  "o": [
+   "Pankreas",
+   "Jigar",
+   "Oshqozon",
+   "Buyrak"
+  ],
+  "a": 0
+ },
+ {
+  "n": 475,
+  "q": "Qalqonsimon bez qanday vazifa bajaradi?",
+  "o": [
+   "Modda almashinuvni boshqaradi",
+   "Kislorod tashiydi",
+   "Ovqat hazm qiladi",
+   "Qon bosimini oshiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 476,
+  "q": "Parasimpatik tizim organlarga qanday ta’sir qiladi?",
+  "o": [
+   "Tinchlantiradi",
+   "Faollashtiradi",
+   "Uyquni kamaytiradi",
+   "Nafasni tezlashtiradi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 477,
+  "q": "Simpatik tizim organlarga qanday ta’sir qiladi?",
+  "o": [
+   "Faollashtiradi",
+   "Tinchlantiradi",
+   "Sekinlashtiradi",
+   "To‘xtatadi"
+  ],
+  "a": 0
+ },
+ {
+  "n": 478,
+  "q": "Nerv to‘qimasining vazifasi nima?",
+  "o": [
+   "Signal uzatish",
+   "Ovqat hazm qilish",
+   "Qon bosimini oshirish",
+   "Kislorod tashish"
+  ],
+  "a": 0
+ },
+ {
+  "n": 479,
+  "q": "Refleks yoy nechta qismdan iborat?",
+  "o": [
+   "3",
+   "5",
+   "7",
+   "2"
+  ],
+  "a": 1
+ },
+ {
+  "n": 480,
+  "q": "EEG nima o‘lchaydi?",
+  "o": [
+   "Yurak ritmi",
+   "Miya faoliyati",
+   "Nafas tezligi",
+   "Qon bosimi"
+  ],
+  "a": 1
+ },
+ {
+  "n": 481,
+  "q": "Epilepsiya qanday diagnostika bilan aniqlanadi?",
+  "o": [
+   "EKG",
+   "EEG",
+   "Spirometriya",
+   "UTT"
+  ],
+  "a": 1
+ },
+ {
+  "n": 482,
+  "q": "MRT qaysi to‘qimalarni yaxshi ko‘rsatadi?",
+  "o": [
+   "Yumshoq to‘qima",
+   "Suyak",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 483,
+  "q": "KT qaysi to‘qimalarda samarali?",
+  "o": [
+   "Suyak",
+   "Yumshoq to‘qima",
+   "Havo",
+   "Suv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 484,
+  "q": "Endoskopiya qachon qo‘llaniladi?",
+  "o": [
+   "Ichki organlarni ko‘rish uchun",
+   "Tashqi ko‘rik",
+   "Qon testlari",
+   "Yurak tekshiruv"
+  ],
+  "a": 0
+ },
+ {
+  "n": 485,
+  "q": "Bronhoskopiya qachon zarur?",
+  "o": [
+   "O‘pka va bronxlarni tekshirishda",
+   "Buyrak kasalliklarida",
+   "Yurak kasalliklarida",
+   "Ichak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 486,
+  "q": "Kolonoskopiya qachon tavsiya etiladi?",
+  "o": [
+   "Ichak kasalliklarida",
+   "Yurak kasalliklarida",
+   "O‘pka kasalliklarida",
+   "Buyrak kasalliklarida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 487,
+  "q": "Funksional testlar nima ko‘rsatadi?",
+  "o": [
+   "Organ strukturasini",
+   "Organ faoliyatini",
+   "Rangini",
+   "Hajmini"
+  ],
+  "a": 1
+ },
+ {
+  "n": 488,
+  "q": "Tibbiy asboblar qanday saqlanishi kerak?",
+  "o": [
+   "Nam",
+   "Steril holda",
+   "Ochiq",
+   "Issiq"
+  ],
+  "a": 1
+ },
+ {
+  "n": 489,
+  "q": "Sterilizatsiya nima?",
+  "o": [
+   "Tozalash",
+   "Mikroblarni yo‘q qilish",
+   "Sovitish",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 490,
+  "q": "Dezinfeksiya nima?",
+  "o": [
+   "Mikroblarni yo‘q qilish",
+   "Mikroblarni kamaytirish",
+   "Issiqlik",
+   "Quritish"
+  ],
+  "a": 1
+ },
+ {
+  "n": 491,
+  "q": "Elektr xavfsizligi qachon muhim?",
+  "o": [
+   "Namlik bo‘lganda",
+   "Quruq joyda",
+   "Sovuqda",
+   "Harorat yuqorida"
+  ],
+  "a": 0
+ },
+ {
+  "n": 492,
+  "q": "MRT tekshiruvi qancha davom etadi?",
+  "o": [
+   "1 daqiqa",
+   "15–30 daqiqa",
+   "2 soat",
+   "5 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 493,
+  "q": "KT tekshiruvi qancha vaqt oladi?",
+  "o": [
+   "1–2 daqiqa",
+   "Bir necha daqiqa",
+   "1 soat",
+   "2 soat"
+  ],
+  "a": 1
+ },
+ {
+  "n": 494,
+  "q": "UTT tekshiruvi qanday o‘tkaziladi?",
+  "o": [
+   "Og‘riqli",
+   "Og‘riqsiz",
+   "Qon bilan",
+   "Operatsiya bilan"
+  ],
+  "a": 1
+ },
+ {
+  "n": 495,
+  "q": "Pulsoksimetriya qayerga qo‘yiladi?",
+  "o": [
+   "Qo‘lga",
+   "Barmoq uchiga",
+   "Ko‘krakka",
+   "Oyoqqa"
+  ],
+  "a": 1
+ },
+ {
+  "n": 496,
+  "q": "Spirometriya nechta marta takrorlanadi samarali natija uchun?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "a": 2
+ },
+ {
+  "n": 497,
+  "q": "Bolalarda yurak urishi kattalarga nisbatan qanday?",
+  "o": [
+   "Sekin",
+   "Tezroq",
+   "Bir xil",
+   "Notekis"
+  ],
+  "a": 1
+ },
+ {
+  "n": 498,
+  "q": "Bolalarda nafas chastotasi qanday?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "Bir xil",
+   "To‘xtab-to‘xtab"
+  ],
+  "a": 1
+ },
+ {
+  "n": 499,
+  "q": "Bolalarda tana harorati qanday?",
+  "o": [
+   "Past",
+   "Biroz yuqoriroq",
+   "Bir xil",
+   "Juda past"
+  ],
+  "a": 1
+ },
+ {
+  "n": 500,
+  "q": "Bolalarda modda almashinuvi qanday?",
+  "o": [
+   "Sekin",
+   "Tez",
+   "O‘zgarmaydi",
+   "To‘xtaydi"
+  ],
+  "a": 1
+ }
+]

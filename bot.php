@@ -1,0 +1,712 @@
+<?php
+/*
+ * Test (viktorina) boti — PHP, webhook. Telegram'dagi quiz-botlar uslubida:
+ *  - shaxsiy chatda test yaratish (nomi, tavsifi, quiz-savollar, vaqt, aralashtirish)
+ *  - testni shaxsiy chatda yoki guruhda o'tkazish ("Tayyorman" tugmasi, 3-2-1, pauza)
+ *  - natijalar reytingi (to'g'ri javoblar + sarflangan vaqt), test statistikasi
+ *  - tahrirlash, o'chirish, inline orqali ulashish
+ */
+require __DIR__ . '/config.php';
+
+if (!function_exists('mb_substr')) {
+    function mb_substr($s, $start, $len = null) {
+        $a = preg_split('//u', (string)$s, -1, PREG_SPLIT_NO_EMPTY);
+        return implode('', array_slice($a, $start, $len));
+    }
+}
+if (!function_exists('mb_strlen')) {
+    function mb_strlen($s) { return count(preg_split('//u', (string)$s, -1, PREG_SPLIT_NO_EMPTY)); }
+}
+
+define('DATA', __DIR__ . '/data');
+foreach (['', '/quiz', '/user', '/game', '/poll'] as $d) if (!is_dir(DATA . $d)) @mkdir(DATA . $d, 0755, true);
+
+$GLOBALS['CUR_CHAT'] = null;
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if (!$e || !in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true) || !$GLOBALS['CUR_CHAT']) return;
+    tg('sendMessage', ['chat_id' => $GLOBALS['CUR_CHAT'],
+        'text' => mb_substr('⚠️ Bot xatosi: ' . $e['message'] . ' (' . basename($e['file']) . ':' . $e['line'] . ')', 0, 3500)]);
+});
+
+$TIMES = [10 => '10 soniya', 15 => '15 soniya', 20 => '20 soniya', 30 => '30 soniya', 45 => '45 soniya',
+    60 => '1 daqiqa', 120 => '2 daqiqa', 180 => '3 daqiqa', 300 => '5 daqiqa'];
+$CATS = ['lab' => ['🧪 Laboratoriya testlari', 'Biologiya, 203-guruh', 7],
+    'funk' => ['🩺 Funksional diagnostika', 'Hamshiralar uchun yakuniy nazorat testi, 500 savol', 25]];
+$SHUF = ['all' => 'Hammasini aralashtirish', 'none' => 'Aralashtirmaslik',
+    'q' => 'Faqat savollarni aralashtirish', 'a' => 'Faqat javoblarni aralashtirish'];
+
+// =================== Yordamchi funksiyalar ===================
+function tg($method, $params = [])
+{
+    $ch = curl_init('https://api.telegram.org/bot' . BOT_TOKEN . '/' . $method);
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_POSTFIELDS => json_encode($params, JSON_UNESCAPED_UNICODE)]);
+    $res = curl_exec($ch);
+    curl_close($ch);
+    $j = json_decode((string)$res, true);
+    if (!$j || empty($j['ok'])) {
+        error_log('TG ' . $method . ': ' . $res);
+        $GLOBALS['TG_ERR'] = $j['description'] ?? 'javob yo\'q';
+        return null;
+    }
+    return $j['result'];
+}
+function say($chat, $text, $extra = []) { return tg('sendMessage', ['chat_id' => $chat, 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => true] + $extra); }
+function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function kb($rows) { return ['reply_markup' => ['inline_keyboard' => $rows]]; }
+function btn($text, $data) { return ['text' => $text, 'callback_data' => $data]; }
+function ubtn($text, $url) { return ['text' => $text, 'url' => $url]; }
+function rkb($rows) { return ['reply_markup' => ['keyboard' => $rows, 'resize_keyboard' => true]]; }
+function nokb() { return ['reply_markup' => ['remove_keyboard' => true]]; }
+function uname($u) { $n = trim(($u['first_name'] ?? '') . ' ' . ($u['last_name'] ?? '')); return $n !== '' ? $n : (isset($u['username']) ? '@' . $u['username'] : 'ID ' . $u['id']); }
+function dur($sec) {
+    $sec = (int)round($sec);
+    if ($sec < 60) return $sec . ' son';
+    $m = intdiv($sec, 60); $s = $sec % 60;
+    if ($m < 60) return $m . ' daq' . ($s ? ' ' . $s . ' son' : '');
+    return intdiv($m, 60) . ' soat ' . ($m % 60) . ' daq';
+}
+function tlabel($t) { global $TIMES; return $TIMES[$t] ?? ($t . ' soniya'); }
+
+function fpath($kind, $id) { return DATA . '/' . $kind . '/' . preg_replace('/[^A-Za-z0-9_-]/', '_', (string)$id) . '.json'; }
+function load($kind, $id) { $r = @file_get_contents(fpath($kind, $id)); return $r ? json_decode($r, true) : null; }
+function store($kind, $id, $v) { file_put_contents(fpath($kind, $id), json_encode($v, JSON_UNESCAPED_UNICODE), LOCK_EX); }
+function drop($kind, $id) { @unlink(fpath($kind, $id)); }
+/** Faylni qulflab o'qiydi, $fn(holat) ni chaqiradi va qaytganini yozadi (null => o'chiradi). */
+function locked($kind, $id, callable $fn)
+{
+    $p = fpath($kind, $id);
+    $f = fopen($p, 'c+');
+    if (!$f) { if ($GLOBALS['CUR_CHAT']) say($GLOBALS['CUR_CHAT'], "⚠️ data papkasiga yozib bo'lmadi (ruxsatni 755 qiling)."); exit('ok'); }
+    flock($f, LOCK_EX);
+    $raw = stream_get_contents($f);
+    $v = $raw ? json_decode($raw, true) : null;
+    $new = $fn($v);
+    ftruncate($f, 0); rewind($f);
+    if ($new !== null) fwrite($f, json_encode($new, JSON_UNESCAPED_UNICODE));
+    fflush($f); flock($f, LOCK_UN); fclose($f);
+    if ($new === null) @unlink($p);
+    return $new;
+}
+function me()
+{
+    $m = load('', 'me');
+    if (!$m) { $m = tg('getMe'); if ($m) store('', 'me', $m); }
+    return $m['username'] ?? 'bot';
+}
+function new_id() { $c = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; $s = ''; for ($i = 0; $i < 8; $i++) $s .= $c[random_int(0, strlen($c) - 1)]; return $s; }
+function link_start($id) { return 'https://t.me/' . me() . '?start=' . $id; }
+function link_group($id) { return 'https://t.me/' . me() . '?startgroup=' . $id; }
+function is_admin($chat, $uid)
+{
+    if ($chat == $uid) return true;
+    $m = tg('getChatMember', ['chat_id' => $chat, 'user_id' => $uid]);
+    return $m && in_array($m['status'], ['creator', 'administrator'], true);
+}
+
+// =================== Test kartochkasi ===================
+function quiz_summary($q)
+{
+    global $SHUF;
+    $t = '<b>' . h($q['title']) . "</b>\n";
+    if (!empty($q['desc'])) $t .= h($q['desc']) . "\n";
+    $t .= "\n🖊 " . count($q['questions']) . ' ta savol · ⏱ ' . tlabel($q['time']) . "\n🔀 " . $SHUF[$q['shuffle']];
+    return $t;
+}
+function quiz_card($chat, $q, $prefix = '')
+{
+    say($chat, $prefix . quiz_summary($q) . "\n\n<i>Havola:</i> " . h(link_start($q['id'])), kb([
+        [btn('▶️ Testni boshlash', 'st:' . $q['id'])],
+        [ubtn('👥 Guruhda boshlash', link_group($q['id']))],
+        [['text' => '📤 Testni ulashish', 'switch_inline_query' => $q['id']]],
+        [btn('✏️ Tahrirlash', 'ed:' . $q['id']), btn('📊 Statistika', 'sx:' . $q['id'])],
+    ]));
+}
+
+// =================== Test yaratish (shaxsiy chat) ===================
+function user_state($uid) { return load('user', $uid) ?: ['step' => null, 'quizzes' => []]; }
+function set_state($uid, $st) { store('user', $uid, $st); }
+
+function save_question_from_poll($p, &$list, $media)
+{
+    if (($p['type'] ?? '') !== 'quiz' || !isset($p['correct_option_id'])) return false;
+    $list[] = ['q' => $p['question'], 'o' => array_map(function ($o) { return $o['text']; }, $p['options']),
+        'a' => (int)$p['correct_option_id'], 'e' => $p['explanation'] ?? '', 'm' => $media];
+    return true;
+}
+function media_of($msg)
+{
+    foreach (['photo', 'video', 'animation', 'document', 'audio'] as $t) if (isset($msg[$t])) {
+        $f = $t === 'photo' ? end($msg[$t]) : $msg[$t];
+        return ['t' => $t, 'id' => $f['file_id']];
+    }
+    return null;
+}
+function ask_question_kb()
+{
+    return rkb([[['text' => '➕ Savol yaratish', 'request_poll' => ['type' => 'quiz']]]]);
+}
+
+function private_message($msg)
+{
+    global $TIMES, $SHUF;
+    $uid = $msg['from']['id'];
+    $chat = $msg['chat']['id'];
+    $text = trim($msg['text'] ?? '');
+    $st = user_state($uid);
+    $cmd = strtolower(preg_replace('/@\S+/', '', strtok($text, ' ') ?: ''));
+
+    // --- buyruqlar har doim ishlaydi ---
+    if ($cmd === '/start' && strlen($text) > 7) {
+        $id = trim(substr($text, 7));
+        $q = load('quiz', $id);
+        if ($q) return game_intro($chat, $q, $uid);
+        return say($chat, 'Bunday test topilmadi.');
+    }
+    if ($cmd === '/start' || $cmd === '/help') {
+        $st['step'] = null; set_state($uid, $st);
+        return say($chat, "👋 Salom! Bu bot yordamida savollar va to'g'ri javoblari bo'lgan test (viktorina) yaratasiz, "
+            . "keyin uni shu yerda yoki guruhda o'tkazasiz.\n\n"
+            . "/newquiz — yangi test yaratish\n/mytests — mening testlarim\n/lab — laboratoriya testlari (139 savol)\n/funk — funksional diagnostika testlari (500 savol)\n"
+            . "/stop — joriy testni to'xtatish\n/help — yordam",
+            kb([[btn('➕ Yangi test yaratish', 'nw')], [btn('📚 Mening testlarim', 'my')],
+                [btn('🧪 Laboratoriya testlari', 'ct:lab')], [btn('🩺 Funksional diagnostika', 'ct:funk')]]));
+    }
+    if ($cmd === '/id') return say($chat, 'Sizning ID: <code>' . $uid . '</code>');
+    if ($cmd === '/newquiz') return start_create($chat, $uid);
+    if ($cmd === '/mytests' || $cmd === '/myquizzes') return list_my($chat, $uid);
+    if ($cmd === '/lab') return list_cat($chat, 'lab');
+    if ($cmd === '/funk') return list_cat($chat, 'funk');
+    if ($cmd === '/test') return cat_menu($chat);
+    if ($cmd === '/stop') return stop_game($chat, $uid);
+    if (preg_match('~^/q_([A-Za-z0-9_-]+)~', $text, $m)) {
+        $q = load('quiz', $m[1]);
+        return $q ? quiz_card($chat, $q) : say($chat, 'Test topilmadi.');
+    }
+    if ($cmd === '/cancel') {
+        $st['step'] = null; set_state($uid, $st);
+        return say($chat, 'Bekor qilindi.', nokb());
+    }
+
+    // --- bosqichma-bosqich yaratish ---
+    switch ($st['step']) {
+        case 'title':
+            if ($text === '') return say($chat, 'Test nomini matn qilib yuboring.');
+            $st['draft'] = ['title' => mb_substr($text, 0, 150), 'desc' => '', 'questions' => []];
+            $st['step'] = 'desc'; set_state($uid, $st);
+            return say($chat, "Yaxshi. Endi testingiz tavsifini yuboring. Bu ixtiyoriy, o'tkazib yuborish uchun /skip bosing.");
+        case 'desc':
+            if ($cmd !== '/skip') $st['draft']['desc'] = mb_substr($text, 0, 500);
+            $st['step'] = 'questions'; set_state($uid, $st);
+            return say($chat, "Endi birinchi savolni yuboring.\n\nPastdagi <b>➕ Savol yaratish</b> tugmasini bosing va viktorina tuzing: "
+                . "savol, variantlar va to'g'ri javobni belgilang.\n\nSavoldan oldin rasm yoki video ham yuborishingiz mumkin, u savol bilan birga ko'rsatiladi.",
+                ask_question_kb());
+        case 'questions':
+        case 'add_q':
+            $isAdd = $st['step'] === 'add_q';
+            if ($m = media_of($msg)) {
+                $st['media'] = $m; set_state($uid, $st);
+                return say($chat, "Rasm/video saqlandi. Endi unga tegishli savolni yuboring.", ask_question_kb());
+            }
+            if (isset($msg['poll'])) {
+                if ($isAdd) {
+                    $ok = false;
+                    locked('quiz', $st['edit'], function ($q) use ($msg, $st, &$ok) {
+                        if (!$q) return null;
+                        $ok = save_question_from_poll($msg['poll'], $q['questions'], $st['media'] ?? null);
+                        return $q;
+                    });
+                    $n = count(load('quiz', $st['edit'])['questions'] ?? []);
+                } else {
+                    $ok = save_question_from_poll($msg['poll'], $st['draft']['questions'], $st['media'] ?? null);
+                    $n = count($st['draft']['questions']);
+                }
+                if (!$ok) return say($chat, "Iltimos, oddiy so'rovnoma emas, <b>viktorina</b> (quiz) turini tanlang va to'g'ri javobni belgilang.", ask_question_kb());
+                unset($st['media']); set_state($uid, $st);
+                return say($chat, "✅ $n-savol qo'shildi.\n\nKeyingi savolni yuboring. Tugatgan bo'lsangiz /done, oxirgi savolni o'chirish uchun /undo bosing.", ask_question_kb());
+            }
+            if ($cmd === '/undo') {
+                if ($isAdd) {
+                    locked('quiz', $st['edit'], function ($q) { if ($q && count($q['questions']) > 1) array_pop($q['questions']); return $q; });
+                    $n = count(load('quiz', $st['edit'])['questions']);
+                } else { array_pop($st['draft']['questions']); $n = count($st['draft']['questions']); set_state($uid, $st); }
+                return say($chat, "Oxirgi savol o'chirildi. Hozir $n ta savol bor.");
+            }
+            if ($cmd === '/done') {
+                if ($isAdd) {
+                    $st['step'] = null; set_state($uid, $st);
+                    say($chat, 'Saqlandi.', nokb());
+                    return quiz_card($chat, load('quiz', $st['edit']));
+                }
+                if (!$st['draft']['questions']) return say($chat, 'Kamida bitta savol qo\'shing.');
+                $st['step'] = 'time'; set_state($uid, $st);
+                $rows = array_chunk(array_map(function ($l) { return ['text' => $l]; }, array_values($TIMES)), 3);
+                return say($chat, "Har bir savolga qancha vaqt beriladi? Guruhda vaqt tugagach keyingi savol chiqadi.", rkb($rows));
+            }
+            return say($chat, "Savolni <b>➕ Savol yaratish</b> tugmasi orqali viktorina qilib yuboring. Tugatish: /done", ask_question_kb());
+        case 'time':
+            $t = array_search($text, $TIMES, true);
+            if ($t === false) return say($chat, 'Pastdagi tugmalardan birini tanlang.');
+            $st['draft']['time'] = $t; $st['step'] = 'shuffle'; set_state($uid, $st);
+            return say($chat, "Savollar va javoblarni aralashtiraymi?", rkb(array_map(function ($l) { return [['text' => $l]]; }, array_values($SHUF))));
+        case 'shuffle':
+            $s = array_search($text, $SHUF, true);
+            if ($s === false) return say($chat, 'Pastdagi tugmalardan birini tanlang.');
+            $q = $st['draft'] + ['shuffle' => $s];
+            $q['id'] = new_id(); $q['owner'] = $uid; $q['created'] = time(); $q['plays'] = 0; $q['people'] = [];
+            store('quiz', $q['id'], $q);
+            $st['quizzes'][] = $q['id']; $st['step'] = null; unset($st['draft']); set_state($uid, $st);
+            say($chat, '👍 Test yaratildi!', nokb());
+            return quiz_card($chat, $q);
+        case 'e_title':
+        case 'e_desc':
+            $field = $st['step'] === 'e_title' ? 'title' : 'desc';
+            $val = $cmd === '/skip' && $field === 'desc' ? '' : mb_substr($text, 0, $field === 'title' ? 150 : 500);
+            if ($val === '' && $field === 'title') return say($chat, 'Nomni matn qilib yuboring.');
+            locked('quiz', $st['edit'], function ($q) use ($field, $val) { if ($q) $q[$field] = $val; return $q; });
+            $st['step'] = null; set_state($uid, $st);
+            return quiz_card($chat, load('quiz', $st['edit']), "✅ O'zgartirildi.\n\n");
+    }
+
+    if (isset($msg['poll'])) {
+        // Savol to'g'ridan-to'g'ri yuborilsa — yangi test boshlaymiz
+        return say($chat, "Yangi test yaratish uchun avval /newquiz bosing.");
+    }
+    return say($chat, "Buyruqni tushunmadim. /help ni bosing.");
+}
+
+function start_create($chat, $uid)
+{
+    $st = user_state($uid);
+    $st['step'] = 'title'; unset($st['draft'], $st['media']); set_state($uid, $st);
+    say($chat, "Keling, yangi test yaratamiz. Avval testingiz <b>nomini</b> yuboring.\n\nMasalan: «Biologiya, 1-qism»", nokb());
+}
+function list_my($chat, $uid)
+{
+    $st = user_state($uid);
+    $lines = [];
+    foreach (array_reverse($st['quizzes'] ?? []) as $id) {
+        $q = load('quiz', $id);
+        if ($q) $lines[] = '<b>' . h($q['title']) . '</b> — ' . count($q['questions']) . " ta savol\n/q_" . $id;
+    }
+    if (!$lines) return say($chat, "Sizda hali test yo'q. /newquiz bilan yarating.");
+    say($chat, "📚 <b>Mening testlarim</b>\n\n" . implode("\n\n", $lines));
+}
+function list_cat($chat, $cat)
+{
+    global $CATS;
+    if (!isset($CATS[$cat])) return;
+    list($name, $desc, $n) = $CATS[$cat];
+    $act = $chat < 0 ? 'st:' : 'cd:';
+    $btns = [];
+    for ($i = 1; $i <= $n; $i++) if ($q = load('quiz', $cat . $i)) {
+        $t = preg_replace('/^.*?(\d+-qism)/u', '$1', $q['title']);
+        $btns[] = btn($t, $act . $cat . $i);
+    }
+    if (!$btns) return say($chat, "Bu testlar hali yuklanmagan (setup.php ni ishga tushiring).");
+    $rows = array_chunk($btns, $n > 10 ? 2 : 1);
+    if ($chat < 0) $rows[] = [btn('⬅️ Bo\'limlar', 'ct:menu')];
+    say($chat, "<b>" . $name . "</b>\n" . h($desc) . "\n\nQismni tanlang:", kb($rows));
+}
+function cat_menu($chat)
+{
+    global $CATS;
+    $rows = [];
+    foreach ($CATS as $k => $c) $rows[] = [btn($c[0], 'ct:' . $k)];
+    say($chat, "📚 <b>Tayyor testlar</b>\nBo'limni tanlang:", kb($rows));
+}
+
+// =================== O'yin (test o'tkazish) ===================
+function game_intro($chat, $q, $by)
+{
+    $g = load('game', $chat);
+    $busy = $g && in_array($g['state'], ['running', 'countdown'], true) && time() < ($g['deadline'] ?? time()) + 600;
+    if ($busy) return say($chat, "Bu chatda boshqa test ketyapti. Avval uni /stop bilan to'xtating.");
+    if ($g) cleanup($g); // tayyorlanish yoki pauzada qolib ketgan eski test
+    $private = $chat > 0;
+    $order = range(0, count($q['questions']) - 1);
+    if (in_array($q['shuffle'], ['all', 'q'], true)) shuffle($order);
+    $g = ['quiz' => $q['id'], 'title' => $q['title'], 'time' => $q['time'], 'order' => $order, 'idx' => -1,
+        'state' => 'lobby', 'by' => $by, 'ready' => [], 'players' => [], 'missed' => 0, 'current' => null,
+        'private' => $private, 'started' => null];
+    $text = "🎲 <b>«" . h($q['title']) . "»</b> testiga tayyorlaning\n" . (!empty($q['desc']) ? h($q['desc']) . "\n" : '')
+        . "\n🖊 " . count($q['questions']) . " ta savol\n⏱ Har bir savolga " . tlabel($q['time'])
+        . ($private ? '' : "\n📰 Ovozlar guruh a'zolariga ko'rinadi")
+        . "\n\n" . ($private ? "Tayyor bo'lsangiz, pastdagi tugmani bosing. To'xtatish: /stop"
+            : "Test kamida " . GROUP_MIN_READY . " kishi tayyor bo'lganda boshlanadi. To'xtatish: /stop");
+    $m = say($chat, $text, kb([[btn('✅ Tayyorman!', 'rd')]]));
+    $g['intro'] = $m['message_id'] ?? null;
+    $g['intro_text'] = $text;
+    store('game', $chat, $g);
+}
+
+function on_ready($cq)
+{
+    $chat = $cq['message']['chat']['id'];
+    $u = $cq['from'];
+    $start = false; $count = 0; $text = '';
+    locked('game', $chat, function ($g) use ($u, &$start, &$count, &$text) {
+        if (!$g || $g['state'] !== 'lobby') return $g;
+        $g['ready']['u' . $u['id']] = uname($u);
+        $count = count($g['ready']);
+        $text = $g['intro_text'];
+        if ($g['private'] || $count >= GROUP_MIN_READY) { $g['state'] = 'countdown'; $start = true; }
+        return $g;
+    });
+    tg('answerCallbackQuery', ['callback_query_id' => $cq['id'], 'text' => $start || $count ? '' : 'Test allaqachon boshlangan.']);
+    if (!$start) {
+        if ($count) tg('editMessageText', ['chat_id' => $chat, 'message_id' => $cq['message']['message_id'], 'parse_mode' => 'HTML',
+            'text' => $text . "\n\n👥 Tayyor: $count / " . GROUP_MIN_READY, 'reply_markup' => ['inline_keyboard' => [[btn('✅ Tayyorman!', 'rd')]]]]);
+        return;
+    }
+    $mid = $cq['message']['message_id'];
+    foreach (['3️⃣', '2️⃣', '1️⃣'] as $n) {
+        tg('editMessageText', ['chat_id' => $chat, 'message_id' => $mid, 'parse_mode' => 'HTML', 'text' => $text . "\n\n🚀 Boshlanmoqda... $n"]);
+        sleep(1);
+    }
+    tg('editMessageText', ['chat_id' => $chat, 'message_id' => $mid, 'parse_mode' => 'HTML', 'text' => $text . "\n\n🏁 Boshlandi!"]);
+    $pid = null;
+    locked('game', $chat, function ($g) use ($chat, &$pid) {
+        if (!$g || $g['state'] !== 'countdown') return $g;
+        $g['state'] = 'running'; $g['started'] = microtime(true);
+        return next_question($chat, $g, $pid);
+    });
+    if ($pid) schedule_tick($chat, $pid);
+}
+
+/** Keyingi savolni yuboradi yoki testni yakunlaydi. Yangi holatni qaytaradi. */
+function next_question($chat, $g, &$pid)
+{
+    $g['idx']++;
+    if ($g['idx'] >= count($g['order'])) { finish_game($chat, $g); return null; }
+    $q = load('quiz', $g['quiz']);
+    $x = $q['questions'][$g['order'][$g['idx']]];
+    $perm = range(0, count($x['o']) - 1);
+    if (in_array($q['shuffle'], ['all', 'a'], true)) shuffle($perm);
+    $opts = []; $correct = 0;
+    foreach ($perm as $k => $orig) { $opts[] = ['text' => $x['o'][$orig]]; if ($orig == $x['a']) $correct = $k; }
+    if (!empty($x['m'])) {
+        $map = ['photo' => 'sendPhoto', 'video' => 'sendVideo', 'animation' => 'sendAnimation', 'document' => 'sendDocument', 'audio' => 'sendAudio'];
+        tg($map[$x['m']['t']], ['chat_id' => $chat, $x['m']['t'] => $x['m']['id']]);
+    }
+    $n = count($g['order']);
+    $params = ['chat_id' => $chat, 'question' => mb_substr('[' . ($g['idx'] + 1) . '/' . $n . '] ' . $x['q'], 0, 300),
+        'options' => $opts, 'type' => 'quiz', 'correct_option_id' => $correct, 'is_anonymous' => false, 'open_period' => $g['time']];
+    if (!empty($x['e'])) $params['explanation'] = mb_substr($x['e'], 0, 200);
+    $m = tg('sendPoll', $params);
+    if (!$m) {
+        say($chat, '⚠️ Savol yuborilmadi: ' . h($GLOBALS['TG_ERR'] ?? '') . "\nTest to'xtatildi.");
+        finish_game($chat, $g, true);
+        return null;
+    }
+    $pid = $m['poll']['id'];
+    store('poll', $pid, ['chat' => $chat, 'a' => $correct]);
+    $g['current'] = $pid; $g['current_msg'] = $m['message_id'];
+    $g['sent'] = microtime(true); $g['deadline'] = time() + $g['time'];
+    $g['answered'] = [];
+    $g['polls'][] = $pid;
+    return $g;
+}
+
+function on_poll_answer($a)
+{
+    $info = load('poll', $a['poll_id']);
+    if (!$info || empty($a['user'])) return;
+    $chat = $info['chat'];
+    $u = $a['user'];
+    $pid = $a['poll_id'];
+    $newpid = null; $advanced = false; $oldmsg = null;
+    locked('game', $chat, function ($g) use ($a, $u, $pid, $info, $chat, &$newpid, &$advanced, &$oldmsg) {
+        if (!$g || $g['state'] !== 'running' || $g['current'] !== $pid) return $g;
+        $key = 'u' . $u['id'];
+        if (isset($g['answered'][$key]) || empty($a['option_ids'])) return $g;
+        $g['answered'][$key] = 1;
+        if (!isset($g['players'][$key])) $g['players'][$key] = ['name' => uname($u), 'ok' => 0, 'bad' => 0, 'time' => 0.0];
+        $p = &$g['players'][$key];
+        if ($a['option_ids'][0] == $info['a']) $p['ok']++; else $p['bad']++;
+        $p['time'] += microtime(true) - $g['sent'];
+        unset($p);
+        $g['missed'] = 0;
+        // Shaxsiy chatda — darhol keyingi savol. Guruhda — hamma tayyorlar javob bergan bo'lsa.
+        $everyone = !$g['private'] && count($g['ready']) > 0 && !array_diff_key($g['ready'], $g['answered']);
+        if ($g['private'] || $everyone) {
+            $advanced = true; $oldmsg = $g['current_msg'];
+            return next_question($chat, $g, $newpid);
+        }
+        return $g;
+    });
+    if ($advanced && $oldmsg) tg('stopPoll', ['chat_id' => $chat, 'message_id' => $oldmsg]);
+    if ($newpid) schedule_tick($chat, $newpid);
+}
+
+/** Savol vaqti tugadi. */
+function on_timeout($chat, $pid)
+{
+    $newpid = null; $paused = false;
+    locked('game', $chat, function ($g) use ($chat, $pid, &$newpid, &$paused) {
+        if (!$g || $g['state'] !== 'running' || $g['current'] !== $pid) return $g;
+        if (!$g['answered']) $g['missed']++;
+        $limit = $g['private'] ? 1 : 2;
+        if ($g['missed'] >= $limit) {
+            $g['state'] = 'paused'; $paused = true;
+            return $g;
+        }
+        return next_question($chat, $g, $newpid);
+    });
+    if ($paused) say($chat, "⏸ <b>Test to'xtab turibdi</b>, chunki " . ($chat > 0 ? 'siz javob bermadingiz.' : "hech kim javob bermayapti.")
+        . "\n\nDavom ettirish uchun pastdagi tugmani bosing.", kb([[btn('▶️ Davom ettirish', 'rs')], [btn('⏹ Tugatish', 'sp')]]));
+    if ($newpid) schedule_tick($chat, $newpid);
+}
+
+function on_resume($cq)
+{
+    $chat = $cq['message']['chat']['id'];
+    $newpid = null;
+    locked('game', $chat, function ($g) use ($chat, &$newpid) {
+        if (!$g || $g['state'] !== 'paused') return $g;
+        $g['state'] = 'running'; $g['missed'] = 0;
+        return next_question($chat, $g, $newpid);
+    });
+    tg('answerCallbackQuery', ['callback_query_id' => $cq['id']]);
+    tg('deleteMessage', ['chat_id' => $chat, 'message_id' => $cq['message']['message_id']]);
+    if ($newpid) schedule_tick($chat, $newpid);
+}
+
+function stop_game($chat, $uid)
+{
+    $g = load('game', $chat);
+    if (!$g || $g['state'] === 'done') return say($chat, 'Hozir hech qanday test ketmayapti.');
+    if (!$g['private'] && $uid != $g['by'] && !is_admin($chat, $uid))
+        return say($chat, "Testni faqat uni boshlagan odam yoki guruh adminlari to'xtata oladi.");
+    $old = null;
+    locked('game', $chat, function ($g) use (&$old) { $old = $g; return null; });
+    if (!$old) return;
+    if (!empty($old['current_msg']) && $old['state'] === 'running') tg('stopPoll', ['chat_id' => $chat, 'message_id' => $old['current_msg']]);
+    if ($old['state'] === 'lobby' || $old['state'] === 'countdown') { cleanup($old); return say($chat, "Test bekor qilindi."); }
+    finish_game($chat, $old, true);
+}
+
+function cleanup($g) { foreach ($g['polls'] ?? [] as $p) drop('poll', $p); }
+
+function finish_game($chat, $g, $stopped = false)
+{
+    cleanup($g);
+    $asked = $stopped ? max(0, min($g['idx'] + 1, count($g['order']))) : count($g['order']);
+    $q = load('quiz', $g['quiz']);
+    // statistika
+    locked('quiz', $g['quiz'], function ($q) use ($g) {
+        if (!$q) return null;
+        $q['plays'] = ($q['plays'] ?? 0) + 1;
+        foreach ($g['players'] as $k => $p) $q['people'][$k] = 1;
+        $q['answers'] = ($q['answers'] ?? 0) + array_sum(array_map(function ($p) { return $p['ok'] + $p['bad']; }, $g['players']));
+        $q['correct'] = ($q['correct'] ?? 0) + array_sum(array_column($g['players'], 'ok'));
+        return $q;
+    });
+    $title = h($g['title']);
+    $head = ($stopped ? "⏹ <b>«{$title}»</b> testi to'xtatildi!" : "🏁 <b>«{$title}»</b> testi yakunlandi!");
+    $buttons = [[btn('🔄 Qaytadan', 'st:' . $g['quiz'])], [ubtn('👥 Guruhda boshlash', link_group($g['quiz']))],
+        [['text' => '📤 Ulashish', 'switch_inline_query' => $g['quiz']]]];
+    if ($g['private']) {
+        $p = reset($g['players']) ?: ['ok' => 0, 'bad' => 0, 'time' => 0];
+        $miss = max(0, $asked - $p['ok'] - $p['bad']);
+        $txt = "$head\n\nSiz $asked ta savolga javob berdingiz:\n\n✅ To'g'ri — {$p['ok']}\n❌ Xato — {$p['bad']}\n⌛️ O'tkazib yuborilgan — $miss\n⏱ " . dur($p['time']);
+        say($chat, $txt, kb($buttons));
+    } else {
+        $ps = array_values($g['players']);
+        usort($ps, function ($a, $b) { return $b['ok'] <=> $a['ok'] ?: $a['time'] <=> $b['time']; });
+        $med = ['🥇', '🥈', '🥉'];
+        $lines = [];
+        foreach ($ps as $i => $p) $lines[] = ($med[$i] ?? ($i + 1) . '.') . ' ' . h($p['name']) . ' — <b>' . $p['ok'] . '</b> (' . dur($p['time']) . ')';
+        $txt = "$head\n\n$asked ta savolga javob berildi\n\n" . ($lines ? implode("\n", $lines) . "\n\n🏆 G'oliblarni tabriklaymiz!" : 'Hech kim javob bermadi.');
+        foreach (str_split_utf($txt, 4000) as $i => $part) say($chat, $part, $i ? [] : kb($buttons));
+    }
+}
+function str_split_utf($s, $n) { $o = []; for ($i = 0; $i < mb_strlen($s); $i += $n) $o[] = mb_substr($s, $i, $n); return $o; }
+
+// =================== Taymer ===================
+function schedule_tick($chat, $pid)
+{
+    $url = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['SCRIPT_NAME']
+        . '?tick=1&chat=' . urlencode($chat) . '&pid=' . urlencode($pid) . '&key=' . urlencode(WEBHOOK_SECRET);
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT_MS => 1500, CURLOPT_NOSIGNAL => 1,
+        CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => 0]);
+    curl_exec($ch);
+    curl_close($ch);
+}
+
+// =================== Tahrirlash va statistika ===================
+function edit_menu($chat, $q, $mid = null)
+{
+    $rows = [[btn('📝 Nomi', 'en:' . $q['id']), btn('📄 Tavsifi', 'eds:' . $q['id'])],
+        [btn('⏱ Vaqt', 'et:' . $q['id']), btn('🔀 Aralashtirish', 'eh:' . $q['id'])],
+        [btn('➕ Savol qo\'shish', 'ea:' . $q['id'])],
+        [btn('🗑 Testni o\'chirish', 'dl:' . $q['id'])],
+        [btn('⬅️ Orqaga', 'cd:' . $q['id'])]];
+    $t = "✏️ <b>Tahrirlash</b>\n\n" . quiz_summary($q);
+    if ($mid) tg('editMessageText', ['chat_id' => $chat, 'message_id' => $mid, 'text' => $t, 'parse_mode' => 'HTML', 'reply_markup' => ['inline_keyboard' => $rows]]);
+    else say($chat, $t, kb($rows));
+}
+
+function on_callback($cq)
+{
+    global $TIMES, $SHUF;
+    $data = $cq['data'] ?? '';
+    $uid = $cq['from']['id'];
+    $chat = $cq['message']['chat']['id'] ?? null;
+    $mid = $cq['message']['message_id'] ?? null;
+    $GLOBALS['CUR_CHAT'] = $chat;
+    list($act, $id, $arg) = array_pad(explode(':', $data, 3), 3, null);
+    $ans = function ($t = '', $alert = false) use ($cq) { tg('answerCallbackQuery', ['callback_query_id' => $cq['id'], 'text' => $t, 'show_alert' => $alert]); };
+
+    if ($act === 'rd') return on_ready($cq);
+    if ($act === 'rs') return on_resume($cq);
+    if ($act === 'sp') { $ans(); return stop_game($chat, $uid); }
+    if ($act === 'nw') { $ans(); return start_create($chat, $uid); }
+    if ($act === 'my') { $ans(); return list_my($chat, $uid); }
+    if ($act === 'ct') { $ans(); return $id === 'menu' ? cat_menu($chat) : list_cat($chat, $id); }
+    if (!$chat) return $ans();
+
+    $q = $id ? load('quiz', $id) : null;
+    if (!$q) return $ans('Test topilmadi.', true);
+    if ($act === 'st') { $ans(); return game_intro($chat, $q, $uid); }
+    if ($act === 'cd') { $ans(); return quiz_card($chat, $q); }
+    if ($act === 'sx') {
+        $ans();
+        $avg = !empty($q['answers']) ? round($q['correct'] / $q['answers'] * 100) : 0;
+        return say($chat, "📊 <b>" . h($q['title']) . "</b>\n\n🎲 O'tkazildi: " . ($q['plays'] ?? 0) . " marta\n👥 Qatnashganlar: "
+            . count($q['people'] ?? []) . " kishi\n🎯 To'g'ri javoblar ulushi: $avg%");
+    }
+    // quyidagilar faqat egasi uchun
+    if ($q['owner'] != $uid) return $ans('Bu testni faqat uning egasi tahrirlay oladi.', true);
+    $st = user_state($uid);
+    switch ($act) {
+        case 'ed': $ans(); return edit_menu($chat, $q, $mid);
+        case 'en': $ans(); $st['step'] = 'e_title'; $st['edit'] = $id; set_state($uid, $st); return say($chat, 'Yangi nomni yuboring:');
+        case 'eds': $ans(); $st['step'] = 'e_desc'; $st['edit'] = $id; set_state($uid, $st); return say($chat, 'Yangi tavsifni yuboring (yoki /skip — tavsifsiz):');
+        case 'ea': $ans(); $st['step'] = 'add_q'; $st['edit'] = $id; set_state($uid, $st);
+            return say($chat, "Yangi savollarni yuboring. Tugatgach /done.", ask_question_kb());
+        case 'et':
+            $ans();
+            $rows = array_chunk(array_map(function ($t, $l) use ($id) { return btn($l, "ts:$id:$t"); }, array_keys($TIMES), $TIMES), 3);
+            return tg('editMessageReplyMarkup', ['chat_id' => $chat, 'message_id' => $mid, 'reply_markup' => ['inline_keyboard' => $rows]]);
+        case 'ts':
+            $ans('Saqlandi');
+            $q = locked('quiz', $id, function ($q) use ($arg) { if ($q) $q['time'] = (int)$arg; return $q; });
+            return edit_menu($chat, $q, $mid);
+        case 'eh':
+            $ans();
+            $rows = array_map(function ($k, $l) use ($id) { return [btn($l, "hs:$id:$k")]; }, array_keys($SHUF), $SHUF);
+            return tg('editMessageReplyMarkup', ['chat_id' => $chat, 'message_id' => $mid, 'reply_markup' => ['inline_keyboard' => $rows]]);
+        case 'hs':
+            $ans('Saqlandi');
+            $q = locked('quiz', $id, function ($q) use ($arg, $SHUF) { if ($q && isset($SHUF[$arg])) $q['shuffle'] = $arg; return $q; });
+            return edit_menu($chat, $q, $mid);
+        case 'dl':
+            $ans();
+            return tg('editMessageReplyMarkup', ['chat_id' => $chat, 'message_id' => $mid, 'reply_markup' => ['inline_keyboard' => [
+                [btn("Ha, o'chirilsin", 'dy:' . $id)], [btn('Yo\'q', 'ed:' . $id)]]]]);
+        case 'dy':
+            $ans("O'chirildi");
+            drop('quiz', $id);
+            $st['quizzes'] = array_values(array_diff($st['quizzes'] ?? [], [$id])); set_state($uid, $st);
+            return tg('editMessageText', ['chat_id' => $chat, 'message_id' => $mid, 'text' => "🗑 Test o'chirildi."]);
+    }
+    $ans();
+}
+
+function on_inline($iq)
+{
+    $uid = $iq['from']['id'];
+    $qs = trim($iq['query'] ?? '');
+    $ids = [];
+    if ($qs !== '' && load('quiz', $qs)) $ids[] = $qs;
+    else {
+        $st = user_state($uid);
+        foreach (array_reverse($st['quizzes'] ?? []) as $id) {
+            $q = load('quiz', $id);
+            if ($q && ($qs === '' || stripos($q['title'], $qs) !== false)) $ids[] = $id;
+        }
+        global $CATS;
+        foreach ($CATS as $c => $info) for ($i = 1; $i <= $info[2]; $i++) {
+            $q = load('quiz', $c . $i);
+            if ($q && ($qs === '' || stripos($q['title'], $qs) !== false)) $ids[] = $c . $i;
+        }
+    }
+    $res = [];
+    foreach (array_slice(array_unique($ids), 0, 20) as $id) {
+        $q = load('quiz', $id);
+        $res[] = ['type' => 'article', 'id' => $id, 'title' => $q['title'],
+            'description' => count($q['questions']) . ' ta savol · ' . tlabel($q['time']),
+            'input_message_content' => ['message_text' => "🎲 " . quiz_summary($q), 'parse_mode' => 'HTML'],
+            'reply_markup' => ['inline_keyboard' => [[ubtn('▶️ Testni boshlash', link_start($id))], [ubtn('👥 Guruhda boshlash', link_group($id))]]]];
+    }
+    tg('answerInlineQuery', ['inline_query_id' => $iq['id'], 'results' => $res, 'cache_time' => 5, 'is_personal' => true]);
+}
+
+function group_message($msg)
+{
+    $chat = $msg['chat']['id'];
+    $uid = $msg['from']['id'] ?? 0;
+    $text = trim($msg['text'] ?? '');
+    $cmd = strtolower(preg_replace('/@\S+/', '', strtok($text, ' ') ?: ''));
+    $arg = trim((string)strtok(' '));
+    if ($cmd === '/start' && $arg !== '') {
+        $q = load('quiz', $arg);
+        return $q ? game_intro($chat, $q, $uid) : say($chat, 'Test topilmadi.');
+    }
+    if ($cmd === '/stop') return stop_game($chat, $uid);
+    if ($cmd === '/test') return cat_menu($chat);
+    if ($cmd === '/lab') return list_cat($chat, 'lab');
+    if ($cmd === '/funk') return list_cat($chat, 'funk');
+    if ($cmd === '/start' || $cmd === '/help')
+        return say($chat, "Guruhda test o'tkazish uchun /test bosing yoki botning shaxsiy chatida test yaratib, «👥 Guruhda boshlash» tugmasidan foydalaning.\n/stop — testni to'xtatish",
+            kb([[ubtn('➕ Test yaratish', 'https://t.me/' . me() . '?start')]]));
+}
+
+// =================== Kirish nuqtasi ===================
+$IS_TICK = isset($_GET['tick']) && hash_equals(WEBHOOK_SECRET, (string)($_GET['key'] ?? ''));
+if (!$IS_TICK && ($_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? '') !== WEBHOOK_SECRET) {
+    http_response_code(403);
+    exit('forbidden');
+}
+
+if ($IS_TICK) {
+    $chat = $_GET['chat'] ?? '';
+    $pid = $_GET['pid'] ?? '';
+    $GLOBALS['CUR_CHAT'] = $chat;
+    ignore_user_abort(true);
+    @set_time_limit(400);
+    echo 'ok';
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    else { @ob_end_flush(); @flush(); }
+    $g = load('game', $chat);
+    if (!$g || ($g['current'] ?? null) !== $pid) exit;
+    $wait = (int)$g['deadline'] - time() + 1;
+    if ($wait > 0) sleep(min($wait, 310));
+    on_timeout($chat, $pid);
+    exit;
+}
+
+$u = json_decode(file_get_contents('php://input'), true);
+if (!$u) exit('ok');
+
+if (isset($u['message'])) {
+    $msg = $u['message'];
+    $GLOBALS['CUR_CHAT'] = $msg['chat']['id'];
+    if ($msg['chat']['type'] === 'private') private_message($msg);
+    elseif (isset($msg['text']) && $msg['text'][0] === '/') group_message($msg);
+} elseif (isset($u['callback_query'])) {
+    on_callback($u['callback_query']);
+} elseif (isset($u['poll_answer'])) {
+    on_poll_answer($u['poll_answer']);
+} elseif (isset($u['poll']) && !empty($u['poll']['is_closed'])) {
+    $info = load('poll', $u['poll']['id']);
+    if ($info) { $GLOBALS['CUR_CHAT'] = $info['chat']; on_timeout($info['chat'], $u['poll']['id']); }
+} elseif (isset($u['inline_query'])) {
+    on_inline($u['inline_query']);
+}
+echo 'ok';
