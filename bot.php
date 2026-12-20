@@ -44,11 +44,15 @@ $GROUPS = [
     'mavzu' => ['🗂 Mavzulashtirilgan testlar', "Mavzular bo'yicha biologiya testlari"],
 ];
 foreach ($GROUPS as $g => $info) {
-    foreach (glob(__DIR__ . "/tests/$g/*.json") ?: [] as $f) {
-        $j = json_decode(file_get_contents($f), true);
-        if (empty($j['questions'])) continue;
+    $files = glob(__DIR__ . "/tests/$g/*.json") ?: [];
+    natsort($files);
+    foreach ($files as $f) {
+        // faqat boshini o'qiymiz (nom va tavsif), butun faylni emas
+        $head = (string)file_get_contents($f, false, null, 0, 600);
+        $nm = preg_match('/"name"\s*:\s*"([^"]+)"/u', $head, $m) ? json_decode('"' . $m[1] . '"') : basename($f, '.json');
+        $ds = preg_match('/"desc"\s*:\s*"([^"]+)"/u', $head, $m) ? json_decode('"' . $m[1] . '"') : $info[1];
         $slug = $g . '_' . preg_replace('/[^a-z0-9]/', '', strtolower(basename($f, '.json')));
-        $CATS[$slug] = [$j['name'] ?? basename($f, '.json'), $j['desc'] ?? $info[1], "tests/$g/" . basename($f), $j['name'] ?? basename($f, '.json'), $g];
+        $CATS[$slug] = [$nm, $ds, "tests/$g/" . basename($f), $nm, $g];
     }
 }
 if (!defined('PART_SIZE')) define('PART_SIZE', 20);
@@ -337,21 +341,38 @@ function seed_cats()
         $mt = @filemtime($file);
         if (!$mt || ($mark[$cat]['mt'] ?? 0) == $mt) continue;
         $all = json_decode(file_get_contents($file), true);
-        if (isset($all['questions'])) $all = $all['questions'];
         if (!$all) continue;
-        foreach ($all as $k => $x) if (!isset($all[$k]['n'])) $all[$k]['n'] = $k + 1;
-        $parts = array_chunk($all, PART_SIZE);
+        // bo'limlar: {"sections": [{"title", "questions"}]} yoki oddiy ro'yxat
+        $secs = isset($all['sections']) ? $all['sections'] : [['title' => null, 'questions' => $all['questions'] ?? $all]];
+        $grouped = !empty($c[4]);
+        $parts = []; $smap = [];
+        foreach ($secs as $si => $sec) {
+            $qs = $sec['questions'];
+            foreach ($qs as $k => $x) if (!isset($qs[$k]['n'])) $qs[$k]['n'] = $k + 1;
+            $chunks = array_chunk($qs, PART_SIZE);
+            $ids = [];
+            foreach ($chunks as $ci => $ch) {
+                $range = $ch[0]['n'] . '–' . end($ch)['n'];
+                if ($sec['title'] === null) $title = $c[3] . ' ' . (count($parts) + 1) . '-qism (' . $range . ')';
+                else $title = $c[3] . ' · ' . $sec['title'] . (count($chunks) > 1 ? ' (' . $range . ')' : '');
+                $parts[] = ['title' => $title, 'qs' => $ch, 'numbered' => $sec['title'] === null];
+                $ids[] = count($parts);
+            }
+            if ($sec['title'] !== null) $smap[] = ['t' => $sec['title'], 'ids' => $ids];
+        }
         foreach ($parts as $i => $part) {
             $id = $cat . ($i + 1);
             $old = load('quiz', $id) ?: [];
-            store('quiz', $id, ['id' => $id, 'owner' => ADMIN_ID,
-                'title' => $c[3] . ' ' . ($i + 1) . '-qism (' . $part[0]['n'] . '–' . end($part)['n'] . ')',
-                'desc' => $c[1], 'time' => $old['time'] ?? 30, 'shuffle' => $old['shuffle'] ?? 'none',
-                'questions' => array_map(function ($x) { return ['q' => $x['n'] . '. ' . $x['q'], 'o' => $x['o'], 'a' => $x['a'], 'e' => $x['e'] ?? '', 'm' => null]; }, $part),
+            store('quiz', $id, ['id' => $id, 'owner' => ADMIN_ID, 'title' => $part['title'],
+                'desc' => $c[1], 'time' => $old['time'] ?? 30, 'shuffle' => $old['shuffle'] ?? ($grouped ? 'a' : 'none'),
+                'questions' => array_map(function ($x) use ($part) {
+                    return ['q' => ($part['numbered'] ? $x['n'] . '. ' : '') . $x['q'], 'o' => $x['o'], 'a' => $x['a'], 'e' => $x['e'] ?? '',
+                        'm' => null, 'img' => $x['img'] ?? null, 'fix' => !empty($x['fix'])];
+                }, $part['qs']),
                 'created' => $old['created'] ?? time(), 'plays' => $old['plays'] ?? 0, 'people' => $old['people'] ?? []]);
         }
         for ($i = count($parts) + 1; load('quiz', $cat . $i); $i++) drop('quiz', $cat . $i); // ortiqcha qismlar
-        $mark[$cat] = ['mt' => $mt, 'parts' => count($parts)];
+        $mark[$cat] = ['mt' => $mt, 'parts' => count($parts), 'sections' => $smap];
         $changed = true;
     }
     if ($changed) store('', 'seeded', $mark);
@@ -363,8 +384,21 @@ function list_cat($chat, $cat)
     global $CATS;
     if (!isset($CATS[$cat])) return;
     $name = $CATS[$cat][0]; $desc = $CATS[$cat][1];
-    $n = seed_cats()[$cat]['parts'] ?? 0;
+    $mk = seed_cats()[$cat] ?? [];
+    $n = $mk['parts'] ?? 0;
     $act = $chat < 0 ? 'st:' : 'cd:';
+    $back = [btn('⬅️ Orqaga', !empty($CATS[$cat][4]) ? 'ct:g_' . $CATS[$cat][4] : 'ct:menu')];
+    if (!empty($mk['sections'])) {
+        $rows = [];
+        foreach ($mk['sections'] as $si => $sec) {
+            $cnt = 0;
+            foreach ($sec['ids'] as $id) { $q = load('quiz', $cat . $id); $cnt += $q ? count($q['questions']) : 0; }
+            $label = mb_substr($sec['t'], 0, 48) . " · $cnt";
+            $rows[] = [count($sec['ids']) === 1 ? btn($label, $act . $cat . $sec['ids'][0]) : btn($label . ' ▸', 'cs:' . $cat . ':' . $si)];
+        }
+        $rows[] = $back;
+        return say($chat, "<b>" . h($name) . "</b>\n" . h($desc) . "\n\nMavzuni tanlang (oxiridagi son — savollar soni):", kb($rows));
+    }
     $btns = [];
     for ($i = 1; $i <= $n; $i++) if ($q = load('quiz', $cat . $i)) {
         $t = preg_replace('/^.*?(\d+-qism)/u', '$1', $q['title']);
@@ -372,8 +406,21 @@ function list_cat($chat, $cat)
     }
     if (!$btns) return say($chat, "Bu testlar hali yuklanmagan (setup.php ni ishga tushiring).");
     $rows = array_chunk($btns, $n > 10 ? 2 : 1);
-    $rows[] = [btn('⬅️ Orqaga', !empty($CATS[$cat][4]) ? 'ct:g_' . $CATS[$cat][4] : 'ct:menu')];
+    $rows[] = $back;
     say($chat, "<b>" . $name . "</b>\n" . h($desc) . "\n\nQismni tanlang:", kb($rows));
+}
+function list_section($chat, $cat, $si)
+{
+    $mk = seed_cats()[$cat] ?? [];
+    $sec = $mk['sections'][$si] ?? null;
+    if (!$sec) return;
+    $act = $chat < 0 ? 'st:' : 'cd:';
+    $rows = [];
+    foreach ($sec['ids'] as $id) if ($q = load('quiz', $cat . $id)) {
+        $rows[] = [btn(preg_match('/\(([^()]*)\)$/u', $q['title'], $m) ? $m[1] . '-savollar' : $q['title'], $act . $cat . $id)];
+    }
+    $rows[] = [btn('⬅️ Orqaga', 'ct:' . $cat)];
+    say($chat, "<b>" . h($sec['t']) . "</b>\nQismni tanlang:", kb($rows));
 }
 function cat_menu($chat)
 {
@@ -485,15 +532,33 @@ function next_question($chat, $g, &$pid)
     $q = load('quiz', $g['quiz']);
     $x = $q['questions'][$g['order'][$g['idx']]];
     $perm = range(0, count($x['o']) - 1);
-    if (in_array($q['shuffle'], ['all', 'a'], true)) shuffle($perm);
-    $opts = []; $correct = 0;
-    foreach ($perm as $k => $orig) { $opts[] = ['text' => $x['o'][$orig]]; if ($orig == $x['a']) $correct = $k; }
+    if (in_array($q['shuffle'], ['all', 'a'], true) && empty($x['fix'])) shuffle($perm);
+    $texts = []; $correct = 0;
+    foreach ($perm as $k => $orig) { $texts[] = $x['o'][$orig]; if ($orig == $x['a']) $correct = $k; }
     if (!empty($x['m'])) {
         $map = ['photo' => 'sendPhoto', 'video' => 'sendVideo', 'animation' => 'sendAnimation', 'document' => 'sendDocument', 'audio' => 'sendAudio'];
         tg($map[$x['m']['t']], ['chat_id' => $chat, $x['m']['t'] => $x['m']['id']]);
     }
     $n = count($g['order']);
-    $params = ['chat_id' => $chat, 'question' => mb_substr('[' . ($g['idx'] + 1) . '/' . $n . '] ' . $x['q'], 0, 300),
+    $head = '[' . ($g['idx'] + 1) . '/' . $n . '] ';
+    if (!empty($x['img']) && is_file($f = __DIR__ . '/tests/img/' . basename($x['img']))) {
+        tg_file('sendPhoto', ['chat_id' => $chat, 'caption' => $head . 'savol rasmi ⬇️'], 'photo', $f, 'img_' . basename($x['img']));
+    }
+    $long = mb_strlen($head . $x['q']) > 290;
+    foreach ($texts as $t) if (mb_strlen($t) > 100) $long = true;
+    if ($long) {
+        // So'rovnomaga sig'maydi: to'liq matn alohida xabarda, so'rovnomada harflar
+        $L = 'ABCDEF';
+        $body = '<b>' . $head . '</b>' . h($x['q']) . "\n";
+        foreach ($texts as $k => $t) $body .= "\n<b>" . $L[$k] . ')</b> ' . h($t);
+        say($chat, mb_substr($body, 0, 4000));
+        $question = $head . 'Savol yuqorida ⬆️ To‘g‘ri javob harfini tanlang:';
+        $opts = array_map(function ($k) use ($L) { return ['text' => $L[$k]]; }, array_keys($texts));
+    } else {
+        $question = $head . $x['q'];
+        $opts = array_map(function ($t) { return ['text' => $t]; }, $texts);
+    }
+    $params = ['chat_id' => $chat, 'question' => mb_substr($question, 0, 300),
         'options' => $opts, 'type' => 'quiz', 'correct_option_id' => $correct, 'is_anonymous' => false, 'open_period' => $g['time']];
     if (!empty($x['e'])) $params['explanation'] = mb_substr($x['e'], 0, 200);
     $m = tg('sendPoll', $params);
@@ -674,6 +739,7 @@ function on_callback($cq)
         if (strpos($id, 'g_') === 0) return group_menu($chat, substr($id, 2));
         return list_cat($chat, $id);
     }
+    if ($act === 'cs') { $ans(); return list_section($chat, $id, (int)$arg); }
     if ($act === 'th') { $ans(); return $id === 'menu' ? theory_menu($chat) : theory_send($chat, (int)$id); }
     if (!$chat) return $ans();
 
