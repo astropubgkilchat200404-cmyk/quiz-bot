@@ -19,7 +19,7 @@ if (!function_exists('mb_strlen')) {
 }
 
 define('DATA', __DIR__ . '/data');
-foreach (['', '/quiz', '/user', '/game', '/poll'] as $d) if (!is_dir(DATA . $d)) @mkdir(DATA . $d, 0755, true);
+foreach (['', '/quiz', '/user', '/game', '/poll', '/fc'] as $d) if (!is_dir(DATA . $d)) @mkdir(DATA . $d, 0755, true);
 
 $GLOBALS['CUR_CHAT'] = null;
 register_shutdown_function(function () {
@@ -196,18 +196,28 @@ function private_message($msg)
             . "📘 <b>Sertifikat nazariyasi</b> — milliy sertifikatga tayyorlanish uchun nazariy materiallar\n"
             . "📖 <b>Nazariy testlar</b> — sinflar bo'yicha (7-sinf, 10-sinf va boshqalar)\n"
             . "🗂 <b>Mavzulashtirilgan testlar</b> — mavzular bo'yicha testlar\n"
+            . "🃏 <b>Flashcard</b> — daftaringiz rasmini yuboring, bot undan takrorlash uchun savol-javob kartochkalari tuzadi\n"
             . "📚 <b>Boshqa testlar</b> — laboratoriya, funksional diagnostika\n"
             . "👤 <b>Natijalarim</b> — sizning natijalaringiz va sertifikatlaringiz\n"
             . "➕ <b>Test yaratish</b> — o'z testingizni tuzib, guruhda o'tkazing\n\n"
             . "/stop — joriy testni to'xtatish",
             kb([[btn('🎓 Sertifikat testi', 'ms:menu'), btn('📘 Sertifikat nazariyasi', 'th:menu')],
                 [btn('📖 Nazariy testlar', 'ct:g_nazariy'), btn('🗂 Mavzulashtirilgan', 'ct:g_mavzu')],
+                [btn('🃏 Flashcard (konspektdan kartochka)', 'fc:menu')],
                 [btn('📚 Boshqa testlar', 'ct:menu'), btn('👤 Natijalarim', 'ms:me')],
                 [btn('➕ Test yaratish', 'nw'), btn('📁 Mening testlarim', 'my')]]));
     }
     if ($cmd === '/id') return say($chat, 'Sizning ID: <code>' . $uid . '</code>');
     if ($cmd === '/sertifikat') { $st['step'] = null; set_state($uid, $st); return ms_menu($chat); }
     if ($cmd === '/natijalarim') return ms_my_results($chat, $uid);
+    if ($cmd === '/flashcard') { $st['step'] = null; set_state($uid, $st); return fc_menu($chat, $uid); }
+
+    // --- flashcard: konspekt rasmi yoki matni ---
+    $isImg = isset($msg['photo']) || (isset($msg['document']) && strpos($msg['document']['mime_type'] ?? '', 'image/') === 0);
+    if (($isImg && empty($st['step'])) || ($st['step'] === 'fc_wait' && ($isImg || ($text !== '' && $text[0] !== '/')))) {
+        if ($st['step'] === 'fc_wait') { $st['step'] = null; set_state($uid, $st); }
+        return fc_handle_input($msg);
+    }
     if ($cmd === '/newquiz') return start_create($chat, $uid);
     if ($cmd === '/mytests' || $cmd === '/myquizzes') return list_my($chat, $uid);
     if ($cmd === '/lab') return list_cat($chat, 'lab');
@@ -733,6 +743,7 @@ function on_callback($cq)
     if ($act === 'nw') { $ans(); return start_create($chat, $uid); }
     if ($act === 'my') { $ans(); return list_my($chat, $uid); }
     if ($act === 'ms') return ms_callback($cq, $id, $arg);
+    if ($act === 'fc') return fc_callback($cq, $id, $arg);
     if ($act === 'ct') {
         $ans();
         if ($id === 'menu') return cat_menu($chat);
@@ -842,6 +853,7 @@ function group_message($msg)
 }
 
 require __DIR__ . '/ms.php';
+require __DIR__ . '/fc.php';
 
 // =================== Kirish nuqtasi ===================
 $IS_TICK = isset($_GET['tick']) && hash_equals(WEBHOOK_SECRET, (string)($_GET['key'] ?? ''));
