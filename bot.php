@@ -36,8 +36,21 @@ $TIMES = [10 => '10 soniya', 15 => '15 soniya', 20 => '20 soniya', 30 => '30 son
 $CATS = [
     'lab' => ['🧪 Laboratoriya testlari', "Biologiya yo'nalishi, 203-guruh", 'lab_questions.json', 'Laboratoriya'],
     'funk' => ['🩺 Funksional diagnostika', 'Funksional diagnostika hamshirasi — yakuniy nazorat testi', 'funk_questions.json', 'Funksional diagnostika'],
-    'sinov' => ['🔬 Sinov', "Sinov bo'limi: umumiy biologiya, 5 savol", 'sinov_questions.json', 'Sinov'],
 ];
+// Guruhli bo'limlar: tests/<guruh>/<nom>.json fayllaridan o'zi topiladi.
+// Fayl ko'rinishi: {"name": "7-sinf", "desc": "...", "questions": [{"q": "...", "o": ["..","..",".."], "a": 0}, ...]}
+$GROUPS = [
+    'nazariy' => ['📖 Nazariy testlar', "Sinflar bo'yicha biologiya nazariy testlari"],
+    'mavzu' => ['🗂 Mavzulashtirilgan testlar', "Mavzular bo'yicha biologiya testlari"],
+];
+foreach ($GROUPS as $g => $info) {
+    foreach (glob(__DIR__ . "/tests/$g/*.json") ?: [] as $f) {
+        $j = json_decode(file_get_contents($f), true);
+        if (empty($j['questions'])) continue;
+        $slug = $g . '_' . preg_replace('/[^a-z0-9]/', '', strtolower(basename($f, '.json')));
+        $CATS[$slug] = [$j['name'] ?? basename($f, '.json'), $j['desc'] ?? $info[1], "tests/$g/" . basename($f), $j['name'] ?? basename($f, '.json'), $g];
+    }
+}
 if (!defined('PART_SIZE')) define('PART_SIZE', 20);
 $SHUF = ['all' => 'Hammasini aralashtirish', 'none' => 'Aralashtirmaslik',
     'q' => 'Faqat savollarni aralashtirish', 'a' => 'Faqat javoblarni aralashtirish'];
@@ -176,13 +189,17 @@ function private_message($msg)
         $nm = h($msg['from']['first_name'] ?? '');
         return say($chat, "🧬 <b>" . ($nm !== '' ? "$nm, " : '') . "BioKimyoAtm botiga xush kelibsiz!</b>\n\n"
             . "🎓 <b>Sertifikat testi</b> — milliy sertifikat (BMBA) formatidagi 30 ta biologiya varianti. Javoblaringizni yozasiz, bot darhol tekshiradi. " . MS_PASS . "% va undan yuqori natija uchun sertifikat beriladi\n"
-            . "📚 <b>Tayyor testlar</b> — laboratoriya, funksional diagnostika va boshqa testlar\n"
+            . "📘 <b>Sertifikat nazariyasi</b> — milliy sertifikatga tayyorlanish uchun nazariy materiallar\n"
+            . "📖 <b>Nazariy testlar</b> — sinflar bo'yicha (7-sinf, 10-sinf va boshqalar)\n"
+            . "🗂 <b>Mavzulashtirilgan testlar</b> — mavzular bo'yicha testlar\n"
+            . "📚 <b>Boshqa testlar</b> — laboratoriya, funksional diagnostika\n"
             . "👤 <b>Natijalarim</b> — sizning natijalaringiz va sertifikatlaringiz\n"
             . "➕ <b>Test yaratish</b> — o'z testingizni tuzib, guruhda o'tkazing\n\n"
             . "/stop — joriy testni to'xtatish",
-            kb([[btn('🎓 Sertifikat testi', 'ms:menu')],
-                [btn('📚 Tayyor testlar', 'ct:menu'), btn('👤 Natijalarim', 'ms:me')],
-                [btn('➕ Yangi test yaratish', 'nw'), btn('🗂 Mening testlarim', 'my')]]));
+            kb([[btn('🎓 Sertifikat testi', 'ms:menu'), btn('📘 Sertifikat nazariyasi', 'th:menu')],
+                [btn('📖 Nazariy testlar', 'ct:g_nazariy'), btn('🗂 Mavzulashtirilgan', 'ct:g_mavzu')],
+                [btn('📚 Boshqa testlar', 'ct:menu'), btn('👤 Natijalarim', 'ms:me')],
+                [btn('➕ Test yaratish', 'nw'), btn('📁 Mening testlarim', 'my')]]));
     }
     if ($cmd === '/id') return say($chat, 'Sizning ID: <code>' . $uid . '</code>');
     if ($cmd === '/sertifikat') { $st['step'] = null; set_state($uid, $st); return ms_menu($chat); }
@@ -320,7 +337,9 @@ function seed_cats()
         $mt = @filemtime($file);
         if (!$mt || ($mark[$cat]['mt'] ?? 0) == $mt) continue;
         $all = json_decode(file_get_contents($file), true);
+        if (isset($all['questions'])) $all = $all['questions'];
         if (!$all) continue;
+        foreach ($all as $k => $x) if (!isset($all[$k]['n'])) $all[$k]['n'] = $k + 1;
         $parts = array_chunk($all, PART_SIZE);
         foreach ($parts as $i => $part) {
             $id = $cat . ($i + 1);
@@ -353,15 +372,51 @@ function list_cat($chat, $cat)
     }
     if (!$btns) return say($chat, "Bu testlar hali yuklanmagan (setup.php ni ishga tushiring).");
     $rows = array_chunk($btns, $n > 10 ? 2 : 1);
-    if ($chat < 0) $rows[] = [btn('⬅️ Bo\'limlar', 'ct:menu')];
+    $rows[] = [btn('⬅️ Orqaga', !empty($CATS[$cat][4]) ? 'ct:g_' . $CATS[$cat][4] : 'ct:menu')];
     say($chat, "<b>" . $name . "</b>\n" . h($desc) . "\n\nQismni tanlang:", kb($rows));
 }
 function cat_menu($chat)
 {
-    global $CATS;
+    global $CATS, $GROUPS;
     $rows = [];
-    foreach ($CATS as $k => $c) $rows[] = [btn($c[0], 'ct:' . $k)];
+    foreach ($GROUPS as $g => $info) $rows[] = [btn($info[0], 'ct:g_' . $g)];
+    foreach ($CATS as $k => $c) if (empty($c[4])) $rows[] = [btn($c[0], 'ct:' . $k)];
     say($chat, "📚 <b>Tayyor testlar</b>\nBo'limni tanlang:", kb($rows));
+}
+function group_menu($chat, $g)
+{
+    global $CATS, $GROUPS;
+    if (!isset($GROUPS[$g])) return;
+    $btns = [];
+    foreach ($CATS as $k => $c) if (($c[4] ?? '') === $g) $btns[] = btn($c[0], 'ct:' . $k);
+    $rows = array_chunk($btns, 2);
+    $rows[] = [btn('⬅️ Bo\'limlar', 'ct:menu')];
+    $txt = "<b>" . $GROUPS[$g][0] . "</b>\n" . h($GROUPS[$g][1]) . "\n\n";
+    say($chat, $txt . ($btns ? "Tanlang:" : "⏳ Bu bo'limga testlar tez orada qo'shiladi."), kb($rows));
+}
+
+// =================== Sertifikat nazariyasi (materiallar) ===================
+// nazariya/index.json: [{"title": "Hujayra", "file": "hujayra.pdf"}, ...]; fayllar nazariya/ papkasida
+function theory_list()
+{
+    $l = json_decode(@file_get_contents(__DIR__ . '/nazariya/index.json'), true);
+    return is_array($l) ? $l : [];
+}
+function theory_menu($chat)
+{
+    $l = theory_list();
+    $rows = [];
+    foreach ($l as $i => $t) $rows[] = [btn('📄 ' . $t['title'], 'th:' . $i)];
+    say($chat, "📘 <b>Milliy sertifikat nazariyasi</b>\nBiologiyadan milliy sertifikatga tayyorlanish uchun nazariy materiallar.\n\n"
+        . ($l ? "Mavzuni tanlang:" : "⏳ Materiallar tez orada qo'shiladi."), kb($rows ?: [[btn('🎓 Sertifikat testi', 'ms:menu')]]));
+}
+function theory_send($chat, $i)
+{
+    $l = theory_list();
+    if (!isset($l[$i])) return;
+    $f = __DIR__ . '/nazariya/' . basename($l[$i]['file']);
+    if (!is_file($f)) return say($chat, 'Fayl topilmadi.');
+    tg_file('sendDocument', ['chat_id' => $chat, 'caption' => '📘 ' . $l[$i]['title']], 'document', $f, 'th_' . basename($f) . '_' . filemtime($f));
 }
 
 // =================== O'yin (test o'tkazish) ===================
@@ -613,7 +668,13 @@ function on_callback($cq)
     if ($act === 'nw') { $ans(); return start_create($chat, $uid); }
     if ($act === 'my') { $ans(); return list_my($chat, $uid); }
     if ($act === 'ms') return ms_callback($cq, $id, $arg);
-    if ($act === 'ct') { $ans(); return $id === 'menu' ? cat_menu($chat) : list_cat($chat, $id); }
+    if ($act === 'ct') {
+        $ans();
+        if ($id === 'menu') return cat_menu($chat);
+        if (strpos($id, 'g_') === 0) return group_menu($chat, substr($id, 2));
+        return list_cat($chat, $id);
+    }
+    if ($act === 'th') { $ans(); return $id === 'menu' ? theory_menu($chat) : theory_send($chat, (int)$id); }
     if (!$chat) return $ans();
 
     $q = $id ? load('quiz', $id) : null;
