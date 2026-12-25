@@ -53,7 +53,7 @@ function ms_menu($chat)
     $rows = array_chunk($btns, 4);
     say($chat, "🎓 <b>Sertifikat testi</b>\nMilliy sertifikat (BMBA) formatidagi biologiya mashq variantlari: 43 ta topshiriq, 180 daqiqa.\n\n"
         . "1) Variantni tanlang, bot sizga PDF faylini yuboradi.\n2) Testni yechib, javoblaringizni shu chatga yozasiz.\n"
-        . "3) Bot darhol tekshiradi. <b>" . MS_PASS . "%</b> va undan yuqori natija uchun " . MS_BRAND . " sertifikati beriladi.\n\nVariantni tanlang:", kb($rows));
+        . "3) Bot darhol tekshiradi. <b>" . MS_PASS . "%</b> va undan yuqori natija uchun " . MS_BRAND . " sertifikati beriladi (har variantda birinchi urinish hisobga olinadi).\n\nVariantni tanlang:", kb($rows));
 }
 
 function ms_send_variant($chat, $v)
@@ -81,7 +81,11 @@ function ms_ask_part1($chat, $uid, $v)
 // ---------- Javoblarni o'qish ----------
 function ms_letters($txt)
 {
-    $txt = strtr(mb_strtoupper($txt, 'UTF-8'), ['А' => 'A', 'В' => 'B', 'С' => 'C', 'Д' => 'D', 'Е' => 'E', 'Ф' => 'F', 'Б' => 'B', 'Х' => 'X']);
+    $txt = mb_strtoupper($txt, 'UTF-8');
+    // Kirill: «АБВГ» tartibida yozilgan bo'lsa ABCD, aks holda ko'rinishi/ovozi bo'yicha (АВСД)
+    $txt = strtr($txt, preg_match('/[БГ]/u', $txt) && !preg_match('/С/u', $txt)
+        ? ['А' => 'A', 'Б' => 'B', 'В' => 'C', 'Г' => 'D', 'Д' => 'E', 'Е' => 'F', 'Х' => 'X']
+        : ['А' => 'A', 'В' => 'B', 'С' => 'C', 'Д' => 'D', 'Е' => 'E', 'Ф' => 'F', 'Б' => 'B', 'Х' => 'X']);
     $ans = [];
     if (preg_match_all('/(\d{1,2})\s*[-.):=]?\s*([A-FX])/u', $txt, $m, PREG_SET_ORDER) && count($m) >= 5) {
         foreach ($m as $x) { $n = (int)$x[1]; if ($n >= 1 && $n <= 35) $ans[$n] = $x[2]; }
@@ -100,6 +104,8 @@ function ms_letters($txt)
 function ms_num($s)
 {
     $s = mb_strtolower(trim((string)$s), 'UTF-8');
+    $s = strtr($s, ['−' => '-', '⁰' => '0', '¹' => '1', '²' => '2', '³' => '3', '⁴' => '4', '⁵' => '5', '⁶' => '6', '⁷' => '7', '⁸' => '8', '⁹' => '9']);
+    $s = preg_replace('/(?<=\d)\s*[xх]\s*(?=10)/u', '*', $s); // 2x10^8
     $s = str_replace(['·', '×', '*', ' ', "\u{00A0}"], ['*', '*', '*', '', ''], $s);
     $s = preg_replace('/[%a-zа-яʻ‘’\']+$/u', '', $s);     // birliklar: %, ta, kj, m ...
     $s = str_replace(',', '.', $s);
@@ -112,6 +118,11 @@ function ms_num_eq($given, $key)
 {
     $a = ms_num($given); $b = ms_num($key);
     if ($a === null || $b === null) return false;
+    // 210.000 yoki 210,000 — minglar ajratib yozilgan
+    if ($b >= 1000 && preg_match('/^\d{1,3}([.,]\d{3})+(?!\d)/', trim((string)$given), $m)) {
+        $c = (float)str_replace(['.', ','], '', $m[0]);
+        if (abs($c - $b) < 1e-9 * $b) return true;
+    }
     return abs($a - $b) <= max(1e-9, abs($b) * 1e-9);
 }
 
@@ -122,9 +133,12 @@ function ms_parse_part2($txt)
     foreach ($lines as $l) {
         $l = trim($l);
         if ($l === '') continue;
-        $l = preg_replace('/^(3[6-9]|40)\s*[-.):=]\s*/u', '', $l);
         $vals[] = $l;
     }
+    // Raqam (36., 37) ...) faqat tartib raqami bo'lsa olib tashlanadi: "38.5" javobning o'zi bo'lishi mumkin
+    $all = count($vals) === 5;
+    foreach ($vals as $i => $l) if (!preg_match('/^' . (36 + $i) . '\s*[-.):=]\s*\S/u', $l)) $all = false;
+    foreach ($vals as $i => $l) $vals[$i] = preg_replace($all ? '/^\d\d\s*[-.):=]\s*/u' : '/^(3[6-9]|40)\s*(?:[-):=]|\.\s)\s*/u', '', $l);
     if (count($vals) === 1) { // bir qatorda bo'sh joy bilan yozilgan bo'lsa
         $p = preg_split('/\s+/', $vals[0]);
         if (count($p) === 5) $vals = $p;
@@ -152,11 +166,15 @@ function ms_on_text($msg, &$st)
         $p2 = ms_parse_part2($text);
         if (!$p2) return say($chat, "5 ta javob kerak, har biri yangi qatorda. Qaytadan yuboring.");
         $st['step'] = null;
+        // birinchi tekshiruvdan keyin to'g'ri javoblar ko'rsatiladi, shuning uchun sertifikat faqat birinchi urinishda
+        $again = !empty($st['ms_done'][$v]) || in_array((string)$v, array_map('strval', array_column($st['ms_results'] ?? [], 'v')), true);
+        $st['ms_done'][$v] = 1;
         $res = ms_check($v, $st['ms']['p1'], $p2);
         $st['ms_results'][] = ['v' => $v, 'ok' => $res['ok'], 'pct' => $res['pct'], 't' => time()];
         $st['ms_results'] = array_slice($st['ms_results'], -50);
         unset($st['ms']);
-        $pass = $res['pct'] >= MS_PASS;
+        $pass = $res['pct'] >= MS_PASS && !$again;
+        if ($again && $res['pct'] >= MS_PASS) $res['text'] .= "\n\nℹ️ Bu variantni avval ham topshirgansiz va to'g'ri javoblarini ko'rgansiz. Sertifikat faqat <b>birinchi urinish</b> uchun beriladi, boshqa variantni yechib ko'ring.";
         if ($pass) $st['ms_pending'] = ['v' => $v, 'ok' => $res['ok'], 'pct' => $res['pct']];
         set_state($uid, $st);
         say($chat, $res['text'], kb([[btn('🔄 Boshqa variant', 'ms:menu')], [btn('👤 Natijalarim', 'ms:me')]]));
@@ -204,19 +222,31 @@ function ms_send_cert($chat, $uid)
 {
     $st = user_state($uid);
     $p = $st['ms_pending'] ?? null;
-    if (!$p) return;
-    $no = 'BKA-' . date('Y') . '-' . str_pad((string)(count($st['ms_results'] ?? []) + ($uid % 9000) + 1000), 4, '0', STR_PAD_LEFT);
+    $new = (bool)$p;
+    if ($new) {
+        // umumiy hisoblagich: raqam hech kimda takrorlanmaydi
+        $c = locked('', 'cert_no', function ($x) { return ['n' => max(10100, (int)($x['n'] ?? 0)) + 1]; });
+        $no = 'BKA-' . date('Y') . '-' . $c['n']; $t = time();
+    } else { // oxirgi sertifikatni (yangi ism bilan) qayta yuborish
+        $last = end($st['certs']) ?: null;
+        if (!$last) return;
+        $p = ['v' => $last['v'], 'pct' => $last['pct'], 'ok' => (int)round($last['pct'] * 0.4)];
+        $no = $last['no']; $t = $last['t'];
+    }
     $name = $st['cert_name'];
     $line = "Biologiya fanidan milliy sertifikat (BMBA) formatidagi " . vname($p['v']) . " mashq variantida";
     $line2 = "40 ta topshiriqdan " . $p['ok'] . " tasiga to‘g‘ri javob berib, " . $p['pct'] . "% natija ko‘rsatgani uchun beriladi.";
-    $img = ms_cert_png($name, $line, $line2, date('d.m.Y'), $no);
+    $img = ms_cert_png($name, $line, $line2, date('d.m.Y', $t), $no);
     $cap = "🎓 <b>" . MS_BRAND . " sertifikati</b>\n" . h($name) . " — " . vname($p['v']) . ", " . $p['pct'] . "%\n№ " . $no;
+    $sent = null;
     if ($img) {
-        tg_file('sendPhoto', ['chat_id' => $chat, 'caption' => $cap, 'parse_mode' => 'HTML'], 'photo', $img);
+        $sent = tg_file('sendPhoto', ['chat_id' => $chat, 'caption' => $cap, 'parse_mode' => 'HTML'], 'photo', $img);
         @unlink($img);
-    } else {
-        say($chat, "🎓 <b>SERTIFIKAT</b> · " . MS_BRAND . "\n\nUshbu sertifikat\n<b>" . h($name) . "</b>ga\n" . h($line) . "\n" . h($line2) . "\n\n📅 " . date('d.m.Y') . "\n№ " . $no);
     }
+    if (!$sent) {
+        say($chat, "🎓 <b>SERTIFIKAT</b> · " . MS_BRAND . "\n\nUshbu sertifikat\n<b>" . h($name) . "</b>ga\n" . h($line) . "\n" . h($line2) . "\n\n📅 " . date('d.m.Y', $t) . "\n№ " . $no);
+    }
+    if (!$new) return;
     unset($st['ms_pending']);
     $st['certs'][] = ['no' => $no, 'v' => $p['v'], 'pct' => $p['pct'], 't' => time()];
     set_state($uid, $st);
@@ -286,8 +316,12 @@ function ms_my_results($chat, $uid)
     $lines = [];
     foreach (array_reverse(array_slice($r, -10)) as $x)
         $lines[] = date('d.m', $x['t']) . ' · ' . vname($x['v']) . ' — <b>' . $x['ok'] . '/40</b> (' . $x['pct'] . '%)' . ($x['pct'] >= MS_PASS ? ' 🎓' : '');
+    $rows = [];
+    if (!empty($st['ms_pending'])) $rows[] = [btn('🎓 Sertifikatimni olish', 'ms:nm')];
+    elseif (!empty($st['certs'])) $rows[] = [btn('✏️ Ismni o\'zgartirib, sertifikatni qayta olish', 'ms:nm')];
+    $rows[] = [btn('🎓 Sertifikat testi', 'ms:menu')];
     say($chat, "👤 <b>Natijalarim</b>\n\n📝 Yechilgan variantlar: " . count($r) . "\n🏆 Eng yaxshi natija: $best%\n📈 O'rtacha natija: $avg%\n🎓 Sertifikatlar: "
-        . count($st['certs'] ?? []) . "\n\n<b>Oxirgi natijalar:</b>\n" . implode("\n", $lines), kb([[btn('🎓 Sertifikat testi', 'ms:menu')]]));
+        . count($st['certs'] ?? []) . "\n\n<b>Oxirgi natijalar:</b>\n" . implode("\n", $lines), kb($rows));
 }
 
 function ms_callback($cq, $id, $arg)
@@ -298,6 +332,12 @@ function ms_callback($cq, $id, $arg)
     if ($chat < 0) return say($chat, "🎓 Sertifikat testi botning shaxsiy chatida ishlaydi: https://t.me/" . me());
     if ($id === 'menu') return ms_menu($chat);
     if ($id === 'me') return ms_my_results($chat, $uid);
+    if ($id === 'nm') {
+        $st = user_state($uid);
+        if (empty($st['ms_pending']) && empty($st['certs'])) return ms_my_results($chat, $uid);
+        $st['step'] = 'ms_name'; set_state($uid, $st);
+        return say($chat, "Sertifikatga yoziladigan <b>ism-familiyangizni</b> yuboring (masalan: <i>Aliyev Vali</i>). Bekor qilish: /cancel");
+    }
     if ($id === 'v') return ms_send_variant($chat, (string)(int)$arg);
     if ($id === 'a') return ms_ask_part1($chat, $uid, (string)(int)$arg);
 }

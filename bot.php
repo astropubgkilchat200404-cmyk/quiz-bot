@@ -7,6 +7,7 @@
  *  - tahrirlash, o'chirish, inline orqali ulashish
  */
 require __DIR__ . '/config.php';
+date_default_timezone_set('Asia/Tashkent');
 
 if (!function_exists('mb_substr')) {
     function mb_substr($s, $start, $len = null) {
@@ -19,7 +20,7 @@ if (!function_exists('mb_strlen')) {
 }
 
 define('DATA', __DIR__ . '/data');
-foreach (['', '/quiz', '/user', '/game', '/poll', '/fc'] as $d) if (!is_dir(DATA . $d)) @mkdir(DATA . $d, 0755, true);
+foreach (['', '/quiz', '/user', '/game', '/poll', '/fc', '/lock'] as $d) if (!is_dir(DATA . $d)) @mkdir(DATA . $d, 0755, true);
 
 $GLOBALS['CUR_CHAT'] = null;
 register_shutdown_function(function () {
@@ -94,7 +95,27 @@ function dur($sec) {
 function tlabel($t) { global $TIMES; return $TIMES[$t] ?? ($t . ' soniya'); }
 
 function fpath($kind, $id) { return DATA . '/' . $kind . '/' . preg_replace('/[^A-Za-z0-9_-]/', '_', (string)$id) . '.json'; }
-function load($kind, $id) { $r = @file_get_contents(fpath($kind, $id)); return $r ? json_decode($r, true) : null; }
+function load($kind, $id)
+{
+    // yozilayotgan faylni yarim holda o'qib qolmaslik uchun qulf bilan o'qiladi
+    $f = @fopen(fpath($kind, $id), 'r');
+    if (!$f) return null;
+    flock($f, LOCK_SH);
+    $r = stream_get_contents($f);
+    flock($f, LOCK_UN); fclose($f);
+    return $r ? json_decode($r, true) : null;
+}
+/** Bitta odamning xabarlari navbat bilan ishlanadi: bir vaqtda kelgan savollar bir-birini o'chirib yubormaydi. */
+function user_lock($uid)
+{
+    $f = @fopen(DATA . '/lock/' . (int)$uid, 'c');
+    if ($f) { flock($f, LOCK_EX); $GLOBALS['USER_LOCK'] = $f; }
+}
+function user_unlock()
+{
+    if (empty($GLOBALS['USER_LOCK'])) return;
+    flock($GLOBALS['USER_LOCK'], LOCK_UN); fclose($GLOBALS['USER_LOCK']); $GLOBALS['USER_LOCK'] = null;
+}
 function store($kind, $id, $v) { file_put_contents(fpath($kind, $id), json_encode($v, JSON_UNESCAPED_UNICODE), LOCK_EX); }
 function drop($kind, $id) { @unlink(fpath($kind, $id)); }
 /** Faylni qulflab o'qiydi, $fn(holat) ni chaqiradi va qaytganini yozadi (null => o'chiradi). */
@@ -140,6 +161,7 @@ function quiz_summary($q)
 }
 function quiz_card($chat, $q, $prefix = '')
 {
+    if (!$q) return say($chat, 'Bu test topilmadi, o\'chirilgan bo\'lishi mumkin.', nokb());
     say($chat, $prefix . quiz_summary($q) . "\n\n<i>Havola:</i> " . h(link_start($q['id'])), kb([
         [btn('▶️ Testni boshlash', 'st:' . $q['id'])],
         [ubtn('👥 Guruhda boshlash', link_group($q['id']))],
@@ -154,9 +176,11 @@ function set_state($uid, $st) { store('user', $uid, $st); }
 
 function save_question_from_poll($p, &$list, $media)
 {
-    if (($p['type'] ?? '') !== 'quiz' || !isset($p['correct_option_id'])) return false;
+    // Telegram 2026-yil apreldan boshlab correct_option_id o'rniga correct_option_ids ro'yxatini yuboradi
+    $right = $p['correct_option_ids'] ?? (isset($p['correct_option_id']) ? [$p['correct_option_id']] : []);
+    if (($p['type'] ?? '') !== 'quiz' || count($right) !== 1) return false;
     $list[] = ['q' => $p['question'], 'o' => array_map(function ($o) { return $o['text']; }, $p['options']),
-        'a' => (int)$p['correct_option_id'], 'e' => $p['explanation'] ?? '', 'm' => $media];
+        'a' => (int)$right[0], 'e' => $p['explanation'] ?? '', 'm' => $media];
     return true;
 }
 function media_of($msg)
@@ -239,7 +263,7 @@ function private_message($msg)
     // --- bosqichma-bosqich yaratish ---
     switch ($st['step']) {
         case 'title':
-            if ($text === '') return say($chat, 'Test nomini matn qilib yuboring.');
+            if ($text === '' || $text[0] === '/') return say($chat, 'Test nomini matn qilib yuboring. Bekor qilish: /cancel');
             $st['draft'] = ['title' => mb_substr($text, 0, 150), 'desc' => '', 'questions' => []];
             $st['step'] = 'desc'; set_state($uid, $st);
             return say($chat, "Yaxshi. Endi testingiz tavsifini yuboring. Bu ixtiyoriy, o'tkazib yuborish uchun /skip bosing.");
@@ -269,14 +293,14 @@ function private_message($msg)
                     $ok = save_question_from_poll($msg['poll'], $st['draft']['questions'], $st['media'] ?? null);
                     $n = count($st['draft']['questions']);
                 }
-                if (!$ok) return say($chat, "Iltimos, oddiy so'rovnoma emas, <b>viktorina</b> (quiz) turini tanlang va to'g'ri javobni belgilang.", ask_question_kb());
+                if (!$ok) return say($chat, "Iltimos, oddiy so'rovnoma emas, <b>viktorina</b> (quiz) turini tanlang va bitta to'g'ri javobni belgilang.", ask_question_kb());
                 unset($st['media']); set_state($uid, $st);
                 return say($chat, "✅ $n-savol qo'shildi.\n\nKeyingi savolni yuboring. Tugatgan bo'lsangiz /done, oxirgi savolni o'chirish uchun /undo bosing.", ask_question_kb());
             }
             if ($cmd === '/undo') {
                 if ($isAdd) {
                     locked('quiz', $st['edit'], function ($q) { if ($q && count($q['questions']) > 1) array_pop($q['questions']); return $q; });
-                    $n = count(load('quiz', $st['edit'])['questions']);
+                    $n = count(load('quiz', $st['edit'])['questions'] ?? []);
                 } else { array_pop($st['draft']['questions']); $n = count($st['draft']['questions']); set_state($uid, $st); }
                 return say($chat, "Oxirgi savol o'chirildi. Hozir $n ta savol bor.");
             }
@@ -310,7 +334,7 @@ function private_message($msg)
         case 'e_desc':
             $field = $st['step'] === 'e_title' ? 'title' : 'desc';
             $val = $cmd === '/skip' && $field === 'desc' ? '' : mb_substr($text, 0, $field === 'title' ? 150 : 500);
-            if ($val === '' && $field === 'title') return say($chat, 'Nomni matn qilib yuboring.');
+            if (($val === '' || $val[0] === '/') && $field === 'title') return say($chat, 'Nomni matn qilib yuboring.');
             locked('quiz', $st['edit'], function ($q) use ($field, $val) { if ($q) $q[$field] = $val; return $q; });
             $st['step'] = null; set_state($uid, $st);
             return quiz_card($chat, load('quiz', $st['edit']), "✅ O'zgartirildi.\n\n");
@@ -338,7 +362,7 @@ function list_my($chat, $uid)
         if ($q) $lines[] = '<b>' . h($q['title']) . '</b> — ' . count($q['questions']) . " ta savol\n/q_" . $id;
     }
     if (!$lines) return say($chat, "Sizda hali test yo'q. /newquiz bilan yarating.");
-    say($chat, "📚 <b>Mening testlarim</b>\n\n" . implode("\n\n", $lines));
+    foreach (str_split_utf("📚 <b>Mening testlarim</b>\n\n" . implode("\n\n", $lines), 3500) as $part) say($chat, $part);
 }
 /** Bo'lim testlarini savollar faylidan yaratadi; fayl o'zgargan bo'lsa yangilaydi. */
 function seed_cats()
@@ -480,7 +504,8 @@ function theory_send($chat, $i)
 function game_intro($chat, $q, $by)
 {
     $g = load('game', $chat);
-    $busy = $g && in_array($g['state'], ['running', 'countdown'], true) && time() < ($g['deadline'] ?? time()) + 600;
+    $busy = $g && (($g['state'] === 'running' && time() < ($g['deadline'] ?? time()) + 600)
+        || ($g['state'] === 'countdown' && time() < ($g['deadline'] ?? 0) + 30));
     if ($busy) return say($chat, "Bu chatda boshqa test ketyapti. Avval uni /stop bilan to'xtating.");
     if ($g) cleanup($g); // tayyorlanish yoki pauzada qolib ketgan eski test
     $private = $chat > 0;
@@ -510,7 +535,7 @@ function on_ready($cq)
         $g['ready']['u' . $u['id']] = uname($u);
         $count = count($g['ready']);
         $text = $g['intro_text'];
-        if ($g['private'] || $count >= GROUP_MIN_READY) { $g['state'] = 'countdown'; $start = true; }
+        if ($g['private'] || $count >= GROUP_MIN_READY) { $g['state'] = 'countdown'; $g['deadline'] = time(); $start = true; }
         return $g;
     });
     tg('answerCallbackQuery', ['callback_query_id' => $cq['id'], 'text' => $start || $count ? '' : 'Test allaqachon boshlangan.']);
@@ -534,14 +559,32 @@ function on_ready($cq)
     if ($pid) schedule_tick($chat, $pid);
 }
 
+/** Aynan bir xil variantlar bittadan qoladi (to'g'risi albatta), aks holda to'g'ri javob ham "xato" bo'lib chiqadi. */
+function uniq_opts($o, $a)
+{
+    $n = function ($s) { return trim(preg_replace('/\s+/u', ' ', (string)$s)); };
+    $seen = [$n($o[$a]) => 1]; $keep = [];
+    foreach ($o as $k => $t) {
+        if ($k != $a) { if (isset($seen[$n($t)])) continue; $seen[$n($t)] = 1; }
+        $keep[] = $k;
+    }
+    return count($keep) >= 2 ? $keep : array_keys($o);
+}
+
 /** Keyingi savolni yuboradi yoki testni yakunlaydi. Yangi holatni qaytaradi. */
 function next_question($chat, $g, &$pid)
 {
     $g['idx']++;
     if ($g['idx'] >= count($g['order'])) { finish_game($chat, $g); return null; }
     $q = load('quiz', $g['quiz']);
-    $x = $q['questions'][$g['order'][$g['idx']]];
-    $perm = range(0, count($x['o']) - 1);
+    $x = $q['questions'][$g['order'][$g['idx']]] ?? null;
+    if (!$x) { // test o'yin paytida o'chirilgan yoki qisqargan
+        $g['idx']--;
+        say($chat, "⚠️ Bu test o'chirilgan yoki o'zgartirilgan, shuning uchun to'xtatildi.");
+        finish_game($chat, $g, true);
+        return null;
+    }
+    $perm = empty($x['fix']) ? uniq_opts($x['o'], $x['a']) : range(0, count($x['o']) - 1);
     if (in_array($q['shuffle'], ['all', 'a'], true) && empty($x['fix'])) shuffle($perm);
     $texts = []; $correct = 0;
     foreach ($perm as $k => $orig) { $texts[] = $x['o'][$orig]; if ($orig == $x['a']) $correct = $k; }
@@ -558,7 +601,7 @@ function next_question($chat, $g, &$pid)
     foreach ($texts as $t) if (mb_strlen($t) > 100) $long = true;
     if ($long) {
         // So'rovnomaga sig'maydi: to'liq matn alohida xabarda, so'rovnomada harflar
-        $L = 'ABCDEF';
+        $L = 'ABCDEFGHIJKL';
         $body = '<b>' . $head . '</b>' . h($x['q']) . "\n";
         foreach ($texts as $k => $t) $body .= "\n<b>" . $L[$k] . ')</b> ' . h($t);
         say($chat, mb_substr($body, 0, 4000));
@@ -569,9 +612,13 @@ function next_question($chat, $g, &$pid)
         $opts = array_map(function ($t) { return ['text' => $t]; }, $texts);
     }
     $params = ['chat_id' => $chat, 'question' => mb_substr($question, 0, 300),
-        'options' => $opts, 'type' => 'quiz', 'correct_option_id' => $correct, 'is_anonymous' => false, 'open_period' => $g['time']];
+        'options' => $opts, 'type' => 'quiz', 'correct_option_ids' => [$correct], 'is_anonymous' => false, 'open_period' => $g['time']];
     if (!empty($x['e'])) $params['explanation'] = mb_substr($x['e'], 0, 200);
     $m = tg('sendPoll', $params);
+    if (!$m && stripos($GLOBALS['TG_ERR'] ?? '', 'correct') !== false) { // eski format
+        unset($params['correct_option_ids']);
+        $m = tg('sendPoll', $params + ['correct_option_id' => $correct]);
+    }
     if (!$m) {
         say($chat, '⚠️ Savol yuborilmadi: ' . h($GLOBALS['TG_ERR'] ?? '') . "\nTest to'xtatildi.");
         finish_game($chat, $g, true);
@@ -591,6 +638,7 @@ function on_poll_answer($a)
     $info = load('poll', $a['poll_id']);
     if (!$info || empty($a['user'])) return;
     $chat = $info['chat'];
+    $GLOBALS['CUR_CHAT'] = $chat;
     $u = $a['user'];
     $pid = $a['poll_id'];
     $newpid = null; $advanced = false; $oldmsg = null;
@@ -699,7 +747,17 @@ function finish_game($chat, $g, $stopped = false)
         foreach (str_split_utf($txt, 4000) as $i => $part) say($chat, $part, $i ? [] : kb($buttons));
     }
 }
-function str_split_utf($s, $n) { $o = []; for ($i = 0; $i < mb_strlen($s); $i += $n) $o[] = mb_substr($s, $i, $n); return $o; }
+/** Uzun matnni qator oxiridan bo'ladi (teglar o'rtasidan kesilmasligi uchun). */
+function str_split_utf($s, $n)
+{
+    $o = []; $cur = '';
+    foreach (explode("\n", $s) as $line) {
+        if ($cur !== '' && mb_strlen($cur) + mb_strlen($line) + 1 > $n) { $o[] = $cur; $cur = ''; }
+        $cur .= ($cur === '' ? '' : "\n") . $line;
+    }
+    if (trim($cur) !== '') $o[] = $cur;
+    return $o;
+}
 
 // =================== Taymer ===================
 function schedule_tick($chat, $pid)
@@ -874,8 +932,12 @@ if ($IS_TICK) {
     else { @ob_end_flush(); @flush(); }
     $g = load('game', $chat);
     if (!$g || ($g['current'] ?? null) !== $pid) exit;
-    $wait = (int)$g['deadline'] - time() + 1;
-    if ($wait > 0) sleep(min($wait, 310));
+    // savolga javob berilib, keyingisi chiqqan bo'lsa, kutib o'tirmaydi (serverni band qilmaydi)
+    $end = min((int)$g['deadline'] + 1, time() + 310);
+    while (($left = $end - time()) > 0) {
+        sleep(min($left, 2));
+        if ((load('game', $chat)['current'] ?? null) !== $pid) exit;
+    }
     on_timeout($chat, $pid);
     exit;
 }
@@ -887,9 +949,10 @@ seed_cats();
 if (isset($u['message'])) {
     $msg = $u['message'];
     $GLOBALS['CUR_CHAT'] = $msg['chat']['id'];
-    if ($msg['chat']['type'] === 'private') private_message($msg);
+    if ($msg['chat']['type'] === 'private') { user_lock($msg['from']['id']); private_message($msg); }
     elseif (isset($msg['text']) && $msg['text'][0] === '/') group_message($msg);
 } elseif (isset($u['callback_query'])) {
+    if (!in_array($u['callback_query']['data'] ?? '', ['rd', 'rs', 'sp'], true)) user_lock($u['callback_query']['from']['id']);
     on_callback($u['callback_query']);
 } elseif (isset($u['poll_answer'])) {
     on_poll_answer($u['poll_answer']);

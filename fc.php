@@ -138,7 +138,7 @@ function fc_to_quiz($chat, $uid, $i)
     if (!$dk) return;
     $qs = [];
     foreach ($dk['cards'] as $c) {
-        $w = array_values(array_filter($c['w'] ?? [], 'strlen'));
+        $w = array_values(array_unique(array_filter(array_map('trim', $c['w'] ?? []), function ($x) use ($c) { return $x !== '' && $x !== $c['a']; })));
         if (count($w) < 2 || mb_strlen($c['a']) > 100) continue;
         $opts = array_merge([$c['a']], array_slice($w, 0, 3));
         $qs[] = ['q' => $c['q'], 'o' => array_map(function ($o) { return mb_substr($o, 0, 100); }, $opts), 'a' => 0, 'e' => '', 'm' => null];
@@ -172,7 +172,7 @@ function fc_ai($content)
     $ch = curl_init('https://api.anthropic.com/v1/messages');
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 90,
         CURLOPT_HTTPHEADER => ['x-api-key: ' . fc_key(), 'anthropic-version: 2023-06-01', 'content-type: application/json'],
-        CURLOPT_POSTFIELDS => json_encode(['model' => fc_model(), 'max_tokens' => 3000,
+        CURLOPT_POSTFIELDS => json_encode(['model' => fc_model(), 'max_tokens' => 6000,
             'messages' => [['role' => 'user', 'content' => $content]]], JSON_UNESCAPED_UNICODE)]);
     $res = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -203,6 +203,7 @@ function fc_refund($uid) { $d = fc_load($uid); if ($d['used'] > 0) $d['used']--;
 /** Telegram'ga darhol javob berib, uzoq ishni fonda davom ettirish. */
 function fc_detach()
 {
+    user_unlock();
     ignore_user_abort(true);
     @set_time_limit(180);
     echo 'ok';
@@ -220,6 +221,7 @@ function fc_handle_input($msg)
     if (!$photo && isset($msg['document']) && strpos($msg['document']['mime_type'] ?? '', 'image/') === 0) $photo = $msg['document'];
     $text = trim($msg['text'] ?? ($msg['caption'] ?? ''));
     if (!$photo && mb_strlen($text) < 80) return say($chat, "Konspekt <b>rasmini</b> yuboring yoki kamida bir necha jumla matn yozing.");
+    if ($photo && ($photo['file_size'] ?? 0) > 3700000) return say($chat, "⚠️ Rasm fayli juda katta. Uni fayl qilib emas, oddiy <b>rasm</b> qilib yuboring.");
     if (!fc_take_quota($uid)) return say($chat, "📵 Bugungi limit tugadi (kuniga " . fc_limit() . " ta). Ertaga yana yuboring. Hozircha bor kartochkalaringizni takrorlang 🙂", kb([[btn('🗂 Mening kartochkalarim', 'fc:list')]]));
     $wait = say($chat, "⏳ Konspektni o'qiyapman va kartochkalar tuzyapman… (10–30 soniya)");
     fc_detach();
@@ -227,7 +229,8 @@ function fc_handle_input($msg)
         $f = tg('getFile', ['file_id' => $photo['file_id']]);
         $bin = $f ? @file_get_contents('https://api.telegram.org/file/bot' . BOT_TOKEN . '/' . $f['file_path']) : false;
         if (!$bin) { fc_refund($uid); return say($chat, "⚠️ Rasmni yuklab bo'lmadi, qaytadan yuboring."); }
-        $mime = (substr($bin, 0, 4) === "\x89PNG") ? 'image/png' : 'image/jpeg';
+        $mime = substr($bin, 0, 4) === "\x89PNG" ? 'image/png' : (substr($bin, 0, 2) === "\xFF\xD8" ? 'image/jpeg' : (substr($bin, 8, 4) === 'WEBP' ? 'image/webp' : null));
+        if (!$mime) { fc_refund($uid); return say($chat, "⚠️ Bu turdagi faylni o'qiy olmayman. Uni oddiy <b>rasm</b> qilib yuboring."); }
         $content = [['type' => 'image', 'source' => ['type' => 'base64', 'media_type' => $mime, 'data' => base64_encode($bin)]],
             ['type' => 'text', 'text' => fc_prompt() . ($text !== '' ? "\nTalabaning izohi: " . $text : '')]];
     } else {
